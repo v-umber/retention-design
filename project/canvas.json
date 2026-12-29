@@ -386,7 +386,7 @@
       "is_interactive": true,
       "title": "Users · Create group (modal)",
       "w": 1440,
-      "x": 7700,
+      "x": 9240,
       "y": 11290
     },
     "GroupCreateMany.dc.html": {
@@ -395,7 +395,7 @@
       "is_interactive": true,
       "title": "Users · Create group, 50 brands",
       "w": 1440,
-      "x": 10780,
+      "x": 12320,
       "y": 11290
     },
     "GroupEdit.dc.html": {
@@ -404,7 +404,7 @@
       "is_interactive": true,
       "title": "Users · Edit group (side panel)",
       "w": 1440,
-      "x": 9240,
+      "x": 10780,
       "y": 11290
     },
     "Groups.dc.html": {
@@ -413,7 +413,7 @@
       "is_interactive": true,
       "title": "Users · Groups",
       "w": 1440,
-      "x": 1540,
+      "x": 3080,
       "y": 11290
     },
     "Login.dc.html": {
@@ -535,123 +535,6 @@
       "w": 1440,
       "x": 3080,
       "y": 17208
-    },
-    "NewLogin.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Log in",
-      "w": 1440,
-      "x": -19671,
-      "y": 6408
-    },
-    "NewLogin2FA.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Log in · 2FA",
-      "w": 1440,
-      "x": -16591,
-      "y": 6408
-    },
-    "NewLoginInvalidEmail.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Log in · Invalid email",
-      "w": 1440,
-      "x": -18131,
-      "y": 6408
-    },
-    "NewSignup2FA.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Sign up · 2FA setup",
-      "w": 1440,
-      "x": -18131,
-      "y": 7908
-    },
-    "NewSignup2FALocked.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Too many attempts",
-      "w": 1440,
-      "x": -11971,
-      "y": 7908
-    },
-    "NewSignup2FAQRError.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · QR code failed to load",
-      "w": 1440,
-      "x": -10431,
-      "y": 7908
-    },
-    "NewSignup2FAWrongCode.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Wrong 2FA code",
-      "w": 1440,
-      "x": -13511,
-      "y": 7908
-    },
-    "NewSignupInviteExpired.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Invitation expired",
-      "w": 1440,
-      "x": -8891,
-      "y": 7908
-    },
-    "NewSignupInviteInvalid.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Invalid invitation link",
-      "w": 1440,
-      "x": -5811,
-      "y": 7908
-    },
-    "NewSignupInviteUsed.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Invitation already used",
-      "w": 1440,
-      "x": -7351,
-      "y": 7908
-    },
-    "NewSignupPassword.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Sign up · Set password",
-      "w": 1440,
-      "x": -19671,
-      "y": 7908
-    },
-    "NewSignupPwMismatch.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Passwords don't match",
-      "w": 1440,
-      "x": -15051,
-      "y": 7908
-    },
-    "NewSignupPwWeak.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "title": "New · Edge · Password too weak",
-      "w": 1440,
-      "x": -16591,
-      "y": 7908
     },
     "NewTemplate.dc.html": {
       "expand": "fill",
@@ -1143,7 +1026,7 @@
       "is_interactive": true,
       "title": "All users · Edit user (side panel)",
       "w": 1440,
-      "x": 6160,
+      "x": 7700,
       "y": 11290
     },
     "UserInvite.dc.html": {
@@ -1152,7 +1035,7 @@
       "is_interactive": true,
       "title": "All users · Invite user (step 1)",
       "w": 1440,
-      "x": 3080,
+      "x": 4620,
       "y": 11290
     },
     "UserInviteAccess.dc.html": {
@@ -1161,7 +1044,7 @@
       "is_interactive": true,
       "title": "All users · Invite user (step 2)",
       "w": 1440,
-      "x": 4620,
+      "x": 6160,
       "y": 11290
     },
     "UserInviteBrands.dc.html": {
@@ -1170,7 +1053,7 @@
       "is_interactive": true,
       "title": "All users · Invite user (brands without a group)",
       "w": 1440,
-      "x": 12320,
+      "x": 13860,
       "y": 11290
     },
     "Users.dc.html": {
@@ -1180,6 +1063,15 @@
       "title": "All users",
       "w": 1440,
       "x": 0,
+      "y": 11290
+    },
+    "UserView.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "All users · User panel",
+      "w": 1440,
+      "x": 1540,
       "y": 11290
     }
   },
@@ -1211,8 +1103,6 @@
     "t-templates",
     "t-brands",
     "note-hshog5",
-    "t-auth-new",
-    "t-signup-new",
     "t-auth-simple",
     "t-signup-simple",
     "t-auth",
@@ -1251,15 +1141,6 @@
       "w": 240,
       "x": -110,
       "y": 102
-    },
-    "t-auth-new": {
-      "kind": "title1",
-      "maxW": 4520,
-      "size": 96,
-      "text": "Sign in",
-      "w": 240,
-      "x": -19671,
-      "y": 6108
     },
     "t-auth-simple": {
       "kind": "title1",
@@ -1316,15 +1197,6 @@
       "w": 240,
       "x": -110,
       "y": 2900
-    },
-    "t-signup-new": {
-      "kind": "title1",
-      "maxW": 8000,
-      "size": 96,
-      "text": "Sign up",
-      "w": 240,
-      "x": -19671,
-      "y": 7608
     },
     "t-signup-simple": {
       "kind": "title1",
@@ -1403,6 +1275,7 @@
     "BrandsFew.dc.html",
     "Brands-l00i.dc.html",
     "Users.dc.html",
+    "UserView.dc.html",
     "Groups.dc.html",
     "UserInvite.dc.html",
     "UserInviteAccess.dc.html",
@@ -1457,19 +1330,6 @@
     "Broadcasts2FA.dc.html",
     "BroadcastsChanged.dc.html",
     "BroadcastsCancelledLive.dc.html",
-    "NewLogin.dc.html",
-    "NewLoginInvalidEmail.dc.html",
-    "NewLogin2FA.dc.html",
-    "NewSignupPassword.dc.html",
-    "NewSignup2FA.dc.html",
-    "NewSignupPwWeak.dc.html",
-    "NewSignupPwMismatch.dc.html",
-    "NewSignup2FAWrongCode.dc.html",
-    "NewSignup2FALocked.dc.html",
-    "NewSignup2FAQRError.dc.html",
-    "NewSignupInviteExpired.dc.html",
-    "NewSignupInviteUsed.dc.html",
-    "NewSignupInviteInvalid.dc.html",
     "SimpleLogin.dc.html",
     "SimpleLoginInvalidEmail.dc.html",
     "SimpleLoginWrongPassword.dc.html",
