@@ -1,0 +1,8 @@
+{
+  "name": "retention-design",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Clickable design prototype of KZ Broadcast, built from the design canvas",
+  "scripts": { "build": "node build.js project dist" },
+  "dependencies": { "morphdom": "^2.7.0" }
+}

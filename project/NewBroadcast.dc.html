@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New broadcast · KZ Broadcast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.bc{position:relative;display:flex;align-items:center;gap:6px;min-width:0;cursor:default}
+.bc .t{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.bc-m{flex:none;font-size:11px;line-height:20px;font-weight:600;padding:0 7px;border-radius:999px;background:#ececf4;color:#4a4a68}
+.bc-tip{display:none;position:absolute;top:calc(100% + 8px);left:-12px;width:260px;z-index:30;padding:12px 14px;background:#fff;color:rgba(0,0,0,0.88);font-size:13px;line-height:20px;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06)}
+.bc-tip::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@keyframes rp-tip-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bc.has-m:hover .bc-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.bc .br-n{display:flex;align-items:center;gap:6px;min-width:0}
+.bc .br-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bc .br-m{flex:none;font-size:11px;line-height:18px;font-weight:600;padding:0 6px;border-radius:999px;background:#ececf4;color:#4a4a68;cursor:default}
+.bc .br-cc{flex:none;font-size:11px;line-height:16px;font-weight:600;padding:0 5px;border-radius:4px;border:1px solid #dedeea;color:rgba(0,0,0,0.55);letter-spacing:.02em}
+.bc-tip .bt-tt{font-size:12px;font-weight:600;color:rgba(0,0,0,0.45);margin-bottom:6px}
+.bc-tip .bt-r + .bt-r{margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f6}
+.bc-tip .bt-h{display:flex;align-items:center;gap:6px;font-weight:600}
+.bc-tip .bt-s{font-size:12px;color:rgba(0,0,0,0.5)}
+.bt-c{margin-left:auto;padding-left:12px;font-weight:400;font-size:12px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.bt-sl{font-weight:400;color:rgba(0,0,0,0.35)}
+.br-cc{flex:none;font-size:11px;line-height:16px;font-weight:600;padding:0 5px;border-radius:4px;border:1px solid #dedeea;color:rgba(0,0,0,0.55);letter-spacing:.02em}
+.li:hover{position:relative;z-index:5}
+.lst{--cols:minmax(0,1.6fr) minmax(0,1.2fr) 150px minmax(0,1fr) 132px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px;padding:0 6px 6px;display:flex;flex-direction:column;gap:6px}
+.lr{display:grid;grid-template-columns:var(--cols);gap:16px;align-items:center;padding:14px 16px}
+.lh{padding:14px 16px 4px;font-size:13px;color:rgba(0,0,0,0.65);font-weight:500}
+.li{background:#fff;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,0.04);transition:box-shadow .2s}
+.li:hover{box-shadow:0 1px 2px 0 rgba(16,24,40,0.06),0 0 0 1px #dedeea}
+.lst-b{display:flex;flex-direction:column;gap:6px}
+.c2{display:flex;flex-direction:column;min-width:0}
+.c2 .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c2 .t1 a{color:inherit;text-decoration:none}
+.c2 .t1 a:hover{color:#0000ff}
+.c2 .t2{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lst .t{display:inline-flex;align-items:center;background:color-mix(in srgb,currentColor 7%,#fff)!important;border:1px solid color-mix(in srgb,currentColor 22%,#fff);border-radius:999px;padding:0 10px;height:24px;line-height:22px;font-size:12px;font-weight:600}
+.lst .t.a-rw{color:#3538cd}
+.lst .t.b-tag{color:#475467}
+.lst .t.a-ro{color:#0e7490}
+.lst .avs .av{width:28px;height:28px;font-size:11px;font-weight:600}
+.btn-soft{height:32px;padding:0 12px;border-radius:8px;background:#e5e5ff;color:#0000ff!important;border:0;font:inherit;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn-soft:hover{background:#c7c7ff}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:12px;position:relative}
+.act .btn-soft{width:72px}
+.btn-i.ed{text-decoration:none}
+.btn-i.ed:hover{background:#e5e5ff;border-color:#c7c7ff;color:#0000ff}
+.btn-i{width:32px;height:32px;padding:0;border-radius:8px;border:1px solid #dedeea;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.65);cursor:pointer}
+.btn-i.dg{color:#b42318}
+.btn-i.dg:hover{background:#ffe1df;border-color:#ffa39e}
+.act .dd{right:0;left:auto;top:36px;min-width:120px}
+.lr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 16px;color:rgba(0,0,0,0.45);font-size:13px;text-align:center;background:#fff;border-radius:8px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ft .pager{gap:4px;padding:0}
+.ft .pager .pg{min-width:32px;height:32px;padding:0 6px;border-radius:8px;border:0;color:rgba(0,0,0,0.65);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.ft .pager .pg.on{background:#e5e5ff;color:#0000ff;font-weight:600}
+.ft .pager .pg.nav{border:1px solid #dedeea;background:#fff}
+.ft .pager .pg.dis{color:rgba(0,0,0,0.25);border-color:#ececf4}
+.ft-n{font-size:13px;color:rgba(0,0,0,0.45)}
+.hd.hd-f{align-items:stretch}
+.hd-f .acts{flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.fw{position:relative}
+.fw > .inp.dr{height:32px;font-size:14px;width:168px;padding:0 10px 0 12px;color:rgba(0,0,0,0.88);border-radius:8px;transition:border-color .15s,box-shadow .2s,background-color .15s,color .15s}
+.fw > .inp.dr .chev{color:rgba(0,0,0,0.3);flex:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),color .15s}
+.fw > .inp.dr .fv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.fw > .inp.dr.ph .fv{color:rgba(0,0,0,0.45)}
+.fw > .inp.dr.open{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.fw > .inp.dr.open .chev{transform:rotate(180deg);color:#0000ff}
+.fw > .inp.dr.on{background:#f5f5ff;border-color:#c7c7ff;color:#0000ff;font-weight:500}
+.fw > .inp.dr.on .chev{visibility:hidden}
+.fw > .inp.dr.on.open{border-color:#0000ff}
+.fx-x{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;animation:rp-fade .16s ease-out both}
+.fx-x:hover{background:#0000ff;color:#fff}
+.fw .dd{top:36px;right:0;min-width:168px}
+.ddi.on{background:var(--color-primary-bg);color:var(--sider-item-active-text);font-weight:500}
+.hs-w{position:relative;display:flex;align-items:center;min-width:0}
+.hs{display:flex;align-items:center;gap:6px;width:100%;max-width:240px;height:30px;margin:-7px 0 -7px -9px;padding:0 26px 0 8px;border:1px solid transparent;border-radius:8px;color:rgba(0,0,0,0.45);cursor:text;transition:background-color .15s,border-color .15s,box-shadow .2s,color .15s}
+.hs:hover{background:#fff;border-color:#dedeea}
+.hs:focus-within{background:#fff;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff;color:#0000ff}
+.hs.on{background:#fff;border-color:#c7c7ff;color:#0000ff}
+.hs.on:focus-within{border-color:#0000ff}
+.hs-ic{flex:none}
+.hs-i{flex:1 1 auto;min-width:0;height:100%;border:0;padding:0;background:transparent;outline:none;font:inherit;font-size:13px;font-weight:500;color:rgba(0,0,0,0.88)}
+.hs-i::placeholder{color:rgba(0,0,0,0.65);opacity:1;transition:color .15s}
+.hs:hover .hs-i::placeholder{color:rgba(0,0,0,0.45)}
+.hs:focus-within .hs-i::placeholder{color:rgba(0,0,0,0.3)}
+.hs-i::-webkit-search-cancel-button,.hs-i::-webkit-search-decoration{-webkit-appearance:none;display:none}
+@keyframes rp-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.hs-x{position:absolute;left:calc(min(100%, 240px) - 31px);top:50%;margin-top:-8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;animation:rp-fade .16s ease-out both;transition:background-color .15s,color .15s}
+.hs-x:hover{background:#0000ff;color:#fff}
+.tbl td.q-empty{padding:40px 16px;text-align:center;color:rgba(0,0,0,0.45);font-size:13px}
+.tbl tr.q-e:hover td{background:none}
+.hd{flex-wrap:nowrap}
+.hd > .hd-t{flex:1 1 auto}
+.hd > .acts{flex:none;margin-left:auto}
+.hd-t .tabs{display:inline-flex;align-self:flex-start;margin:8px 0 0;padding:3px;gap:2px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.tabs .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);padding:4px 12px;line-height:22px;border-radius:9px;text-decoration:none}
+.tabs .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.tabs .tb.on,.tabs .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.tabs .tb .bdg.n{background:rgba(0,0,0,0.06);color:rgba(0,0,0,0.65)}
+.tabs .tb.on .bdg.n{background:#e5e5ff;color:#0000ff}
+.avs{display:flex;align-items:center}
+.avs .av{box-shadow:0 0 0 2px #fff;margin-left:-6px}
+.avs .av:first-child{margin-left:0}
+.avs .more-n{margin-left:8px;font-size:12px;color:var(--color-text-tertiary)}
+.gname{display:flex;flex-direction:column;min-width:0;line-height:20px}
+.gdesc{font-size:12px;color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br{display:flex;gap:6px;flex-wrap:wrap}
+
+.lst{--cols:minmax(140px,1.6fr) minmax(150px,1.2fr) minmax(104px,150px) minmax(120px,1fr) 116px;container-type:inline-size}
+.lst .avs .av{width:26px;height:26px;font-size:10px}
+.avs{flex-wrap:nowrap;min-width:0}
+.avs .more-n{white-space:nowrap}
+.bc .t{flex:0 1 auto;min-width:0}
+.bc-m{flex:none}
+.bc-m.nw,.bc .t.x2{display:inline-block}
+.bc-m.nn{display:none}
+.bc.two:hover .bc-tip{display:none}
+@container (max-width: 1040px){
+.lst{--cols:minmax(130px,1.6fr) minmax(120px,1fr) 92px minmax(110px,1fr) 116px}
+.bc .t.x2,.bc-m.nw{display:none}
+.bc-m.nn{display:inline-block}
+.avs .more-n{display:none}
+.bc.two:hover .bc-tip{display:block}
+}
+.avs{position:relative;cursor:default}
+.lst .avs .av.av-m{background:#ececf4;color:#4a4a68;font-weight:600}
+.avs.has-m:hover .mb-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.mb-tip{width:220px}
+.mt-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-weight:500}
+.mt-r .av{width:22px!important;height:22px!important;font-size:9px!important;box-shadow:none!important;margin:0!important}
+.cf{width:460px;padding:24px;border-radius:16px}
+.cf-h{display:flex;gap:14px;align-items:flex-start}
+.cf-ic{width:40px;height:40px;border-radius:50%;background:#fee4e2;color:#b42318;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cf h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.cf p{margin:6px 0 0;color:rgba(0,0,0,0.65);font-size:14px;line-height:22px}
+.cf-g{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:#f5f5fa}
+.cf-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.cf-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.btn-red{background:#d92d20;border-color:#d92d20;color:#fff}
+.btn-red:hover{background:#b42318;border-color:#b42318;color:#fff}
+/* motion, same as Broadcasts */
+@keyframes rp-row-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rp-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes rp-mask-in{from{opacity:0}to{opacity:1}}
+@keyframes rp-modal-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rp-tick{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.lst-b .lr{animation:rp-row-in .4s cubic-bezier(.2,.8,.2,1) both;transition:background-color .15s,box-shadow .2s,border-color .15s,transform .2s}
+.lst-b .lr:nth-child(2){animation-delay:.03s}.lst-b .lr:nth-child(3){animation-delay:.06s}.lst-b .lr:nth-child(4){animation-delay:.09s}.lst-b .lr:nth-child(5){animation-delay:.12s}.lst-b .lr:nth-child(6){animation-delay:.15s}.lst-b .lr:nth-child(7){animation-delay:.18s}.lst-b .lr:nth-child(n+8){animation-delay:.21s}
+.lr-empty{animation:rp-row-in .3s cubic-bezier(.2,.8,.2,1) both}
+.li .av,.li .t,.li .nm-b,.li .c2 .t1 a,.li .c2 > span{transition:background-color .2s,color .2s,border-color .2s}
+.lst .t.t-dis{animation:rp-fade .18s ease-out both}
+.tabs > *,.btn,.btn-soft,.btn-i,.more,.pg,.lnk,.fo-i,.ddi,.iconx{transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s,transform .12s}
+.btn:active,.btn-soft:active,.btn-i:active,.tabs > :active{transform:scale(.97)}
+.mask{animation:rp-mask-in .2s ease-out both}
+.mwrap > .modal{animation:rp-modal-in .26s cubic-bezier(.2,.8,.2,1) both}
+.dd{animation:rp-modal-in .16s cubic-bezier(.2,.8,.2,1) both;transform-origin:top right}
+.fo-i.on .rd{animation:rp-tick .22s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.lst-b .lr,.lr-empty,.lst .t.t-dis,.mask,.mwrap > .modal,.dd,.fpop,.bc-tip,.fx-x,.hs-x,.fo-i.on .rd{animation:none!important}}
+@keyframes rp-toast-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes rp-toast-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:12px;background:#101828;color:rgba(255,255,255,0.92);font-size:14px;line-height:20px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);overflow:hidden;animation:rp-toast-in .28s cubic-bezier(.2,.8,.2,1) both;white-space:nowrap}
+.toast > svg{color:#fda29b}
+.toast-t b{font-weight:600;color:#fff}
+.toast-u{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;margin-left:6px;border:0;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .15s,transform .12s}
+.toast-u:hover{background:rgba(255,255,255,0.2)}
+.toast-u:active{transform:scale(.97)}
+.toast-x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:rgba(255,255,255,0.55);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.toast-x:hover{background:rgba(255,255,255,0.1);color:#fff}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#8b8bff;transform-origin:left;animation:rp-toast-bar 8s linear both}
+@media (prefers-reduced-motion:reduce){.toast,.toast-bar{animation:none!important}}
+.rp{height:100vh;min-height:640px}
+.rp-main{min-height:0;height:100%;box-sizing:border-box}
+.rp-main > .lst{flex:1 1 auto;min-height:0;overflow:hidden}
+.rp-main > .lst > :not(.lst-b){flex:none}
+.rp-main > .lst > .lst-b{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -6px;padding:1px 6px 6px;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+.rp-main > .lst > .lst-b > *{flex:none}
+.rp-main > .ft{flex:none}
+.ft .pager button.pg{font:inherit;font-size:14px;font-weight:500;cursor:pointer;background:transparent}
+.ft .pager button.pg:hover{background:#ececf4;color:rgba(0,0,0,0.88)}
+.ft .pager .pg.on,.ft .pager .pg.on:hover{background:#e5e5ff;color:#0000ff;font-weight:600}
+.ft .pager .pg.nav{background:#fff}
+.ft .pager .pg.nav.dis{pointer-events:none}
+.psz{display:flex;align-items:center;gap:10px}
+.psz-l{font-size:13px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.psz-t{display:flex;gap:2px;padding:3px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.psz-t .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);min-width:36px;height:26px;padding:0 10px;border-radius:9px;font:inherit;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.psz-t .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.psz-t .tb.on,.psz-t .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.psz-t > :active{transform:scale(.97)}
+
+.nb-crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(0,0,0,0.45);margin-bottom:4px}
+.nb-crumb a{color:rgba(0,0,0,0.45);text-decoration:none}
+.nb-crumb a:hover{color:#0000ff}
+.nb-g{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.nb-c{background:#fff;border:1px solid #e6e6f0;border-radius:16px;padding:28px 28px 24px;box-shadow:0 1px 2px 0 rgba(16,24,40,0.04)}
+.nb-s{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.nb-s > label,.nb-s .nb-l{font-size:14px;line-height:20px;font-weight:500;color:rgba(0,0,0,0.88)}
+.nb-l em,.nb-s > label em{font-style:normal;font-weight:400;color:rgba(0,0,0,0.45)}
+.nb-i{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #dedeea;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:rgba(0,0,0,0.88);transition:border-color .15s,box-shadow .2s}
+.nb-i::placeholder{color:rgba(0,0,0,0.3)}
+.nb-i:hover{border-color:#c7c7d6}
+.nb-i:focus{outline:none;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+select.nb-i{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 12px center}
+textarea.nb-i{height:140px;padding:10px 12px;line-height:22px;resize:vertical}
+.nb-h{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px;color:rgba(0,0,0,0.45)}
+.nb-h .mono{font-family:var(--font-family-code,ui-monospace,monospace);font-size:12px;color:rgba(0,0,0,0.65)}
+.nb-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(0,0,0,0.45)}
+.nb-meta .dot{width:3px;height:3px;border-radius:50%;background:#c9c9d6}
+.nb-br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 40px;gap:8px;align-items:center}
+.nb-x{width:40px;height:40px;border:1px solid #dedeea;background:#fff;border-radius:8px;color:rgba(0,0,0,0.45);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nb-x:hover{color:#b42318;border-color:#ffa39e;background:#fff1f0}
+.nb-add{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px dashed #c7c7d6;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#0000ff;cursor:pointer}
+.nb-add:hover{border-color:#0000ff;background:#f5f5ff}
+.nb-add[disabled]{color:rgba(0,0,0,0.25);border-color:#e6e6f0;cursor:not-allowed;background:#fff}
+.nb-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px;align-self:flex-start}
+.nb-seg button{height:32px;padding:0 14px;border:0;background:transparent;border-radius:9px;font:inherit;font-size:14px;font-weight:500;color:rgba(0,0,0,0.65);cursor:pointer;white-space:nowrap}
+.nb-seg button:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.nb-seg button.on,.nb-seg button.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.nb-dt{display:flex;gap:8px}
+.nb-dt .nb-i{width:180px}
+.nb-f{display:flex;align-items:center;gap:8px;padding-top:20px;margin-top:4px;border-top:1px solid #f0f0f6}
+.nb-f .sp{flex:1}
+.nbp{position:sticky;top:24px;display:flex;flex-direction:column;gap:8px}
+.nbp-l{font-size:13px;font-weight:500;color:rgba(0,0,0,0.45)}
+.nbp-c{border:1px solid #e6e6f0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 2px 0 rgba(16,24,40,0.04)}
+.nbp-h{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f6}
+.nbp-h .av{width:34px;height:34px;font-size:12px;font-weight:600;background:#e5e5ff!important;color:#1e1e8f!important}
+.nbp-h b{display:block;font-size:14px;line-height:18px;font-weight:600;color:#000!important}
+.nbp-h span{display:block;font-size:12px;line-height:16px;color:rgba(0,0,0,0.45)}
+.nbp-h span.av{display:inline-flex}
+.nbp-b{min-height:360px;padding:16px;background:#dbe6f0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.nbp-m{max-width:88%;background:#fff;border-radius:14px 14px 14px 4px;box-shadow:0 1px 1px rgba(16,24,40,0.08);overflow:hidden}
+.nbp-img{height:120px;background:#c9d6e2;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(0,0,0,0.5)}
+.nbp-t{padding:8px 12px 6px;font-size:14px;line-height:20px;color:rgba(0,0,0,0.88);white-space:pre-wrap;word-break:break-word}
+.nbp-t.ph{color:rgba(0,0,0,0.35);font-style:italic}
+.nbp-tm{padding:0 10px 6px;text-align:right;font-size:11px;color:rgba(0,0,0,0.35)}
+.nbp-btns{max-width:88%;display:flex;flex-direction:column;gap:4px}
+.nbp-btn{height:34px;border-radius:10px;background:rgba(255,255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#2a5885}
+.nbp-n{font-size:12px;line-height:18px;color:rgba(0,0,0,0.45)}
+
+.nb-dd{position:relative}
+.nb-dd > button.nb-i{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
+.nb-dv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-chev{flex:none;color:rgba(0,0,0,0.3);transition:transform .2s cubic-bezier(.2,.8,.2,1),color .15s}
+.nb-dd > button.nb-i.open{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.nb-dd > button.nb-i.open .nb-chev{transform:rotate(180deg);color:#0000ff}
+.nb-bo{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.nb-bo b{font-weight:500;color:rgba(0,0,0,0.88);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-bo .bt-sl{color:rgba(0,0,0,0.3)}
+.nb-bc{flex:none;font-size:13px;color:rgba(0,0,0,0.45)}
+.nb-scrim{position:fixed;inset:0;z-index:45;border:0;padding:0;background:transparent;cursor:default}
+@keyframes rp-pop-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.nb-dd .fpop{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;max-height:320px;overflow:auto;padding:6px;background:#fff;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06);animation:rp-pop-in .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:top left}
+.nb-dd .fo-i{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:8px;font:inherit;font-size:14px;color:rgba(0,0,0,0.88);cursor:pointer;text-align:left;transition:background-color .15s}
+.nb-dd .fo-i:hover{background:#f5f5fa}
+.nb-dd .fo-i.on{background:#f5f5ff}
+.nb-dd .fo-i .rd{width:16px;height:16px;flex:none;border-radius:50%;border:1px solid #c9c9d6;background:#fff;box-sizing:border-box;transition:border-color .12s}
+.nb-dd .fo-i.on .rd{border:5px solid #0000ff}
+.nb-dd .ue-ro{display:flex;flex-direction:column;line-height:20px;min-width:0}
+.nb-dd .ue-ro b{font-weight:500}
+.nb-dd .fo-i.on .ue-ro b,.nb-dd .fo-i.on .nb-bo b{font-weight:600}
+.nb-dd .ue-ro span{font-size:13px;color:rgba(0,0,0,0.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.nb-i.err,.nb-i.err:hover{border-color:#d92d20}
+.nb-i.err:focus{box-shadow:0 0 0 3px #fee4e2}
+.nb-err{margin:0;font-size:13px;line-height:20px;color:#d92d20}
+.nb-et{color:#d92d20}
+.nb-hint{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);margin-top:-6px}
+.nb-f .nb-sum{flex-basis:100%;margin:0 0 4px}
+.nb-f{flex-wrap:wrap}
+
+.nb-dc{width:440px;padding:24px;border-radius:16px;box-sizing:border-box}
+.nb-dc-h h2{margin:0;font-size:18px;line-height:26px;font-weight:600;color:rgba(0,0,0,0.88)}
+.nb-dc-h p{margin:6px 0 0;font-size:14px;line-height:22px;color:rgba(0,0,0,0.65)}
+.nb-dc-i{width:22px;height:22px;flex:none;border-radius:50%;background:#faad14;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.nb-dc-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.nb-dc-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.nb-dc-f a.btn-red{color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.nb-dc-f a.btn-red:hover{background:#b42318;border-color:#b42318;color:#fff}
+.nbm-stage{position:relative;width:100%;min-height:100vh;overflow:hidden}
+.nbm-bg{pointer-events:none}
+.nbm-wrap{padding:32px 24px;align-items:flex-start;overflow:auto}
+.nbm{width:1120px;max-width:100%;padding:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 64px)}
+.nbm-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 16px 28px;border-bottom:1px solid #e6e6f0;flex:none}
+.nbm-t{margin:0;font-size:20px;line-height:28px;font-weight:600;color:rgba(0,0,0,0.88);letter-spacing:-0.01em}
+.nbm-x{width:32px;height:32px;border:0;border-radius:8px;background:none;color:rgba(0,0,0,0.45);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background-color .15s,color .15s}
+.nbm-x:hover{background:#f5f5fa;color:rgba(0,0,0,0.88)}
+.nbm-b{padding:24px 28px 24px;overflow:auto;flex:1 1 auto;min-height:0}
+.nbm .nb-c{border:0;box-shadow:none;padding:0;border-radius:0;background:transparent}
+.nbm .nb-g{grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+.nbm .nbp{top:0}
+.nbm .nb-f{position:sticky;bottom:-24px;background:#fff;padding-bottom:4px}
+/* compact layout: everything incl. the buttons fits without scrolling */
+.nbm .nbm-h{padding:14px 20px 12px 24px}
+.nbm .nbm-b{padding:18px 24px 20px}
+.nbm .nb-g{grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+.nbm .nb-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
+.nbm .nb-c > :nth-child(1){order:1}.nbm .nb-c > :nth-child(2){order:2}
+.nbm .nb-c > :nth-child(3){order:3;grid-column:1/-1}
+.nbm .nb-c > :nth-child(4){order:4;grid-column:1/-1}
+.nbm .nb-c > :nth-child(5){order:5;grid-column:1/-1}
+.nbm .nb-c > :nth-child(6){order:6;grid-column:1/-1}
+.nbm .nb-c > :nth-child(6) .nb-seg{display:inline-grid;width:auto}
+.nbm .nb-c > :nth-child(7){order:7;grid-column:1/-1}
+.nbm .nb-s{margin-bottom:14px;gap:6px;min-width:0}
+.nbm .nb-i{height:36px}
+.nbm textarea.nb-i{height:104px;min-height:72px}
+.nbm .nb-hint{display:none}
+.nbm .nb-x{width:36px;height:36px}
+.nbm .nb-br{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 36px}
+.nbm .nb-seg{display:grid;width:100%;box-sizing:border-box}
+.nbm .nb-seg button{height:30px;padding:0 8px;font-size:13px}
+.nbm .nb-dt .nb-i{width:auto;flex:1 1 0;min-width:0}
+.nbm .nb-f{padding-top:14px;margin-top:0}
+.nbm .nbp-b{min-height:280px}
+.nbm-wrap{display:flex;justify-content:center;align-items:flex-start;box-sizing:border-box}
+.nbm-wrap > .nbm{margin:auto}
+
+/* preview: grey panel fills the full modal body height, edge to edge on the right */
+.nbm .nbm-b{display:flex;flex-direction:column}
+.nbm .nb-g{flex:1 1 auto;align-items:stretch}
+.nbm .nbp{position:relative;top:auto;margin:-18px -24px -20px 0;padding:18px 24px 20px;border-radius:0;border-left:1px solid #e6e6f0;background:#f2f4f7}
+.nb-wr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nb-wr .nb-seg,.nbm .nb-c > :nth-child(6) .nb-wr .nb-seg{display:inline-grid;width:auto;align-self:auto;flex:none}
+.nb-wr .nb-dt{flex:1 1 260px;min-width:0;max-width:380px}
+.ntc{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid #fedf89;background:#fffaeb;color:#7a2e0e;font-size:14px;line-height:20px}
+.ntc > svg{flex:none;margin-top:1px;color:#b54708}
+.ntc-b{flex:1;min-width:0}
+.ntc.stk{flex-direction:column;gap:8px}
+.ntc.stk > svg{margin-top:0}
+.ntc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ntc-top > .ntc-t{padding-top:0}
+.ntc-top > svg{flex:none;color:#b54708}
+.ntc-tg{width:28px;height:28px;margin:-4px -6px -4px 0;padding:0;border:0;background:none;border-radius:8px;color:#b54708;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background-color .15s}
+.ntc-tg:hover{background:rgba(181,71,8,0.1)}
+.ntc-tg svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ntc-tg.min svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.ntc-tg svg{transition:none}}
+.ntc h3,.ntc .ntc-t{display:block;margin:0;font-size:14px;line-height:20px;font-weight:600;color:#7a2e0e}
+.ntc p{margin:4px 0 0;font-size:13px;line-height:20px}
+.ntc.bad{border-color:#fecdca;background:#fef3f2;color:#912018}
+.ntc.bad > svg{color:#d92d20}
+.ntc.bad h3,.ntc.bad .ntc-t{color:#912018}
+.ntc .btn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;background:#fff;display:inline-flex;align-items:center;flex:none;text-decoration:none;color:rgba(0,0,0,0.88)}
+/* when the bot is busy: the notice sits at the bottom of the right column, level with the time fields */
+.nbm .ntc{margin-top:auto;padding:12px;gap:8px}
+.nbm .ntc p{line-height:18px}
+.nbm .ntc.stk{padding-bottom:12px}
+.nbm .nbp.on{gap:8px}
+.nbm .nbp.on .nbp-b{min-height:130px}
+.nbm .nbp.on .nbp-c{flex:0 1 auto}
+.nbm .nbp.on > .nbp-n{display:none}
+.nb-dt.late .nb-i{border-color:#fdb022;background-color:#fffcf5}
+@media (max-height:800px){.nbm-wrap{padding-top:12px;padding-bottom:12px}.nbm{max-height:calc(100vh - 24px)}}
+.qm-h{display:block;margin-top:12px;font-size:12px;line-height:16px;font-weight:600}
+.qm{list-style:none;margin:6px 0 0;padding:0 10px;border:1px solid #fedf89;border-radius:8px;background:#fff;color:rgba(0,0,0,0.88);font-size:13px;line-height:18px}
+.qm > li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:7px 0}
+.qm > li + li{border-top:1px solid #f0f0f6;margin:0}
+.nbm .ntc .qm li + li{margin-top:0}
+.qm .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.qm .w{grid-column:1;font-size:12px;line-height:16px;color:rgba(0,0,0,0.55);font-variant-numeric:tabular-nums}
+.qm .d{grid-column:2;grid-row:1 / span 2;padding:0 7px;border-radius:6px;background:#fef0c7;color:#93370d;font-size:12px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nbm .ntc .btn.q-go{display:flex;justify-content:center;width:100%;height:36px;margin:12px 0 0;border:1px solid #dedeea;border-radius:8px;background:#fff;color:rgba(0,0,0,0.88);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.nbm .ntc .btn.q-go:hover{border-color:#0000ff;background:#f5f5ff}
+.nbm .ntc .btn.q-go:focus-visible{outline:2px solid #0000ff;outline-offset:2px}
+.ntc p.q-ok{margin:6px 0 0;font-size:12px;line-height:16px;text-align:center}
+/* image check, nobody to send to */
+.im-w{position:relative;display:block}
+.im-w .nb-i{width:100%;box-sizing:border-box}
+.im-w.st .nb-i{padding-right:128px;text-overflow:ellipsis}
+.im-s{position:absolute;right:12px;top:0;height:36px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:rgba(0,0,0,0.55);pointer-events:none}
+.im-s.ok{color:#12733a}
+.im-s.bad{color:#b42318}
+.im-b{pointer-events:auto;border:0;background:none;padding:0 4px;margin-right:-4px;border-radius:6px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.im-b:focus-visible{outline:2px solid #fecdca;outline-offset:1px}
+.im-tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);z-index:60;width:max-content;max-width:240px;padding:10px 12px;border-radius:10px;background:#101828;color:rgba(255,255,255,0.92);font-family:var(--font-family);font-size:13px;line-height:20px;font-weight:400;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
+.im-tip::before{content:"";position:absolute;right:100%;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:#101828}
+.im-b:hover .im-tip,.im-b:focus-visible .im-tip{opacity:1;visibility:visible;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.im-tip{transition:none}}
+.im-ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:22px;color:rgba(0,0,0,0.65)}
+.im-ol li + li{margin-top:2px}
+.im-ol b{font-weight:600;color:rgba(0,0,0,0.88)}
+.im-s.run svg{animation:im-sp 1s linear infinite}
+@keyframes im-sp{to{transform:rotate(360deg)}}
+.nbp-img.no{background:#fef3f2;color:#b42318}
+.nbm .ntc ol{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:18px}
+.nbm .ntc li + li{margin-top:2px}
+.nbm .ntc li b{font-weight:600}
+.nbm .ntc .btn{margin-top:10px}
+.nb-f .btn.off{opacity:.45;cursor:not-allowed}
+.nb-bc.am{color:#b54708;font-weight:500}
+@media (prefers-reduced-motion:reduce){.im-s svg{animation:none!important}}
+</style>
+</helmet>
+<div class="nbm-stage">
+<div class="nbm-bg" aria-hidden="true"><dc-import name="Main" hint-size="1440px,924px"></dc-import></div>
+<div class="mask" aria-hidden="true"></div>
+<div class="mwrap nbm-wrap"><div class="modal nbm" role="dialog" aria-modal="true" aria-labelledby="nb-t" style="width: 1016px">
+<div class="nbm-h"><div class="h-row"><h2 class="nbm-t" id="nb-t">{{nbT}}</h2><button type="button" class="h-info" aria-label="About New broadcast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span class="h-tip" role="tooltip">Write the message, pick the time, and send it for approval.</span></button></div><button type="button" class="nbm-x" aria-label="Close" onClick="{{askCancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="nbm-b">
+<div class="nb-g">
+<form class="nb-c" onSubmit="{{submit}}" novalidate="">
+<div class="nb-s"><span class="nb-l" id="nb-tpl-l">Start from a template <em>(optional)</em></span><div class="nb-dd"><button type="button" class="{{tplBtnCls}}" aria-haspopup="listbox" aria-expanded="{{tplOpen}}" aria-labelledby="nb-tpl-l" onClick="{{toggleTpl}}"><span class="nb-dv">{{tplLabel}}</span><svg class="nb-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button><sc-if value="{{tplOpen}}" hint-placeholder-val="{{false}}"><button type="button" class="nb-scrim" tabindex="-1" aria-label="Close the list" onClick="{{closeDd}}"></button><div class="fpop" role="listbox" aria-labelledby="nb-tpl-l"><sc-for list="{{tpls}}" as="t" hint-placeholder-count="3"><button type="button" role="option" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}"><span class="nb-bo"><b>{{t.label}}</b></span></button></sc-for></div></sc-if></div></div>
+<div class="nb-s"><span class="nb-l" id="nb-br-l">Brand</span><div class="nb-dd"><button type="button" class="{{brBtnCls}}" aria-haspopup="listbox" aria-expanded="{{brOpen}}" aria-labelledby="nb-br-l" onClick="{{toggleBr}}"><span class="nb-bo"><b>{{br.name}}</b><span class="bt-sl" aria-hidden="true">\</span><span class="br-cc">{{br.cc}}</span></span><span class="nb-bc">{{br.country}}</span><svg class="nb-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button><sc-if value="{{brOpen}}" hint-placeholder-val="{{false}}"><button type="button" class="nb-scrim" tabindex="-1" aria-label="Close the list" onClick="{{closeDd}}"></button><div class="fpop" role="listbox" aria-labelledby="nb-br-l"><sc-for list="{{brands}}" as="b" hint-placeholder-count="3"><button type="button" role="option" class="{{b.cls}}" aria-selected="{{b.on}}" onClick="{{b.pick}}"><span class="nb-bo"><b>{{b.v}}</b><span class="bt-sl" aria-hidden="true">\</span><span class="br-cc">{{b.cc}}</span></span><span class="{{b.nCls}}">{{b.note}}</span></button></sc-for></div></sc-if></div>
+<div class="nb-meta"><span class="mono" style="font-family: ui-monospace, monospace; font-size: 12px; color: rgba(0,0,0,0.65)">{{br.botL}}</span><span class="dot" aria-hidden="true"></span><span>{{br.audL}}</span></div></div>
+<div class="nb-s" style="height: {{msgH}}"><label for="nb-msg">Message</label><textarea class="{{msgCls}}" id="nb-msg" aria-invalid="{{msgBad}}" placeholder="Write the message people will get" value="{{msg}}" onInput="{{onMsg}}" maxlength="4096" aria-describedby="nb-msg-h"></textarea><div class="nb-h" id="nb-msg-h"><span><sc-if value="{{msgBad}}" hint-placeholder-val="{{false}}"><span class="nb-et">{{msgErr}}</span></sc-if></span><span>{{count}} / {{limL}}</span></div><span class="nb-hint">{{limHint}}</span></div>
+<div class="nb-s"><label for="nb-img">Image <em>(optional)</em></label><span class="{{imW}}"><input class="{{imgCls}}" id="nb-img" type="url" placeholder="Paste a Google Drive share link" value="{{img}}" onInput="{{onImg}}" aria-invalid="{{imInv}}" aria-describedby="nb-img-s"><span id="nb-img-s" role="status"><sc-if value="{{imRun}}" hint-placeholder-val="{{false}}"><span class="im-s run"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>Checking…</span></sc-if><sc-if value="{{imOk}}" hint-placeholder-val="{{false}}"><span class="im-s ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Image opens</span></sc-if><sc-if value="{{imNo}}" hint-placeholder-val="{{false}}"><button type="button" class="im-s bad im-b" aria-haspopup="dialog" aria-describedby="nb-img-tip" onClick="{{imOpenM}}">No access<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span class="im-tip" id="nb-img-tip" role="tooltip">We can’t open this image. Click to see how to fix it.</span></button></sc-if></span></span><sc-if value="{{imgBad}}" hint-placeholder-val="{{false}}"><p class="nb-err">{{imgErr}}</p></sc-if></div>
+<div class="nb-s"><span class="nb-l" id="nb-btn-l">Buttons <em>(optional, up to 3)</em></span>
+<sc-for list="{{btnRows}}" as="r" hint-placeholder-count="1"><div class="nb-br" role="group" aria-labelledby="nb-btn-l"><input class="{{r.tCls}}" type="text" placeholder="Button text" value="{{r.text}}" onInput="{{r.onText}}" aria-label="Button {{r.n}} text"><input class="{{r.uCls}}" type="url" placeholder="https://" value="{{r.url}}" onInput="{{r.onUrl}}" aria-label="Button {{r.n}} link"><button type="button" class="nb-x" aria-label="Remove button {{r.n}}" onClick="{{r.remove}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-for>
+<div style="display: flex; align-items: center; gap: 10px"><button type="button" class="nb-add" onClick="{{addBtn}}" disabled="{{btnFull}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add button</button><span class="nbp-n">Each button opens a link.</span></div><sc-for list="{{btnErrs}}" as="be" hint-placeholder-count="0"><p class="nb-err">{{be.t}}</p></sc-for></div>
+<div class="nb-s"><span class="nb-l" id="nb-when-l">When to send</span>
+<div class="nb-wr"><div class="nb-seg" role="tablist" aria-labelledby="nb-when-l"><button type="button" role="tab" class="{{setCls}}" aria-selected="{{atSet}}" onClick="{{pickSet}}">At a set time</button><button type="button" role="tab" class="{{apCls}}" aria-selected="{{atAp}}" onClick="{{pickAp}}">As soon as it's approved</button></div><sc-if value="{{atSet}}" hint-placeholder-val="{{true}}"><div class="{{dtW}}"><input class="{{dtCls}}" type="date" value="{{date}}" onInput="{{onDate}}" aria-label="Date"><input class="{{dtCls}}" type="time" value="{{time}}" onInput="{{onTime}}" aria-label="Time"></div></sc-if></div>
+<sc-if value="{{atSet}}" hint-placeholder-val="{{true}}"><sc-if value="{{dtBad}}" hint-placeholder-val="{{false}}"><p class="nb-err">{{dtErr}}</p></sc-if><span class="nbp-n">{{tzL}} {{durL}}</span></sc-if>
+<sc-if value="{{atAp}}" hint-placeholder-val="{{false}}"><span class="nbp-n">It goes out as soon as you or an admin approves it. {{durL}}</span></sc-if></div>
+<div class="nb-f"><a class="{{sendCls}}" href="Main.dc.html" aria-disabled="{{noSend}}" onClick="{{send}}">{{sendL}}<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a><sc-if value="{{isNew}}" hint-placeholder-val="{{true}}"><a class="btn btn-default" href="Main.dc.html" style="height: 40px; border-radius: 12px; padding: 0 16px">Save as draft</a></sc-if><span class="sp"></span><button type="button" class="lnk" onClick="{{askCancel}}">Cancel</button></div>
+</form>
+<aside class="{{nbpCls}}" aria-label="Preview"><span class="nbp-l">Preview</span><div class="nbp-c"><div class="nbp-h"><span class="av" aria-hidden="true">{{br.ini}}</span><div><b style="color: var(--color-text, #000000e0)">{{br.name}}</b><span>bot</span></div></div>
+<div class="nbp-b"><div class="nbp-m"><sc-if value="{{hasImg}}" hint-placeholder-val="{{false}}"><div class="{{pvImC}}">{{pvImT}}</div></sc-if><div class="{{pvCls}}">{{pvText}}</div><div class="nbp-tm">{{pvTime}}</div></div>
+<sc-if value="{{hasPvBtns}}" hint-placeholder-val="{{false}}"><div class="nbp-btns"><sc-for list="{{pvBtns}}" as="p" hint-placeholder-count="1"><div class="nbp-btn">{{p.text}}</div></sc-for></div></sc-if></div></div>
+<span class="nbp-n">This is how the message looks in Telegram. Each brand's bot sends its own copy.</span>
+<sc-if value="{{tkBad}}" hint-placeholder-val="{{false}}"><div class="ntc bad stk" role="status"><div class="ntc-top"><span class="ntc-t">{{br.botL}} can’t send: its token is no longer valid</span><button type="button" class="{{tkTgCls}}" aria-expanded="{{tkOpen}}" aria-label="{{tkTgL}}" onClick="{{tkTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{tkOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p>This broadcast will fail unless the token is replaced before it starts. You can still save it as a draft.</p><a class="btn btn-default" style="margin-top: 10px" href="BrandsToken.dc.html">Replace token</a></div></sc-if></div></sc-if>
+<sc-if value="{{noBot}}" hint-placeholder-val="{{false}}"><div class="ntc bad stk" role="status"><div class="ntc-top"><span class="ntc-t">{{br.name}} has no bot</span><button type="button" class="{{nbTgCls}}" aria-expanded="{{nbOpen}}" aria-label="{{nbTgL}}" onClick="{{nbTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{nbOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p>Nobody can get this broadcast until a bot is connected and has a list of people. You can save it as a draft.</p><a class="btn btn-default" style="margin-top: 10px" href="Brands.dc.html">Connect a bot</a></div></sc-if></div></sc-if>
+<sc-if value="{{noPpl}}" hint-placeholder-val="{{false}}"><div class="ntc bad stk" role="status"><div class="ntc-top"><span class="ntc-t">Nobody on the list of {{br.botL}}</span><button type="button" class="{{npTgCls}}" aria-expanded="{{npOpen}}" aria-label="{{npTgL}}" onClick="{{npTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{npOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p>The bot is connected, but its list is empty. Upload a list first. You can save this broadcast as a draft.</p><a class="btn btn-default" style="margin-top: 10px" href="UploadList.dc.html">Upload a list</a></div></sc-if></div></sc-if>
+<sc-if value="{{yrOn}}" hint-placeholder-val="{{false}}"><div class="ntc stk" role="status"><div class="ntc-top"><span class="ntc-t">{{yrT}}</span><button type="button" class="{{yrTgCls}}" aria-expanded="{{yrOpen}}" aria-label="{{yrTgL}}" onClick="{{yrTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{yrOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p>{{yrD}}</p><sc-if value="{{yrFix}}" hint-placeholder-val="{{false}}"><button type="button" class="btn q-go" onClick="{{yrUse}}">{{yrFix}}</button></sc-if></div></sc-if></div></sc-if>
+<sc-if value="{{edOn}}" hint-placeholder-val="{{false}}"><div class="ntc stk" role="status"><div class="ntc-top"><span class="ntc-t">This broadcast is already approved</span><button type="button" class="{{edTgCls}}" aria-expanded="{{edOpen}}" aria-label="{{edTgL}}" onClick="{{edTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{edOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p>{{edD}}</p></div></sc-if></div></sc-if>
+<sc-if value="{{qOn}}" hint-placeholder-val="{{false}}"><div class="ntc stk" role="status"><div class="ntc-top"><span class="ntc-t">{{qT}}</span><button type="button" class="{{qTgCls}}" aria-expanded="{{qOpen}}" aria-label="{{qTgL}}" onClick="{{qTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{qOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><sc-if value="{{qD}}" hint-placeholder-val="{{true}}"><p>{{qD}}</p></sc-if>
+<sc-if value="{{qHasM}}" hint-placeholder-val="{{false}}"><span class="qm-h">{{qMT}}</span><ul class="qm"><sc-for list="{{qM}}" as="m" hint-placeholder-count="2"><li><span class="n">{{m.name}}</span><sc-if value="{{m.w}}" hint-placeholder-val="{{true}}"><span class="w">{{m.w}}</span></sc-if><sc-if value="{{m.d}}" hint-placeholder-val="{{true}}"><span class="d">{{m.d}}</span></sc-if></li></sc-for></ul></sc-if>
+<sc-if value="{{qFree}}" hint-placeholder-val="{{false}}"><button type="button" class="btn q-go" onClick="{{qUse}}">{{qFreeL}}</button><p class="q-ok">Nothing is delayed at this time</p></sc-if></div></sc-if></div></sc-if></aside>
+</div>
+</div>
+</div></div>
+<sc-if value="{{cancelOpen}}" hint-placeholder-val="{{false}}"><div class="mask" aria-hidden="true" style="z-index: 40"></div>
+<div class="mwrap" style="padding-top: 220px; z-index: 41"><div class="modal nb-dc" role="alertdialog" aria-modal="true" aria-labelledby="nb-dc-t" aria-describedby="nb-dc-d">
+<div class="nb-dc-h"><h2 id="nb-dc-t">Discard changes?</h2><p id="nb-dc-d">This broadcast hasn't been saved. If you leave now, the message and settings will be lost.</p></div>
+<div class="nb-dc-f"><button type="button" class="btn btn-default" onClick="{{keepEditing}}">Keep editing</button><a class="btn btn-red" href="{{leaveTo}}">Discard</a></div>
+</div></div></sc-if>
+<sc-if value="{{imM}}" hint-placeholder-val="{{false}}"><div class="mask" aria-hidden="true" style="z-index: 40"></div>
+<div class="mwrap" style="padding-top: 200px; z-index: 41"><div class="modal nb-dc" role="dialog" aria-modal="true" aria-labelledby="nb-im-t" aria-describedby="nb-im-d">
+<div class="nb-dc-h"><h2 id="nb-im-t">We can’t open this image</h2><p id="nb-im-d">Google Drive hasn’t given access to it. To open access:</p><ol class="im-ol"><li>In Google Drive, click <b>Share</b>.</li><li>Under General access, choose <b>Anyone with the link</b>.</li><li>Come back and check again.</li></ol></div>
+<div class="nb-dc-f"><button type="button" class="btn btn-default" onClick="{{imCloseM}}">Close</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view": {"editor": "enum", "options": ["", "busy", "asap", "token", "image", "nobot", "empty", "year", "edit"], "default": ""}, "$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tpl: '', brand: 'Test Brand', msg: '', img: '', btns: [{ text: '', url: '' }], when: 'set', date: '2026-12-16', time: '18:00' };
+  const v = (props && props.view) || '';
+  if (v === 'busy') this.state = { ...this.state, brand: 'Spin_VN', msg: 'Your weekend reload is ready: +50% on your next deposit until Sunday!', time: '18:30' };
+  if (v === 'asap') this.state = { ...this.state, brand: 'Spin_VN', msg: 'Your weekend reload is ready: +50% on your next deposit until Sunday!', when: 'ap' };
+  if (v === 'image') this.state = { ...this.state, brand: 'Spin_PH', msg: 'Happy hour: double cashback on every deposit until 22:00!', img: 'https://drive.google.com/file/d/1a2B3c4D5e6F/view', im: 'no' };
+  if (v === 'nobot') this.state = { ...this.state, brand: 'Design_Test' };
+  if (v === 'empty') this.state = { ...this.state, brand: 'Spin_ID' };
+  if (v === 'year') this.state = { ...this.state, brand: 'Spin_TH', msg: 'Happy New Year! Your gift is waiting in the bot.', date: '2027-12-31', time: '20:00' };
+  if (v === 'edit') this.state = { ...this.state, msg: 'Make a deposit today and get 10% back on your losses until Sunday.', time: '20:00' }; }
+renderVals() {
+  const B = [["Test Brand", "DE", "Germany", "UTC+1", "ozymandianbot", "17 904"], ["Test_G", "PL", "Poland", "UTC+1", "kz_test_g_bot", "48 210"], ["Design_Test", "ZM", "Zambia", "UTC+2", "", ""], ["Spin_TH", "TH", "Thailand", "UTC+7", "spin_th_bot", "12 480"], ["Spin_VN", "VN", "Vietnam", "UTC+7", "spin_vn_bot", "70 000"], ["Spin_PH", "PH", "Philippines", "UTC+8", "spin_ph_bot", "26 045"], ["Spin_ID", "ID", "Indonesia", "UTC+7", "spin_id_bot", "0"], ["Spin_MY", "MY", "Malaysia", "UTC+8", "", ""]];
+  const T = [['', 'No template', ''], ['Deposit cashback 10%', 'Deposit cashback 10%', 'Make a deposit today and get 10% back on your losses until Sunday.'], ['Weekend reload 50%', 'Weekend reload 50%', 'Your weekend reload is ready: +50% on your next deposit.'], ['Free spins for you', 'Free spins for you', '20 free spins are waiting in your account. Open the bot to claim them.'], ['VIP weekly reward', 'VIP weekly reward', 'Thanks for playing with us this week. Your VIP reward is inside.'], ['Welcome message', 'Welcome message', 'Welcome! Here is everything you need to get started.']];
+  const yMon = (d) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(d.slice(5, 7)) - 1] + ' ' + Number(d.slice(8, 10));
+  const dtE0 = (x) => x.date + 'T' + x.time < '2026-12-15T15:00';
+  const st = this.state, b = B.find((x) => x[0] === st.brand) || B[0];
+  const ini = b[0].replace(/[^A-Za-z]/g, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  const btns = st.btns || [];
+  const setBtn = (i, k, v) => { const n = this.state.btns.slice(); n[i] = { ...n[i], [k]: v }; this.setState({ btns: n }); };
+  const pvBtns = btns.filter((x) => (x.text || '').trim()).map((x) => ({ text: x.text }));
+  const msg = st.msg || '';
+  const tried = !!st.tried;
+  const hasImgV = !!(st.img || '').trim();
+  const msgE = !msg.trim() ? 'Write the message.' : (hasImgV && msg.length > 1024 ? 'With an image, the message can be up to 1,024 characters.' : '');
+  const imgV = (st.img || '').trim();
+  const imgE = imgV && !/^https:\/\/(drive|docs)\.google\.com\//.test(imgV) ? 'Use a Google Drive share link for the image.' : '';
+  // the link is checked right after it is pasted; in this prototype the first check of a link with "private" in it finds no access
+  const drive = !!imgV && !imgE, im = drive ? st.im || '' : '';
+  const check = (v, ok) => { clearTimeout(this._im); if (!/^https:\/\/(drive|docs)\.google\.com\/./.test(v.trim())) { this.setState({ img: v, im: '' }); return; } this.setState({ img: v, im: 'run' }); this._im = setTimeout(() => this.setState({ im: !ok && /private/i.test(v) ? 'no' : 'ok' }), 1000); };
+  // another year is always marked; a date more than two months away also asks to check it
+  const dOk = st.when === 'set' && !!st.date && !!st.time && !dtE0(st), yr = (st.date || '').slice(0, 4), days = dOk ? Math.round((new Date(st.date + 'T00:00') - new Date('2026-12-15T00:00')) / 864e5) : 0, far = days > 60, mon = Math.round(days / 30.4);
+  const fixD = '2026' + (st.date || '').slice(4), canFix = far && yr !== '2026' && fixD > '2026-12-15';
+  const isEd = this.props.view === 'edit', E0 = { brand: 'Test Brand', msg: 'Make a deposit today and get 10% back on your losses until Sunday.', img: '', when: 'set', date: '2026-12-16', time: '18:00' }, dirty = isEd && Object.keys(E0).some((k) => (st[k] || '') !== E0[k]);
+  const noBot = !b[4], noPpl = !!b[4] && !(Number(b[5].replace(/\D/g, '')) > 0), noSend = noBot || noPpl || im === 'no' || im === 'run' || (this.props.view === 'edit' && !dirty);
+  const btnE = btns.map((x) => { const t = (x.text || '').trim(), u = (x.url || '').trim();
+    if (!t && !u) return { t: false, u: false, e: '' };
+    if (t && !u) return { t: false, u: true, e: 'needs a link that starts with https://.' };
+    if (!t && u) return { t: true, u: false, e: 'needs text.' };
+    if (!/^https:\/\/\S+\.\S+/.test(u)) return { t: false, u: true, e: 'needs a link that starts with https://.' };
+    return { t: false, u: false, e: '' }; });
+  const dtE = st.when !== 'set' ? '' : (!st.date || !st.time ? 'Pick a date and time.' : (st.date + 'T' + st.time < '2026-12-15T15:00' ? 'Pick a time in the future.' : ''));
+  const nErr = [msgE, imgE, dtE].filter(Boolean).length + btnE.filter((x) => x.e).length;
+  // one bot sends one broadcast at a time, about 25 messages a second; times are minutes
+  const simQ = (items) => { let end = -1e9; const out = {}; [...items].sort((a, b) => a.at - b.at || a.k - b.k).forEach((x) => { const s = Math.max(x.at, end); end = s + x.n / 1500; out[x.id] = { s, e: end, plan: x.at }; }); return out; };
+  // what each bot already has planned: [name, by, day of December, time, people, waits for approval]
+  const Q = { Spin_VN: [['Morning bonus', 'by Peppe', 15, '14:35', 70000, 'now'], ['Weekend free spins', 'by Victor K', 16, '18:00', 70000], ['VIP weekly reward', 'by Andrii M', 16, '19:00', 70000], ['Midnight bonus', 'by Olena K', 16, '20:00', 70000, 'wait']], Test_G: [['Free spins for you', 'by Andrii M', 16, '19:00', 48210]] };
+  const mins = (d, t) => d * 1440 + Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const hm = (t) => { const x = Math.ceil(t - 1e-6) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const ppl = Number(b[5].replace(/\D/g, '')) || 0, dur = Math.ceil(ppl / 1500);
+  const qAll = (Q[b[0]] || []).map((x, i) => ({ id: 'q' + i, k: i, name: x[0], by: x[1], at: mins(x[2], x[3]), n: x[4], st: x[5] || '' }));
+  const firm = qAll.filter((x) => x.st !== 'wait'), waits = qAll.filter((x) => x.st === 'wait'), isSet = st.when === 'set' && !!st.date && !!st.time && !dtE;
+  const me = isSet ? { id: 'me', k: 99, at: mins((new Date(st.date + 'T00:00') - new Date('2026-12-01T00:00')) / 864e5 + 1, st.time), n: ppl } : null;
+  const full = me ? simQ([...firm, me]) : {}, base = simQ(firm), late = !!me && Math.ceil(full.me.s) > me.at;
+  const first = late ? firm.filter((x) => full[x.id].s < full.me.s).sort((x, y) => full[y.id].s - full[x.id].s)[0] : null;
+  const dly = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''), mv = (name, a, z, tail) => ({ name, w: hm(a) + ' → ~' + hm(z) + tail, d: '+' + dly(Math.ceil(z - 1e-6) - Math.ceil(a - 1e-6)) });
+  const moves = me && ppl ? [...firm.filter((x) => Math.ceil(full[x.id].s) > Math.ceil(base[x.id].s)).map((x) => mv(x.name, base[x.id].s, full[x.id].s, '')),
+    ...waits.map((x) => ({ x, a: simQ([...firm, x])[x.id].s, z: simQ([...firm, me, x])[x.id].s })).filter((o) => Math.ceil(o.z) > Math.ceil(o.a)).map((o) => mv(o.x.name, o.a, o.z, ' if approved'))] : [];
+  // the first later time when nothing waits and nothing moves
+  let free = null;
+  if (me && ppl && (late || moves.length)) for (let t = Math.ceil(me.at / 5) * 5 + 5; t < me.at + 1440; t += 5) { const all = [...qAll, { ...me, at: t }], w = simQ(all), o = simQ(qAll); if (w.me.s <= t && qAll.every((x) => Math.ceil(w[x.id].s) <= Math.ceil(o[x.id].s))) { free = t; break; } }
+  const now = qAll.find((x) => x.st === 'now'), asap = st.when !== 'set' && !!now, tkBad = this.props.view === 'token' && b[0] === 'Test Brand';
+  const qV = { tkBad, npOpen: !st.npMin, npTgCls: 'ntc-tg' + (st.npMin ? ' min' : ''), npTgL: st.npMin ? 'Show details' : 'Hide details', npTg: () => this.setState({ npMin: !this.state.npMin }), nbOpen: !st.nbMin, nbTgCls: 'ntc-tg' + (st.nbMin ? ' min' : ''), nbTgL: st.nbMin ? 'Show details' : 'Hide details', nbTg: () => this.setState({ nbMin: !this.state.nbMin }), tkOpen: !st.tkMin, tkTgCls: 'ntc-tg' + (st.tkMin ? ' min' : ''), tkTgL: st.tkMin ? 'Show details' : 'Hide details', tkTg: () => this.setState({ tkMin: !this.state.tkMin }), durL: ppl ? 'Sending takes about ' + dur + ' min.' : '', noBot, noPpl, noSend: noSend ? 'true' : 'false', sendCls: 'btn btn-primary bi' + (noSend ? ' off' : ''), imRun: im === 'run', imOk: im === 'ok', imNo: im === 'no', imNtc: im === 'no' && !noBot && !noPpl && !tkBad, imW: 'im-w' + (im ? ' st' : ''), imInv: im === 'no' || (tried && !!imgE), imAgain: () => { this.setState({ imM: false }); check(imgV, true); }, imM: !!st.imM && im === 'no', imOpenM: () => this.setState({ imM: true, tplOpen: false, brOpen: false }), imCloseM: () => this.setState({ imM: false }), pvImC: 'nbp-img' + (im === 'no' ? ' no' : ''), pvImT: im === 'no' ? 'No access to the image' : im === 'run' ? 'Checking the image…' : 'Image from the link',
+    nbT: isEd ? 'Edit broadcast' : 'New broadcast', isNew: !isEd, sendL: isEd ? 'Save and send for approval' : 'Send for approval',
+    yrOn: far && !tkBad && !noBot && !noPpl, yrT: 'This is in ' + yr + ', in ' + mon + (mon === 1 ? ' month' : ' months'), yrD: 'Is the year right? Now it’s December 2026.', yrFix: canFix ? 'Change to ' + yMon(fixD) + ', 2026' : '', yrUse: () => this.setState({ date: fixD }), yrOpen: !st.yrMin, yrTgCls: 'ntc-tg' + (st.yrMin ? ' min' : ''), yrTgL: st.yrMin ? 'Show details' : 'Hide details', yrTg: () => this.setState({ yrMin: !this.state.yrMin }),
+    edOn: isEd && !far && !(late || moves.length || asap), edOpen: !st.edMin, edTgCls: 'ntc-tg' + (st.edMin ? ' min' : ''), edTgL: st.edMin ? 'Show details' : 'Hide details', edTg: () => this.setState({ edMin: !this.state.edMin }), edD: 'If you change it, it needs approval again before it starts. Without approval it won’t go out.',
+    qOn: !far && !tkBad && !noBot && !noPpl && im !== 'no' && (late || moves.length > 0 || asap), qOpen: !st.qMin, qTgCls: 'ntc-tg' + (st.qMin ? ' min' : ''), qTgL: st.qMin ? 'Show details' : 'Hide details', qTg: () => this.setState({ qMin: !this.state.qMin }),
+    qT: asap ? '@' + b[4] + ' is busy until about ' + hm(base[now.id].e) : late ? 'Starts about ' + dly(Math.ceil(full.me.s - 1e-6) - me.at) + ' late' : 'Delays ' + (moves.length === 1 ? '1 other broadcast' : moves.length + ' other broadcasts'),
+    qD: asap ? 'It’s sending “' + now.name + '”. If this one is approved before that ends, it starts right after. It can also push back broadcasts planned for later.' : late ? 'At ' + st.time + ' the bot is still sending “' + first.name + '”. This one starts around ' + hm(full.me.s) + '.' : 'A bot sends one broadcast at a time. This one ends around ' + (me ? hm(full.me.e) : '') + '.',
+    nbpCls: 'nbp' + (far || isEd || tkBad || noBot || noPpl || late || moves.length || asap ? ' on' : ''), dtW: 'nb-dt' + (late || far ? ' late' : ''), qHasM: moves.length > 0, qM: moves.length > 3 ? [...moves.slice(0, 2), { name: 'and ' + (moves.length - 2) + ' more', w: '', d: '' }] : moves, qMT: 'Also delays ' + (moves.length === 1 ? '1 broadcast' : moves.length + ' broadcasts'), qFree: free !== null, qFreeL: free !== null ? 'Move to ' + (Math.floor(free / 1440) !== Math.floor(me.at / 1440) ? 'Dec ' + Math.floor(free / 1440) + ', ' : '') + hm(free) : '',
+    qUse: () => { const d = new Date(2026, 11, Math.floor(free / 1440)); this.setState({ time: hm(free), date: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }); } };
+  if (!late) qV.qMT = 'Once this one is approved';
+  return { ...qV,
+    tpls: T.map(([v, label, text]) => ({ v, label, text: text || 'Start with an empty message', on: st.tpl === v, cls: st.tpl === v ? 'fo-i on' : 'fo-i', pick: () => this.setState({ tpl: v, msg: text ? text : this.state.msg, tplOpen: false }) })),
+    tplOpen: !!st.tplOpen, tplBtnCls: 'nb-i' + (st.tplOpen ? ' open' : ''), tplLabel: (T.find((x) => x[0] === st.tpl) || T[0])[1],
+    toggleTpl: () => this.setState({ tplOpen: !this.state.tplOpen, brOpen: false }), closeDd: () => this.setState({ tplOpen: false, brOpen: false }),
+    brands: B.map((x) => ({ note: !x[4] ? 'No bot' : x[5] === '0' ? 'Empty list' : x[2], nCls: 'nb-bc' + (!x[4] || x[5] === '0' ? ' am' : ''), v: x[0], cc: x[1], country: x[2], on: x[0] === st.brand, cls: x[0] === st.brand ? 'fo-i on' : 'fo-i', pick: () => this.setState({ brand: x[0], brOpen: false }) })),
+    brOpen: !!st.brOpen, brBtnCls: 'nb-i' + (st.brOpen ? ' open' : ''), toggleBr: () => this.setState({ brOpen: !this.state.brOpen, tplOpen: false }),
+    br: { name: b[0], cc: b[1], country: b[2], ini, botL: b[4] ? '@' + b[4] : 'No bot connected yet', audL: !b[4] ? 'Nobody to send to yet' : noPpl ? 'Nobody on the list' : b[5] + ' people will get it' },
+    msgH: tried && msgE ? '122px' : '98px', msgBad: tried && !!msgE, msgErr: msgE, msgCls: 'nb-i' + (tried && msgE ? ' err' : ''),
+    imgBad: tried && !!imgE, imgErr: imgE, imgCls: 'nb-i' + ((tried && imgE) || im === 'no' ? ' err' : ''),
+    dtBad: tried && !!dtE, dtErr: dtE, dtCls: 'nb-i' + (tried && dtE ? ' err' : ''),
+    showSum: tried && nErr > 0, sumL: nErr === 1 ? 'Fix 1 field before sending for approval' : 'Fix ' + nErr + ' fields before sending for approval',
+    send: (e) => { if (noSend) { if (e && e.preventDefault) e.preventDefault(); return; } if (nErr) { if (e && e.preventDefault) e.preventDefault(); this.setState({ tried: true, tplOpen: false, brOpen: false }); } },
+    btnErrs: tried ? btnE.map((x, i) => x.e ? { t: 'Button ' + (i + 1) + ' ' + x.e } : null).filter(Boolean) : [],
+    limL: hasImgV ? '1,024' : '4,096', limHint: hasImgV ? 'With an image, Telegram allows up to 1,024 characters.' : 'Telegram allows up to 4,096 characters.',
+    askLeave: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ cancelOpen: true, leaveTo: 'Main.dc.html', tplOpen: false, brOpen: false }); },
+    navGuard: (e) => { const a = e && e.target && e.target.closest ? e.target.closest('a[href]') : null; const h = a ? a.getAttribute('href') : ''; if (!h || h === '#' || h.indexOf('.dc.html') < 0) return; e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); this.setState({ cancelOpen: true, leaveTo: h, tplOpen: false, brOpen: false }); },
+    leaveTo: st.leaveTo || 'Main.dc.html',
+    cancelOpen: !!st.cancelOpen, askCancel: () => this.setState({ cancelOpen: true, leaveTo: 'Main.dc.html', tplOpen: false, brOpen: false }), keepEditing: () => this.setState({ cancelOpen: false }),
+    msg, count: msg.length.toLocaleString('en-US'), onMsg: (e) => this.setState({ msg: e.target.value }),
+    img: st.img, onImg: (e) => check(e.target.value, false), hasImg: !!(st.img || '').trim(),
+    btnRows: btns.map((x, i) => ({ n: i + 1, text: x.text, url: x.url, bad: tried && !!btnE[i].e, err: btnE[i].e, tCls: 'nb-i' + (tried && btnE[i].t ? ' err' : ''), uCls: 'nb-i' + (tried && btnE[i].u ? ' err' : ''), onText: (e) => setBtn(i, 'text', e.target.value), onUrl: (e) => setBtn(i, 'url', e.target.value), remove: () => this.setState({ btns: this.state.btns.filter((_, j) => j !== i) }) })),
+    addBtn: () => { if (this.state.btns.length < 3) this.setState({ btns: [...this.state.btns, { text: '', url: '' }] }); }, btnFull: btns.length >= 3,
+    atSet: st.when === 'set', atAp: st.when !== 'set', setCls: st.when === 'set' ? 'on' : '', apCls: st.when !== 'set' ? 'on' : '',
+    pickSet: () => this.setState({ when: 'set' }), pickAp: () => this.setState({ when: 'ap' }),
+    date: st.date, time: st.time, onDate: (e) => this.setState({ date: e.target.value }), onTime: (e) => this.setState({ time: e.target.value }),
+    tzL: (() => { const off = Number(b[3].slice(3)); if (!st.date || !st.time) return 'The time is in ' + b[2] + ' time (' + b[3] + ').'; const x = new Date(st.date + 'T' + st.time + ':00Z'); x.setUTCHours(x.getUTCHours() + 1 - off); const iso = x.toISOString(), d = iso.slice(0, 10);
+      return st.time + ' in ' + b[2] + ' (' + b[3] + ')' + (off === 1 ? ', same as your time.' : ' is ' + iso.slice(11, 16) + (d < st.date ? ' the day before,' : d > st.date ? ' the next day,' : '') + ' your time.'); })(),
+    pvText: msg.trim() ? msg : 'Your message appears here', pvCls: msg.trim() ? 'nbp-t' : 'nbp-t ph',
+    pvTime: st.when === 'set' ? (st.time || '') : 'after approval', pvBtns, hasPvBtns: pvBtns.length > 0,
+    submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* Ant Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --blue-1: #e6f4ff;
+  --blue-2: #bae0ff;
+  --blue-3: #91caff;
+  --blue-4: #69b1ff;
+  --blue-5: #4096ff;
+  --blue-6: #1677ff;
+  --blue-7: #0958d9;
+  --blue-8: #003eb3;
+  --blue-9: #002c8c;
+  --blue-10: #001d66;
+  --green-1: #f6ffed;
+  --green-2: #d9f7be;
+  --green-3: #b7eb8f;
+  --green-4: #95de64;
+  --green-5: #73d13d;
+  --green-6: #52c41a;
+  --green-7: #389e0d;
+  --green-8: #237804;
+  --green-9: #135200;
+  --green-10: #092b00;
+  --gold-1: #fffbe6;
+  --gold-2: #fff1b8;
+  --gold-3: #ffe58f;
+  --gold-4: #ffd666;
+  --gold-5: #ffc53d;
+  --gold-6: #faad14;
+  --gold-7: #d48806;
+  --gold-8: #ad6800;
+  --gold-9: #874d00;
+  --gold-10: #613400;
+  --red-1: #fff1f0;
+  --red-2: #ffccc7;
+  --red-3: #ffa39e;
+  --red-4: #ff7875;
+  --red-5: #ff4d4f;
+  --red-6: #f5222d;
+  --red-7: #cf1322;
+  --red-8: #a8071a;
+  --red-9: #820014;
+  --red-10: #5c0011;
+  --volcano-1: #fff2e8;
+  --volcano-5: #ff7a45;
+  --volcano-6: #fa541c;
+  --volcano-7: #d4380d;
+  --orange-1: #fff7e6;
+  --orange-5: #ffa940;
+  --orange-6: #fa8c16;
+  --orange-7: #d46b08;
+  --cyan-1: #e6fffb;
+  --cyan-5: #36cfc9;
+  --cyan-6: #13c2c2;
+  --cyan-7: #08979c;
+  --geekblue-1: #f0f5ff;
+  --geekblue-5: #597ef7;
+  --geekblue-6: #2f54eb;
+  --geekblue-7: #1d39c4;
+  --purple-1: #f9f0ff;
+  --purple-5: #9254de;
+  --purple-6: #722ed1;
+  --purple-7: #531dab;
+  --magenta-1: #fff0f6;
+  --magenta-5: #f759ab;
+  --magenta-6: #eb2f96;
+  --magenta-7: #c41d7f;
+  --lime-1: #fcffe6;
+  --lime-5: #bae637;
+  --lime-6: #a0d911;
+  --lime-7: #7cb305;
+  --gray-1: #ffffff;
+  --gray-2: #fafafa;
+  --gray-3: #f5f5f5;
+  --gray-4: #f0f0f0;
+  --gray-5: #d9d9d9;
+  --gray-6: #bfbfbf;
+  --gray-7: #8c8c8c;
+  --gray-8: #595959;
+  --gray-9: #434343;
+  --gray-10: #262626;
+  --gray-11: #1f1f1f;
+  --gray-12: #141414;
+  --gray-13: #000000;
+  --color-primary: var(--blue-6);
+  --color-primary-hover: var(--blue-5);
+  --color-primary-active: var(--blue-7);
+  --color-primary-bg: var(--blue-1);
+  --color-primary-bg-hover: var(--blue-2);
+  --color-primary-border: var(--blue-3);
+  --color-success: var(--green-6);
+  --color-success-bg: var(--green-1);
+  --color-success-border: var(--green-3);
+  --color-warning: var(--gold-6);
+  --color-warning-bg: var(--gold-1);
+  --color-warning-border: var(--gold-3);
+  --color-error: var(--red-5);
+  --color-error-hover: var(--red-4);
+  --color-error-active: var(--red-6);
+  --color-error-bg: var(--red-1);
+  --color-error-border: var(--red-3);
+  --color-info: var(--blue-6);
+  --color-link: var(--blue-6);
+  --color-link-hover: var(--blue-5);
+  --color-link-active: var(--blue-7);
+  --color-text: rgba(0,0,0,0.88);
+  --color-text-secondary: rgba(0,0,0,0.65);
+  --color-text-tertiary: rgba(0,0,0,0.45);
+  --color-text-quaternary: rgba(0,0,0,0.25);
+  --color-text-disabled: rgba(0,0,0,0.25);
+  --color-text-heading: rgba(0,0,0,0.88);
+  --color-text-label: rgba(0,0,0,0.65);
+  --color-text-light-solid: #ffffff;
+  --color-icon: rgba(0,0,0,0.45);
+  --color-icon-hover: rgba(0,0,0,0.88);
+  --color-bg-container: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-layout: #f5f5f5;
+  --color-bg-spotlight: rgba(0,0,0,0.85);
+  --color-bg-mask: rgba(0,0,0,0.45);
+  --color-bg-base: #ffffff;
+  --color-border: #d9d9d9;
+  --color-border-secondary: #f0f0f0;
+  --color-split: rgba(0,0,0,0.06);
+  --color-fill: rgba(0,0,0,0.15);
+  --color-fill-secondary: rgba(0,0,0,0.06);
+  --color-fill-tertiary: rgba(0,0,0,0.04);
+  --color-fill-quaternary: rgba(0,0,0,0.02);
+  --color-menu-dark-bg: #001529;
+  --color-menu-dark-item: rgba(255,255,255,0.65);
+  --color-menu-dark-inline-submenu: #000c17;
+  --shadow: 0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05);
+  --shadow-secondary: 0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05);
+  --shadow-tertiary: 0 1px 2px 0 rgba(0,0,0,0.03), 0 1px 6px -1px rgba(0,0,0,0.02), 0 2px 4px 0 rgba(0,0,0,0.02);
+  --shadow-drawer-right: -6px 0 16px 0 rgba(0,0,0,0.08), -3px 0 6px -4px rgba(0,0,0,0.12), -9px 0 28px 8px rgba(0,0,0,0.05);
+}
+:root {
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space: 16px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-round: 100px;
+  --control-height-sm: 24px;
+  --control-height: 32px;
+  --control-height-lg: 40px;
+  --font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-family-code: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+.ant-h1 { font-family: var(--font-family); font-size: 38px; line-height: 1.2105263157894737; font-weight: 500; }
+.ant-h2 { font-family: var(--font-family); font-size: 30px; line-height: 1.2666666666666666; font-weight: 500; }
+.ant-h3 { font-family: var(--font-family); font-size: 24px; line-height: 1.3333333333333333; font-weight: 500; }
+.ant-h4 { font-family: var(--font-family); font-size: 20px; line-height: 1.4; font-weight: 500; }
+.ant-h5 { font-family: var(--font-family); font-size: 16px; line-height: 1.5; font-weight: 500; }
+.ant-body-lg { font-family: var(--font-family); font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ant-body { font-family: var(--font-family); font-size: 14px; line-height: 1.5714285714285714; font-weight: 400; }
+.ant-body-sm { font-family: var(--font-family); font-size: 12px; line-height: 1.6666666666666667; font-weight: 400; }
+.ant-code { font-family: var(--font-family-code); font-size: 0.875em; font-weight: 400; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Light.ttf"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Medium.ttf"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Semibold.ttf"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Bold.ttf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SF Pro Text"; src: url("fonts/SFProText-Heavy.ttf"); font-weight: 900; font-style: normal; font-display: swap; }

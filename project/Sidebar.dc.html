@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.me{height:auto;min-height:56px;padding:8px 12px;gap:10px}
+.me-av{width:32px;height:32px;border-radius:50%;background:#e5e5ff;color:#0000ff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.me-t{display:flex;flex-direction:column;min-width:0;flex:1;line-height:18px}
+.me-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(0,0,0,0.88);font-weight:500}
+.me-s{font-size:12px;color:rgba(0,0,0,0.55);white-space:nowrap}
+.pop-h{padding:4px 12px 2px;font-size:12px;color:rgba(0,0,0,0.55)}
+.pop-sep{height:1px;background:#e6e6f0;margin:4px 0}
+.sd-scrim{position:fixed;inset:0;z-index:55;border:0;padding:0;margin:0;background:transparent;cursor:default}
+.pop-dg{color:#d92d20!important;border:0;background:none;font:inherit;width:100%}
+.pop-dg:hover{background:#fef3f2!important}
+@keyframes lo-mask-in{from{opacity:0}to{opacity:1}}
+@keyframes lo-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.lo-mask{position:fixed;inset:0;z-index:1000;background:rgba(16,16,40,0.42);animation:lo-mask-in .2s ease-out both}
+.lo-wrap{position:fixed;inset:0;z-index:1001;display:flex;justify-content:center;align-items:flex-start;padding:180px 16px 40px}
+.lo{width:400px;max-width:100%;background:#fff;border-radius:16px;padding:24px;box-shadow:0 24px 48px -12px rgba(16,24,40,0.18),0 4px 8px rgba(16,24,40,0.06);font-family:var(--font-family);color:rgba(0,0,0,0.88);animation:lo-in .26s cubic-bezier(.2,.8,.2,1) both}
+.lo h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.lo p{margin:6px 0 0;font-size:14px;line-height:22px;color:rgba(0,0,0,0.65)}
+.lo-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.lo-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500;text-decoration:none}
+.lo-f .btn-red{background:#d92d20;border-color:#d92d20;color:#fff!important}
+.lo-f .btn-red:hover{background:#b42318;border-color:#b42318}
+@media (prefers-reduced-motion:reduce){.lo,.lo-mask{animation:none}}
+.acct-pop{left:8px;right:8px;bottom:calc(100% + 6px);z-index:60;animation:sd-pop-in .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom left}
+@keyframes sd-pop-in{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+.pop-back{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border:0;background:none;border-radius:6px;font:inherit;font-size:12px;font-weight:600;color:rgba(0,0,0,0.55);cursor:pointer;text-align:left}
+.pop-back:hover{background:#f5f5fa;color:rgba(0,0,0,0.88)}
+.tz-l{max-height:240px;overflow-y:auto;border-top:1px solid #e6e6f0;margin-top:2px;padding-top:4px}
+@media (prefers-reduced-motion:reduce){.acct-pop{animation:none}}
+.pop-b{border:0;background:none;font:inherit;width:100%;text-align:left}
+.ep{width:480px;padding:0;overflow:hidden}
+.ep-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 16px 24px;border-bottom:1px solid #e6e6f0}
+.ep-hd{display:flex;align-items:center;gap:12px;min-width:0}
+.ep-av{width:40px;height:40px;border-radius:50%;background:#e5e5ff;color:#0000ff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ep-tt{display:flex;flex-direction:column;min-width:0}
+.ep-tt h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.ep-tt span{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-x{width:32px;height:32px;border:0;border-radius:8px;background:none;color:rgba(0,0,0,0.45);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ep-x:hover{background:#f5f5fa;color:rgba(0,0,0,0.88)}
+.ep-b{padding:20px 24px 4px}
+.ep-fi{display:flex;flex-direction:column;gap:6px;margin:0 0 20px}
+.ep-l{font-size:14px;line-height:22px;color:rgba(0,0,0,0.88)}
+.ep-l.req::before{content:"*";color:#d92d20;margin-right:4px}
+.ep-in{height:40px;width:100%;box-sizing:border-box;border:1px solid #dedeea;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:rgba(0,0,0,0.88);background:#fff;transition:border-color .15s,box-shadow .2s}
+.ep-in:hover{border-color:#c7c7ff}
+.ep-in:focus{outline:none;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.ep-in:disabled{background:#f5f5fa;color:rgba(0,0,0,0.45);cursor:not-allowed}
+.ep-help{margin:0;font-size:13px;line-height:20px;color:rgba(0,0,0,0.45)}
+.ep-err{margin:0;font-size:13px;line-height:20px;color:#d92d20}
+.ep-2fa{padding:14px 16px;border-radius:12px;background:#f5f5fa;margin:4px 0 20px}
+.ep-2h{display:flex;align-items:center;gap:8px}
+.ep-2h b{font-weight:600;font-size:14px}
+.ep-on{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;color:#067647;background:#ecfdf3;border:1px solid #abefc6}
+.ep-2fa p{margin:6px 0 0;font-size:13px;line-height:20px;color:rgba(0,0,0,0.55)}
+.ep-f{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px 20px;border-top:1px solid #e6e6f0}
+.ep-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.ep-f .btn[disabled]{background:#f5f5fa;color:rgba(0,0,0,0.25);border-color:#dedeea;cursor:not-allowed}
+@keyframes ep-t-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.ep-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1002;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#101828;color:#fff;font-family:var(--font-family);font-size:14px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);white-space:nowrap;animation:ep-t-in .28s cubic-bezier(.2,.8,.2,1) both}
+.ep-toast svg{color:#6ce9a6}
+@keyframes up-spin{to{transform:rotate(360deg)}}
+@keyframes up-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes up-shim{from{background-position:-60px 0}to{background-position:60px 0}}
+.up-card{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;padding:10px 12px;border:1px solid #e6e6f0;border-radius:12px;background:#fff;text-decoration:none;color:rgba(0,0,0,0.88);box-shadow:0 1px 2px rgba(16,24,40,0.05);animation:up-in .3s cubic-bezier(.2,.8,.2,1) both;transition:border-color .15s,box-shadow .15s}
+.up-card:hover{border-color:#c7c7ff;box-shadow:0 0 0 3px #f0f0ff}
+.up-r{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px}
+.up-spin{color:#0000ff;flex:none;animation:up-spin .9s linear infinite}
+.up-t{font-weight:600;flex:1;min-width:0;color:rgba(0,0,0,0.88)}
+.up-p{font-size:12px;font-weight:600;color:#0000ff;font-variant-numeric:tabular-nums}
+.up-bar{display:block;height:4px;border-radius:99px;background:#ececf4;overflow:hidden}
+.up-bar i{display:block;height:100%;width:62%;border-radius:99px;background:#0000ff linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent) no-repeat;background-size:60px 100%;animation:up-shim 1.4s linear infinite}
+.up-s{font-size:12px;line-height:16px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-ic{flex:none}
+.up-card.ok .up-ic{color:#12a150}
+.up-card.bad .up-ic{color:#d92d20}
+.up-card.ok{border-color:#b7ebc6;background:#f3fbf5}
+.up-card.ok:hover{border-color:#7fd39a;box-shadow:0 0 0 3px #e3f6e9}
+.up-card.bad{border-color:#fecdca;background:#fff6f5}
+.up-card.bad:hover{border-color:#fda29b;box-shadow:0 0 0 3px #fee4e2}
+.up-go{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;color:#0000ff;flex:none}
+.up-card.bad .up-go{color:#b42318}
+.up-card.ok .up-go{color:#12733a}
+.up-s b{font-weight:600;color:rgba(0,0,0,0.75)}
+@media (prefers-reduced-motion:reduce){.up-card,.up-spin,.up-bar i{animation:none}}
+</style>
+</helmet>
+<div class="sd">
+<div class="sd-logo">KZ Broadcast</div>
+<nav aria-label="Main" style="display: flex; flex-direction: column">
+<sc-if value="{{isBroadcasts}}" hint-placeholder-val="{{false}}"><a class="ni sel" aria-current="page" href="Main.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg><span>Broadcasts</span></a></sc-if><sc-if value="{{notBroadcasts}}" hint-placeholder-val="{{true}}"><a class="ni" href="Main.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg>Broadcasts</a></sc-if>
+<sc-if value="{{isTemplates}}" hint-placeholder-val="{{false}}"><a class="ni sel" aria-current="page" href="Templates.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>Templates</a></sc-if><sc-if value="{{notTemplates}}" hint-placeholder-val="{{true}}"><a class="ni" href="Templates.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>Templates</a></sc-if>
+<sc-if value="{{isBrands}}" hint-placeholder-val="{{false}}"><a class="ni sel" aria-current="page" href="Brands.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M5 13v8h14v-8"></path></svg>Brands</a></sc-if><sc-if value="{{notBrands}}" hint-placeholder-val="{{true}}"><a class="ni" href="Brands.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M5 13v8h14v-8"></path></svg>Brands</a></sc-if>
+<sc-if value="{{isUsers}}" hint-placeholder-val="{{false}}"><a class="ni sel" aria-current="page" href="Users.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"></path></svg>Users</a></sc-if><sc-if value="{{notUsers}}" hint-placeholder-val="{{true}}"><a class="ni" href="Users.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"></path></svg>Users</a></sc-if>
+<sc-if value="{{isAuditLogs}}" hint-placeholder-val="{{false}}"><a class="ni sel" aria-current="page" href="AuditLogs.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5"></path><path d="M3 4v4.5h4.5M12 7.5V12l3 2"></path></svg>Audit Logs</a></sc-if><sc-if value="{{notAuditLogs}}" hint-placeholder-val="{{true}}"><a class="ni" href="AuditLogs.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5"></path><path d="M3 4v4.5h4.5M12 7.5V12l3 2"></path></svg>Audit Logs</a></sc-if>
+</nav>
+<div style="flex-grow: 1"></div>
+<div style="padding: 0 12px 12px"><sc-if value="{{upProc}}" hint-placeholder-val="{{false}}"><a class="up-card" href="UploadListChecking.dc.html" aria-label="Updating the list, 62 percent. Open upload"><span class="up-r"><svg class="up-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg><span class="up-t">Updating list…</span><span class="up-p">62%</span></span><span class="up-bar" aria-hidden="true"><i></i></span><span class="up-s">livechat-export-dec-10.csv</span></a></sc-if>
+<sc-if value="{{upDone}}" hint-placeholder-val="{{false}}"><a class="up-card ok" href="UploadListDone.dc.html" aria-label="List updated: 286 410 people added. Open to see the results"><span class="up-r"><svg class="up-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="up-t">List updated</span><span class="up-go">View<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></span></a></sc-if>
+<sc-if value="{{upFail}}" hint-placeholder-val="{{false}}"><a class="up-card bad" href="UploadListFailed.dc.html" aria-label="List update failed. Open to see the error and upload again"><span class="up-r"><svg class="up-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7.5v5.5M12 16.5v.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path></svg><span class="up-t">Update failed</span><span class="up-go">Details<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></span></span></a></sc-if>
+<a class="btn btn-default bi" href="UploadList.dc.html" style="width: 100%">Upload List<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"></path></svg></span></a></div>
+<div style="display: flex; flex-direction: column; padding: 8px 0; position: relative; border-top: 1px solid #e6e6f0">
+<button type="button" class="ni me" onClick="{{toggleAcct}}" aria-haspopup="menu" aria-expanded="{{acctOpen}}" aria-label="Account and time zone: {{myName}}, your time {{tzLabel}}"><span class="me-av" data-p="{{ini}}" aria-hidden="true">{{ini}}</span><span class="me-t"><span class="me-n">{{myName}}</span><span class="me-s">Your time: {{tzLabel}}</span></span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m5 15 7-7 7 7"></path></svg></button>
+<sc-if value="{{acctOpen}}" hint-placeholder-val="{{false}}"><button type="button" class="sd-scrim" tabindex="-1" aria-label="Close menu" onClick="{{closeMenu}}"></button></sc-if>
+<sc-if value="{{menuOnly}}" hint-placeholder-val="{{false}}">
+<div class="pop acct-pop" role="menu">
+<div class="pop-h">Your time</div>
+<button type="button" role="menuitem" class="pop-i" onClick="{{toggleTime}}" aria-haspopup="menu" style="display: flex; justify-content: space-between; width: 100%"><span>{{tzLabel}}</span><span class="lnk">Change</span></button>
+<div class="pop-sep"></div>
+<button type="button" role="menuitem" class="pop-i pop-b" onClick="{{openProfile}}">Edit profile</button>
+<button type="button" role="menuitem" class="pop-i pop-dg" onClick="{{askLogout}}">Log out</button>
+</div>
+</sc-if>
+<sc-if value="{{timeOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop acct-pop" role="menu" aria-label="Your time zone">
+<button type="button" class="pop-back" onClick="{{toggleTime}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>Your time zone</button>
+<div class="tz-l"><sc-for list="{{zones}}" as="z" hint-placeholder-count="6"><button type="button" role="menuitem" class="{{z.cls}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for></div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{profileOpen}}" hint-placeholder-val="{{false}}"><div class="lo-mask" aria-hidden="true"></div>
+<div class="lo-wrap" style="padding-top: 96px"><div class="lo ep" role="dialog" aria-modal="true" aria-labelledby="ep-t">
+<div class="ep-h"><div class="ep-hd"><span class="ep-av" data-p="{{ini}}" aria-hidden="true">{{ini}}</span><div class="ep-tt"><h2 id="ep-t">Edit profile</h2><span>{{myName}}</span></div></div><button type="button" class="ep-x" aria-label="Close" onClick="{{closeProfile}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="ep-b">
+<div class="ep-fi"><label class="ep-l req" for="ep-nm">Name</label><input class="ep-in" id="ep-nm" value="{{draftName}}" onChange="{{onName}}" autocomplete="name">
+<sc-if value="{{nameErr}}" hint-placeholder-val="{{false}}"><p class="ep-err">Name can't be empty</p></sc-if></div>
+<div class="ep-fi"><label class="ep-l req" for="ep-em">Email</label><input class="ep-in" id="ep-em" type="email" value="{{myEmail}}" disabled=""><p class="ep-help">Ask an admin if your email needs to change.</p></div>
+<div class="ep-2fa"><div class="ep-2h"><b>Two-factor authentication</b><span class="ep-on">On</span></div><p>Required at every login. Enabled on 09/12/2026. You can't turn off your own. If you lose the app, sign in with a backup code.</p></div>
+</div>
+<div class="ep-f"><button type="button" class="btn btn-default" onClick="{{closeProfile}}">Cancel</button><button type="button" class="btn btn-primary" disabled="{{nameSame}}" onClick="{{saveProfile}}">Save changes</button></div>
+</div></div></sc-if>
+<sc-if value="{{profSaved}}" hint-placeholder-val="{{false}}"><div class="ep-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Profile saved</span></div></sc-if>
+<sc-if value="{{logoutOpen}}" hint-placeholder-val="{{false}}"><div class="lo-mask" aria-hidden="true"></div>
+<div class="lo-wrap"><div class="lo" role="alertdialog" aria-modal="true" aria-labelledby="lo-t" aria-describedby="lo-d">
+<h2 id="lo-t">Log out?</h2>
+<p id="lo-d">You'll need your password and a 2FA code to log in again.</p>
+<div class="lo-f"><button type="button" class="btn btn-default" onClick="{{cancelLogout}}">Cancel</button><a class="btn btn-red" href="Login.dc.html">Log out</a></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active": {"editor": "enum", "options": ["Broadcasts", "Templates", "Brands", "Users", "AuditLogs"], "default": "Broadcasts"}, "viewer": {"editor": "enum", "options": ["Admin", "User"], "default": "Admin"}, "upload": {"editor": "enum", "options": ["", "proc", "done", "fail"], "default": ""}, "$preview": {"width": 200, "height": 900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { menu: null, tz: 13 }; }
+renderVals() {
+  const a = this.props.active ?? 'Broadcasts', isU = this.props.viewer === 'User', NM = isU ? 'Andrii Mykiievych' : 'Hlib Herashchenko';
+  const v = {};
+  ['Broadcasts','Statistics','Templates','Brands','Users','AuditLogs'].forEach((k) => { v['is' + k] = a === k; v['not' + k] = a !== k; });
+  // users and audit logs are for admins only
+  if (isU) ['Users', 'AuditLogs'].forEach((k) => { v['is' + k] = false; v['not' + k] = false; });
+  const zones = [];
+  for (let i = -12; i <= 12; i++) zones.push({ label: 'UTC ' + (i > 0 ? '+' + i : i), cls: (i + 12 === this.state.tz) ? 'pop-i on' : 'pop-i', pick: () => this.setState({ tz: i + 12, menu: 'acct' }) });
+  const t = this.state.tz - 12;
+  return { ...v, upProc: this.props.upload === 'proc', upDone: this.props.upload === 'done', upFail: this.props.upload === 'fail', zones, tzLabel: 'UTC ' + (t > 0 ? '+' + t : t), timeOpen: this.state.menu === 'time', menuOnly: this.state.menu === 'acct', acctOpen: this.state.menu === 'acct' || this.state.menu === 'time',
+    toggleTime: () => this.setState({ menu: this.state.menu === 'time' ? 'acct' : 'time' }),
+    toggleAcct: () => this.setState({ menu: this.state.menu === 'acct' ? null : 'acct' }),
+    closeMenu: () => this.setState({ menu: null }),
+    logoutOpen: !!this.state.lo, askLogout: () => this.setState({ menu: null, lo: true }), cancelLogout: () => this.setState({ lo: false }),
+    myEmail: isU ? 'a.mykiievych@umber.tech' : 'h.herashchenko@umber.tech', myName: this.state.name || NM, ini: (this.state.name || NM).split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase(),
+    profileOpen: !!this.state.ep, draftName: this.state.draft != null ? this.state.draft : (this.state.name || NM),
+    nameErr: this.state.draft != null && !String(this.state.draft).trim(), nameSame: this.state.draft == null || !String(this.state.draft).trim() || String(this.state.draft).trim() === (this.state.name || NM),
+    onName: (e) => this.setState({ draft: e.target.value }),
+    openProfile: () => this.setState({ menu: null, ep: true, draft: null }), closeProfile: () => this.setState({ ep: false, draft: null }),
+    saveProfile: () => { const n = String(this.state.draft || '').trim(); if (!n) return; clearTimeout(this._pt); this.setState({ name: n, ep: false, draft: null, saved: true }); this._pt = setTimeout(() => this.setState({ saved: false }), 3500); },
+    profSaved: !!this.state.saved };
+}
+}
+</script>
+</body>
+</html>

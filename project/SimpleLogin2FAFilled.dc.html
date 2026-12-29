@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple · Log in · 2FA filled · KZ Broadcast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.au{min-height:900px;box-sizing:border-box;padding:48px;background:#f5f6fa;display:flex;flex-direction:column;gap:28px;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif;color:#101828;-webkit-font-smoothing:antialiased}
+.au a{color:#0000ff;text-decoration:none;font-weight:500}
+.au a:hover{text-decoration:underline}
+.au-c{width:100%;max-width:480px;box-sizing:border-box;background:#fff;border-radius:24px;border:1px solid #eaecf0;box-shadow:0 24px 48px -28px rgba(30,30,120,0.22),0 1px 3px rgba(16,24,40,0.04)}
+.fm{padding:44px 48px 40px}
+.fm-in{display:flex;flex-direction:column}
+h1.t{margin:0 0 8px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-0.025em;color:#101828}
+.lead{margin:0 0 28px;font-size:15px;line-height:22px;color:#667085}
+.lead b{color:#101828;font-weight:600}
+.btn{width:100%;height:50px;border:0;border-radius:12px;background:#0000ff;color:#fff !important;font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none !important;box-shadow:0 10px 24px -10px rgba(0,0,255,0.7);transition:background-color .15s,transform .12s}
+.btn:hover{background:#0000d6}
+.btn:active{transform:scale(.98)}
+.note{margin:22px 0 0;text-align:center;font-size:13px;line-height:20px;color:#667085}
+.otp{display:flex;gap:10px;margin:4px 0 22px}
+.otp input{width:100%;min-width:0;height:58px;box-sizing:border-box;border-radius:12px;border:1px solid #c7c7ff;background:#fff;text-align:center;font:inherit;font-size:22px;font-weight:600;color:#101828;transition:border-color .15s,box-shadow .2s,background-color .15s}
+.otp input:focus{outline:none;border-color:#0000ff;background:#fff;box-shadow:0 0 0 4px #e5e5ff}
+.otp .sp{flex:0 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sl-lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-0.01em;color:#101828}
+.sl-m{width:32px;height:32px;border-radius:10px;background:#0000ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -8px rgba(0,0,255,0.6)}
+</style>
+</helmet>
+<div class="au"><div class="sl-lg"><span class="sl-m" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span>KZ Broadcast</div><div class="au-c">
+<div class="fm"><div class="fm-in"><h1 class="t">Enter your code</h1><p class="lead">Open your authenticator app and enter the 6-digit code for <b>KZ Broadcast</b>.</p><form onSubmit="{{submit}}"><fieldset style="border: 0; padding: 0; margin: 0"><legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #344054">Verification code</legend><div class="otp" role="group" aria-label="6-digit code"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="4" aria-label="Digit 1" autocomplete="one-time-code" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="8" aria-label="Digit 2" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="2" aria-label="Digit 3" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"><span class="sp" aria-hidden="true"></span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="9" aria-label="Digit 4" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="1" aria-label="Digit 5" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="5" aria-label="Digit 6" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onFocus="{{otpFocus}}"></div></fieldset><a class="btn" href="Main.dc.html">Verify and log in<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></form><div class="row" style="margin-top: 20px; font-size: 14px"><a href="SimpleLogin.dc.html">← Back to log in</a><a href="SimpleLoginBackup.dc.html">Use a backup code</a></div><p class="note">Lost access to your authenticator? Ask an admin to reset 2FA.</p></div></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+renderVals() {
+  const boxes = (t) => { const w = t && t.closest ? t.closest('.otp') : null; return w ? Array.prototype.slice.call(w.querySelectorAll('input')) : []; };
+  return {
+    otpIn: (e) => { const t = e.target; const d = String(t.value || '').replace(/\D/g, ''); t.value = d.slice(-1); if (t.value) { const b = boxes(t), i = b.indexOf(t); if (b[i + 1]) b[i + 1].focus(); } },
+    otpKey: (e) => { const t = e.target, b = boxes(t), i = b.indexOf(t);
+      if (e.key === 'Backspace' && !t.value && b[i - 1]) { e.preventDefault(); b[i - 1].value = ''; b[i - 1].focus(); }
+      else if (e.key === 'ArrowLeft' && b[i - 1]) { e.preventDefault(); b[i - 1].focus(); }
+      else if (e.key === 'ArrowRight' && b[i + 1]) { e.preventDefault(); b[i + 1].focus(); } },
+    otpFocus: (e) => { if (e.target.select) e.target.select(); },
+    submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+  };
+}
+}
+</script>
+</body>
+</html>

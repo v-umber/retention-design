@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groups · KZ Broadcast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.bc{position:relative;display:flex;align-items:center;gap:6px;min-width:0;cursor:default}
+.bc .t{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.bc-m{flex:none;font-size:11px;line-height:20px;font-weight:600;padding:0 7px;border-radius:999px;background:#ececf4;color:#4a4a68}
+.bc-tip{display:none;position:absolute;top:calc(100% + 8px);left:-12px;width:260px;z-index:30;padding:12px 14px;background:#fff;color:rgba(0,0,0,0.88);font-size:13px;line-height:20px;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06)}
+.bc-tip::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@keyframes rp-tip-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bc.has-m:hover .bc-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.bc .br-n{display:flex;align-items:center;gap:6px;min-width:0}
+.bc .br-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bc .br-m{flex:none;font-size:11px;line-height:18px;font-weight:600;padding:0 6px;border-radius:999px;background:#ececf4;color:#4a4a68;cursor:default}
+.bc .br-cc{flex:none;font-size:11px;line-height:16px;font-weight:600;padding:0 5px;border-radius:4px;border:1px solid #dedeea;color:rgba(0,0,0,0.55);letter-spacing:.02em}
+.bc-tip .bt-tt{font-size:12px;font-weight:600;color:rgba(0,0,0,0.45);margin-bottom:6px}
+.bc-tip .bt-r + .bt-r{margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f6}
+.bc-tip .bt-h{display:flex;align-items:center;gap:6px;font-weight:600}
+.bc-tip .bt-s{font-size:12px;color:rgba(0,0,0,0.5)}
+.bt-c{margin-left:auto;padding-left:12px;font-weight:400;font-size:12px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.bt-sl{font-weight:400;color:rgba(0,0,0,0.35)}
+.br-cc{flex:none;font-size:11px;line-height:16px;font-weight:600;padding:0 5px;border-radius:4px;border:1px solid #dedeea;color:rgba(0,0,0,0.55);letter-spacing:.02em}
+.li:hover{position:relative;z-index:5}
+.lst{--cols:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) 132px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px;padding:0 6px 6px;display:flex;flex-direction:column;gap:6px}
+.lr{display:grid;grid-template-columns:var(--cols);gap:16px;align-items:center;padding:14px 16px}
+.lh{padding:14px 16px 4px;font-size:13px;color:rgba(0,0,0,0.65);font-weight:500}
+.li{background:#fff;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,0.04);transition:box-shadow .2s}
+.li:hover{box-shadow:0 1px 2px 0 rgba(16,24,40,0.06),0 0 0 1px #dedeea}
+.lst-b{display:flex;flex-direction:column;gap:6px}
+.c2{display:flex;flex-direction:column;min-width:0}
+.c2 .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c2 .t1 a{color:inherit;text-decoration:none}
+.c2 .t1 a:hover{color:#0000ff}
+.c2 .t2{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lst .t{display:inline-flex;align-items:center;background:color-mix(in srgb,currentColor 7%,#fff)!important;border:1px solid color-mix(in srgb,currentColor 22%,#fff);border-radius:999px;padding:0 10px;height:24px;line-height:22px;font-size:12px;font-weight:600}
+.lst .t.a-rw{color:#3538cd}
+.lst .t.b-tag{color:#475467}
+.lst .t.a-ro{color:#0e7490}
+.lst .avs .av{width:28px;height:28px;font-size:11px;font-weight:600}
+.btn-soft{height:32px;padding:0 12px;border-radius:8px;background:#e5e5ff;color:#0000ff!important;border:0;font:inherit;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn-soft:hover{background:#c7c7ff}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:12px;position:relative}
+.act .btn-soft{width:72px}
+.btn-i.ed{text-decoration:none;color:#0000ff}
+.btn-i.ed:hover{background:#e5e5ff;border-color:#c7c7ff;color:#0000ff}
+.btn-i{width:32px;height:32px;padding:0;border-radius:8px;border:1px solid #dedeea;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.65);cursor:pointer}
+.btn-i.dg{color:#b42318}
+.btn-i.dg:hover{background:#ffe1df;border-color:#ffa39e}
+.act .dd{right:0;left:auto;top:36px;min-width:120px}
+.lr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 16px;color:rgba(0,0,0,0.45);font-size:13px;text-align:center;background:#fff;border-radius:8px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ft .pager{gap:4px;padding:0}
+.ft .pager .pg{min-width:32px;height:32px;padding:0 6px;border-radius:8px;border:0;color:rgba(0,0,0,0.65);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.ft .pager .pg.on{background:#e5e5ff;color:#0000ff;font-weight:600}
+.ft .pager .pg.nav{border:1px solid #dedeea;background:#fff}
+.ft .pager .pg.dis{color:rgba(0,0,0,0.25);border-color:#ececf4}
+.ft-n{font-size:13px;color:rgba(0,0,0,0.45)}
+.hd.hd-f{align-items:stretch}
+.hd-f .acts{flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.fw{position:relative}
+.fw > .inp.dr{height:32px;font-size:14px;width:168px;padding:0 10px 0 12px;color:rgba(0,0,0,0.88);border-radius:8px;transition:border-color .15s,box-shadow .2s,background-color .15s,color .15s}
+.fw > .inp.dr .chev{color:rgba(0,0,0,0.3);flex:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),color .15s}
+.fw > .inp.dr .fv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.fw > .inp.dr.ph .fv{color:rgba(0,0,0,0.45)}
+.fw > .inp.dr.open{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.fw > .inp.dr.open .chev{transform:rotate(180deg);color:#0000ff}
+.fw > .inp.dr.on{background:#f5f5ff;border-color:#c7c7ff;color:#0000ff;font-weight:500}
+.fw > .inp.dr.on .chev{visibility:hidden}
+.fw > .inp.dr.on.open{border-color:#0000ff}
+.fx-x{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;animation:rp-fade .16s ease-out both}
+.fx-x:hover{background:#0000ff;color:#fff}
+.fw .dd{top:36px;right:0;min-width:168px}
+.ddi.on{background:var(--color-primary-bg);color:var(--sider-item-active-text);font-weight:500}
+.hs-w{position:relative;display:flex;align-items:center;min-width:0}
+.hs{display:flex;align-items:center;gap:6px;width:100%;max-width:240px;height:32px;margin:-6px 0 -4px -9px;padding:0 26px 0 10px;border:1px solid transparent;background:#f8f8fc;border-radius:8px;box-shadow:none;color:rgba(0,0,0,0.3);cursor:text;transition:background-color .15s,border-color .15s,box-shadow .2s,color .15s}
+.hs:hover{background:#f8f8fc;border-color:transparent}
+.hs:focus-within{background:#fff;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff;color:#0000ff}
+.hs.on{background:#f8f8fc;border-color:transparent;color:#0000ff}
+.hs.on:focus-within{border-color:#0000ff}
+.hs-ic{flex:none}
+.hs-i{flex:1 1 auto;min-width:0;height:100%;border:0;padding:0;background:transparent;outline:none;font:inherit;font-size:13px;font-weight:400;color:rgba(0,0,0,0.88)}
+.hs-i::placeholder{color:rgba(0,0,0,0.4);font-weight:400;opacity:1;transition:color .15s}
+.hs:hover .hs-i::placeholder{color:rgba(0,0,0,0.5)}
+.hs:focus-within .hs-i::placeholder{color:rgba(0,0,0,0.3)}
+.hs-i::-webkit-search-cancel-button,.hs-i::-webkit-search-decoration{-webkit-appearance:none;display:none}
+@keyframes rp-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.hs-x{position:absolute;left:calc(min(100%, 240px) - 31px);top:50%;margin-top:-8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;animation:rp-fade .16s ease-out both;transition:background-color .15s,color .15s}
+.hs-x:hover{background:#0000ff;color:#fff}
+.tbl td.q-empty{padding:40px 16px;text-align:center;color:rgba(0,0,0,0.45);font-size:13px}
+.tbl tr.q-e:hover td{background:none}
+.hd{flex-wrap:nowrap}
+.hd > .hd-t{flex:1 1 auto}
+.hd > .acts{flex:none;margin-left:auto}
+.hd-t .tabs{display:inline-flex;align-self:flex-start;margin:8px 0 0;padding:3px;gap:2px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.tabs .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);padding:4px 12px;line-height:22px;border-radius:9px;text-decoration:none}
+.tabs .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.tabs .tb.on,.tabs .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.tabs .tb .bdg.n{background:rgba(0,0,0,0.06);color:rgba(0,0,0,0.65)}
+.tabs .tb.on .bdg.n{background:#e5e5ff;color:#0000ff}
+.avs{display:flex;align-items:center}
+.avs .av{box-shadow:0 0 0 2px #fff;margin-left:-6px}
+.avs .av:first-child{margin-left:0}
+.avs .more-n{margin-left:8px;font-size:12px;color:var(--color-text-tertiary)}
+.gname{display:flex;flex-direction:column;min-width:0;line-height:20px}
+.gdesc{font-size:12px;color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br{display:flex;gap:6px;flex-wrap:wrap}
+
+.lst{--cols:minmax(140px,1.6fr) minmax(150px,1.2fr) minmax(120px,1fr) 116px;container-type:inline-size}
+.lst .avs .av{width:26px;height:26px;font-size:10px}
+.avs{flex-wrap:nowrap;min-width:0}
+.avs .more-n{white-space:nowrap}
+.bc .t{flex:0 1 auto;min-width:0}
+.bc-m{flex:none}
+.bc-m.nw,.bc .t.x2{display:inline-block}
+.bc-m.nn{display:none}
+.bc.two:hover .bc-tip{display:none}
+@container (max-width: 1040px){
+.lst{--cols:minmax(130px,1.6fr) minmax(120px,1fr) minmax(110px,1fr) 116px}
+.bc .t.x2,.bc-m.nw{display:none}
+.bc-m.nn{display:inline-block}
+.avs .more-n{display:none}
+.bc.two:hover .bc-tip{display:block}
+}
+.avs{position:relative;cursor:default}
+.lst .avs .av.av-m{background:#ececf4;color:#4a4a68;font-weight:600}
+.av.av-c0{background:#e5e5ff;color:#0000cc}
+.av.av-c1{background:#ccfbf1;color:#0f766e}
+.av.av-c2{background:#fef0c7;color:#b54708}
+.av.av-c3{background:#fce7f6;color:#c11574}
+.av.av-c4{background:#dcfae6;color:#067647}
+.av.av-c5{background:#ede9fe;color:#5925dc}
+.avs.has-m:hover .mb-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.mb-tip{width:220px}
+.mt-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-weight:500}
+.mt-r .av{width:22px!important;height:22px!important;font-size:9px!important;box-shadow:none!important;margin:0!important}
+.cf{width:460px;padding:24px;border-radius:16px}
+.cf-h{display:flex;gap:14px;align-items:flex-start}
+.cf-ic{width:40px;height:40px;border-radius:50%;background:#fee4e2;color:#b42318;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cf h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.cf p{margin:6px 0 0;color:rgba(0,0,0,0.65);font-size:14px;line-height:22px}
+.cf-g{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:#f5f5fa}
+.cf-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.cf-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.btn-red{background:#d92d20;border-color:#d92d20;color:#fff}
+.btn-red:hover{background:#b42318;border-color:#b42318;color:#fff}
+.li.fresh{box-shadow:0 0 0 1.5px #c7c7ff;background:#f7f7ff}
+.bi-r input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:0;flex:none;border-radius:5px;border:1.5px solid #c9c9d6;background:#fff center/10px 10px no-repeat;cursor:pointer;transition:background-color .12s,border-color .12s,box-shadow .15s}
+.bi-r input[type=checkbox]:hover{border-color:#0000ff}
+.bi-r input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px #e5e5ff}
+.bi-r input[type=checkbox]:checked{background-color:#0000ff;border-color:#0000ff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")}
+.pn-s input[type="search"],.pn-s input[type="search"]:focus-visible{outline:0!important;box-shadow:none!important}.pn-s input::-webkit-search-cancel-button{-webkit-appearance:none}.pn-f .btn:disabled{color:rgba(0,0,0,0.3)!important}.pn-s:focus-within{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+/* edit group: side drawer, same as Edit user */
+.ue{width:520px;padding:0;border-radius:16px;overflow:visible}
+.ue-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 16px 24px;border-bottom:1px solid #e6e6f0}
+.ue-hd{display:flex;align-items:center;gap:12px;min-width:0}
+.ue h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.ue-b{padding:20px 24px 4px}
+.ue .fi{margin:0 0 20px;gap:6px}
+.ue .inp{height:40px;font-size:14px}
+.ue-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px 20px;border-top:1px solid #e6e6f0}
+.ue-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.ue-ed{display:flex;flex-direction:column;max-height:100%}
+@keyframes rp-drawer-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.drawer.ue-dr{top:12px;right:12px;bottom:12px;width:420px;max-width:calc(100% - 24px);height:auto;min-height:0;max-height:none;padding:0;background:#fff;border:1px solid #e6e6f0;border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,0.18),0 4px 10px rgba(16,24,40,0.06);z-index:40;overflow:hidden;flex:none;animation:rp-drawer-in .32s cubic-bezier(.2,.8,.2,1) both}
+.drawer.ue-dr > .ue-h{background:#f0f0f6;border-bottom:1px solid #e6e6f0;padding:20px 20px 20px 24px;align-items:flex-start}
+.drawer.ue-dr .ue-hd{gap:14px}
+.drawer.ue-dr .ue-hd .av{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #e6e6f0;color:#0000ff;font-size:15px}
+.drawer.ue-dr h2{font-size:18px;line-height:24px}
+.drawer.ue-dr .ue-hd .t2{font-size:13px;line-height:20px;color:rgba(0,0,0,0.55)}
+.drawer.ue-dr .ue-h .iconx{flex:none;border:1px solid #e6e6f0;border-radius:8px;background:#fff;color:rgba(0,0,0,0.45)}
+.drawer.ue-dr .ue-h .iconx:hover{background:#f8f8fc;border-color:#cbcbdc;color:rgba(0,0,0,0.88)}
+.drawer.ue-dr > .ue-f{border-top:1px solid #e6e6f0;padding:16px 24px}
+.drawer.ue-dr > .ue-f .btn{height:40px;border-radius:12px;padding:0 16px}
+.drawer.ue-dr > .ue-h,.drawer.ue-dr > .ue-f{flex:none}
+.drawer.ue-dr > .ue-b{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:24px;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+@media (prefers-reduced-motion:reduce){.drawer.ue-dr{animation:none!important}}
+.pn{border:1px solid var(--color-border-secondary);border-radius:var(--radius-lg);background:#fafafd;display:flex;flex-direction:column;min-height:0;height:300px}
+.pn-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--color-text-secondary)}
+.cnt-b{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;padding:0 8px;line-height:20px;border-radius:var(--radius-round);background:var(--color-primary-bg);color:var(--sider-item-active-text)}
+.pn-s{margin:0 12px;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid #dedeea;border-radius:var(--radius);background:#fff;color:var(--color-text-tertiary)}
+.pn-s input{border:0;outline:0;font:inherit;flex:1;min-width:0;background:none;color:var(--color-text)}
+.pn-l{flex:1;overflow:auto;margin:8px 12px 0;background:#fff;border:1px solid var(--color-border-secondary);border-radius:var(--radius)}
+.bi-r{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--color-split);cursor:pointer}
+.bi-r:last-child{border-bottom:0}
+.bi-r input{width:16px;height:16px;margin:0;accent-color:var(--color-primary);flex:none}
+.bi-n{flex:1;min-width:0;font-weight:500;display:flex;align-items:center;gap:6px}
+.bi-n .bi-sl{font-weight:400;color:var(--color-text-tertiary)}
+.bi-n .br-cc{margin-right:2px}
+.bi-c{font-size:12px;color:var(--color-text-tertiary);white-space:nowrap}
+.pn-f{padding:10px 12px 12px}
+.pn-f .btn{width:100%}
+.mb{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--color-split)}
+.mb:last-child{border-bottom:0}
+.mb-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:18px}
+.mb-n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-e{font-size:12px;color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb .av{width:28px;height:28px;font-size:11px}
+.mb .t.ma{flex:none;display:inline-flex;align-items:center;background:color-mix(in srgb,currentColor 7%,#fff)!important;border:1px solid color-mix(in srgb,currentColor 22%,#fff);border-radius:999px;padding:0 10px;height:24px;line-height:22px;font-size:12px;font-weight:600;white-space:nowrap}
+.mb .t.ma-rw{color:#3538cd}
+.mb .t.ma-ro{color:#0e7490}
+.mb .t.ma-own{color:#6941c6}
+.mb .t.ma-adm{color:#3538cd}
+.mb .t.ma-mgr{color:#0e7490}
+.mb .t.ma-usr{color:#475467}
+.del{width:28px;height:28px;border:0;background:none;border-radius:var(--radius-sm);color:var(--color-error);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.del:hover{background:var(--color-error-bg)}
+.del[disabled]{color:var(--color-text-quaternary);cursor:not-allowed;background:none}
+.sum{padding:10px 14px;border-radius:var(--radius);background:var(--color-primary-bg);color:var(--sider-item-active-text);font-size:13px;line-height:20px}
+.fo-i{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border:0;background:none;border-radius:8px;font:inherit;font-size:14px;color:rgba(0,0,0,0.88);cursor:pointer;text-align:left;transition:background-color .15s}
+.fo-i:hover{background:#f5f5fa}
+.ms-hd{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 6px;font-size:12px;font-weight:600;color:rgba(0,0,0,0.45)}
+.ms-hd .lnk{font-size:12px;font-weight:500}
+.ms-i .av{width:28px;height:28px;font-size:11px}
+.ms-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:18px}
+.ms-t b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-t span{font-size:12px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-t b span{font-size:inherit;color:inherit}
+.ms-add{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;background:#e5e5ff;color:#0000ff;font-size:12px;font-weight:600;flex:none;opacity:.85}
+.fo-i:hover .ms-add{opacity:1;background:#c7c7ff}
+.ms-empty{padding:14px 8px;text-align:center;font-size:13px;color:rgba(0,0,0,0.45)}
+.mb.new{background:#f5f5ff}
+.gr-n{border:0;padding:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;text-align:left}
+.gr-n:hover{color:#0000ff}
+.btn-i:focus-visible,.gr-n:focus-visible{outline:2px solid #0000ff;outline-offset:1px}
+.ge-ic{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #e6e6f0;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.drawer.ge-dr > .ue-b{display:flex;flex-direction:column;gap:14px;padding:18px 24px 20px}
+.ge-dr .fi{margin:0;flex:none}
+.ge-dr .pn{height:auto;flex:1 0 220px;min-height:0;max-height:420px;padding-bottom:12px}
+.ge-dr .pn-h{flex:none;gap:8px;justify-content:flex-start}
+.ge-dr .pn-h > .lnk{margin-left:auto;font-size:13px;font-weight:500}
+.ge-dr .pn-s{flex:none;transition:border-color .15s,box-shadow .2s}
+.ge-dr .pn-s:focus-within{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff;color:#0000ff}
+.ge-dr .pn-s input,.ge-dr .pn-s input:focus-visible{outline:0!important;box-shadow:none!important}
+.ge-dr .pn-s input::-webkit-search-cancel-button{-webkit-appearance:none}
+.ge-dr .pn-l{flex:1 1 0;min-height:0;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+.ge-dr .ms-l{padding:4px}
+.ge-dr .sum{flex:none}
+.ge-dr .ue-f .btn[disabled]{background:#f5f5fa;color:rgba(0,0,0,0.25);border-color:#dedeea;cursor:not-allowed}
+.ge-dr .ue-f .small{font-size:13px;line-height:18px;color:rgba(0,0,0,0.45)}
+.toast.ok{padding:10px 14px}.toast.ok > svg{color:#6ce9a6}
+/* motion, same as Broadcasts */
+@keyframes rp-row-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rp-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes rp-mask-in{from{opacity:0}to{opacity:1}}
+@keyframes rp-modal-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rp-tick{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.lst-b .lr{animation:rp-row-in .4s cubic-bezier(.2,.8,.2,1) both;transition:background-color .15s,box-shadow .2s,border-color .15s,transform .2s}
+.lst-b .lr:nth-child(2){animation-delay:.03s}.lst-b .lr:nth-child(3){animation-delay:.06s}.lst-b .lr:nth-child(4){animation-delay:.09s}.lst-b .lr:nth-child(5){animation-delay:.12s}.lst-b .lr:nth-child(6){animation-delay:.15s}.lst-b .lr:nth-child(7){animation-delay:.18s}.lst-b .lr:nth-child(n+8){animation-delay:.21s}
+.lr-empty{animation:rp-row-in .3s cubic-bezier(.2,.8,.2,1) both}
+.li .av,.li .t,.li .nm-b,.li .c2 .t1 a,.li .c2 > span{transition:background-color .2s,color .2s,border-color .2s}
+.lst .t.t-dis{animation:rp-fade .18s ease-out both}
+.tabs > *,.btn,.btn-soft,.btn-i,.more,.pg,.lnk,.fo-i,.ddi,.iconx{transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s,transform .12s}
+.btn:active,.btn-soft:active,.btn-i:active,.tabs > :active{transform:scale(.97)}
+.mask{animation:rp-mask-in .2s ease-out both}
+.mwrap > .modal{animation:rp-modal-in .26s cubic-bezier(.2,.8,.2,1) both}
+.dd{animation:rp-modal-in .16s cubic-bezier(.2,.8,.2,1) both;transform-origin:top right}
+.fo-i.on .rd{animation:rp-tick .22s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.lst-b .lr,.lr-empty,.lst .t.t-dis,.mask,.mwrap > .modal,.dd,.fpop,.bc-tip,.fx-x,.hs-x,.fo-i.on .rd{animation:none!important}}
+@keyframes rp-toast-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes rp-toast-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:12px;background:#101828;color:rgba(255,255,255,0.92);font-size:14px;line-height:20px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);overflow:hidden;animation:rp-toast-in .28s cubic-bezier(.2,.8,.2,1) both;white-space:nowrap}
+.toast > svg{color:#fda29b}
+.toast-t b{font-weight:600;color:#fff}
+.toast-u{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;margin-left:6px;border:0;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .15s,transform .12s}
+.toast-u:hover{background:rgba(255,255,255,0.2)}
+.toast-u:active{transform:scale(.97)}
+.toast-x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:rgba(255,255,255,0.55);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.toast-x:hover{background:rgba(255,255,255,0.1);color:#fff}
+.toast-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#8b8bff;transform-origin:left;animation:rp-toast-bar 8s linear both}
+@media (prefers-reduced-motion:reduce){.toast,.toast-bar{animation:none!important}}
+.rp{height:100vh;min-height:640px}
+.rp-main{min-height:0;height:100%;box-sizing:border-box}
+.rp-main > .lst{flex:1 1 auto;min-height:0;overflow:hidden}
+.rp-main > .lst > :not(.lst-b){flex:none}
+.rp-main > .lst > .lst-b{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -6px;padding:1px 6px 6px;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+.rp-main > .lst > .lst-b > *{flex:none}
+.rp-main > .ft{flex:none}
+.ft .pager button.pg{font:inherit;font-size:14px;font-weight:500;cursor:pointer;background:transparent}
+.ft .pager button.pg:hover{background:#ececf4;color:rgba(0,0,0,0.88)}
+.ft .pager .pg.on,.ft .pager .pg.on:hover{background:#e5e5ff;color:#0000ff;font-weight:600}
+.ft .pager .pg.nav{background:#fff}
+.ft .pager .pg.nav.dis{pointer-events:none}
+.psz{display:flex;align-items:center;gap:10px}
+.psz-l{font-size:13px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.psz-t{display:flex;gap:2px;padding:3px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.psz-t .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);min-width:36px;height:26px;padding:0 10px;border-radius:9px;font:inherit;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.psz-t .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.psz-t .tb.on,.psz-t .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.psz-t > :active{transform:scale(.97)}
+.bt-ls{max-height:264px;overflow-y:auto;margin-right:-8px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+</style>
+</helmet>
+<div class="rp">
+<div class="sdw"><dc-import name="Sidebar" active="Users" hint-size="200px,900px"></dc-import></div>
+<main class="rp-main">
+<div class="hd hd-f">
+<div class="hd-t"><div class="h-row"><h1 class="h1">Groups</h1></div><nav class="tabs" aria-label="Users section"><a class="tb" href="Users.dc.html">All users<span class="bdg n">25</span></a><a class="tb on" aria-current="page" href="Groups.dc.html">Groups<span class="bdg n">{{shownG.length}}</span></a></nav></div>
+<div class="acts"><a class="btn btn-primary bi" href="GroupCreate.dc.html">Create group<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+</div>
+</div>
+<div class="lst" role="table" aria-label="Groups">
+<div class="lr lh" role="row"><div role="columnheader" class="hs-w"><label class="{{qCls}}"><svg class="hs-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" class="hs-i" placeholder="Group name" value="{{q}}" onChange="{{onQ}}" aria-label="Search groups"></label><sc-if value="{{hasQ}}" hint-placeholder-val="{{false}}"><button type="button" class="hs-x" aria-label="Clear search" onClick="{{clearQ}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if></div><span role="columnheader">Brands</span><span role="columnheader">Members</span><span role="columnheader" style="text-align: right">Action</span></div>
+<div class="lst-b"><sc-for list="{{pageG}}" as="g" hint-placeholder-count="6"><div class="{{g.liCls}}" role="row">
+<div class="c2" role="cell"><span class="t1"><button type="button" class="gr-n" onClick="{{g.edit}}">{{g.name}}</button></span><span class="t2">{{g.desc}}</span></div>
+<div role="cell" style="min-width: 0"><div class="{{g.bcCls}}" tabindex="{{g.tab}}" aria-label="{{g.brAria}}"><span class="br-n"><span class="br-t">{{g.b1}}</span><span class="br-cc">{{g.cc1}}</span><sc-if value="{{g.has2}}" hint-placeholder-val="{{false}}"><span class="br-m">{{g.moreNN}}</span></sc-if></span><sc-if value="{{g.has2}}" hint-placeholder-val="{{false}}"><div class="bc-tip" role="tooltip"><div class="bt-tt">{{g.brTitle}}</div><div class="bt-ls"><sc-for list="{{g.brList}}" as="b" hint-placeholder-count="2"><div class="bt-r"><div class="bt-h"><span>{{b.name}}</span><span class="bt-sl" aria-hidden="true">\</span><span class="br-cc">{{b.cc}}</span><span class="bt-c">{{b.country}}</span></div></div></sc-for></div></div></sc-if></div></div>
+<div role="cell"><div class="{{g.mbCls}}" tabindex="{{g.mTab}}" aria-label="{{g.mAria}}"><sc-for list="{{g.shownM}}" as="m" hint-placeholder-count="3"><span class="{{m.cls}}" title="{{m.name}}" aria-hidden="true">{{m.ini}}</span></sc-for><sc-if value="{{g.hasMoreM}}" hint-placeholder-val="{{false}}"><span class="av av-m" aria-hidden="true">{{g.moreM}}</span><div class="bc-tip mb-tip" role="tooltip"><div class="bt-tt">{{g.count}}</div><div class="bt-ls"><sc-for list="{{g.members}}" as="m" hint-placeholder-count="4"><div class="mt-r"><span class="{{m.cls}}" aria-hidden="true">{{m.ini}}</span>{{m.name}}</div></sc-for></div></div></sc-if></div></div>
+<div class="act" role="cell"><button type="button" class="btn-i ed" title="Edit group" aria-label="Edit {{g.name}}" onClick="{{g.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"></path></svg></button><button type="button" class="btn-i dg" title="Delete group" aria-label="Delete {{g.name}}" onClick="{{g.ask}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div>
+</div></sc-for><sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><div class="lr-empty" role="row"><span role="cell">{{emptyMsg}}</span><button type="button" class="lnk" onClick="{{clearAll}}">Clear filters</button></div></sc-if></div>
+</div>
+<div class="ft">
+<nav class="pager" aria-label="Pagination"><button type="button" class="{{prevCls}}" aria-label="Previous page" onClick="{{prev}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><sc-for list="{{pages}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" aria-current="{{p.cur}}" aria-label="Page {{p.n}}" onClick="{{p.go}}">{{p.n}}</button></sc-for><button type="button" class="{{nextCls}}" aria-label="Next page" onClick="{{next}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></nav>
+<div class="psz" role="group" aria-label="Show on page"><span class="psz-l">Show on page</span><div class="psz-t" role="tablist"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button type="button" role="tab" class="{{z.cls}}" aria-selected="{{z.on}}" onClick="{{z.pick}}">{{z.n}}</button></sc-for></div></div>
+</div>
+</main>
+
+<sc-if value="{{geOpen}}" hint-placeholder-val="{{false}}">
+<div class="drawer ue ue-ed ue-dr ge-dr" role="dialog" aria-modal="false" aria-labelledby="ge-t">
+<div class="ue-h"><div class="ue-hd"><span class="ge-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6A6.5 6.5 0 0 1 21.5 20"></path></svg></span><div class="c2"><h2 id="ge-t">Edit group</h2><span class="t2">{{geSub}}</span></div></div><button type="button" class="iconx" aria-label="Close" onClick="{{closeGe}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="ue-b">
+<div class="fi"><label class="lbl req" for="gn">Group name</label><input class="inp" id="gn" value="{{geName}}" onChange="{{onGeName}}"></div>
+<div class="fi"><label class="lbl" for="gd">Description <span class="opt">(optional)</span></label><input class="inp" id="gd" value="{{geDesc}}" onChange="{{onGeDesc}}" placeholder="What this group is for"></div>
+<section class="pn" aria-label="Brands">
+<div class="pn-h"><span>Brands</span><span class="cnt-b">{{geBrL}}</span><button type="button" class="lnk" onClick="{{selectAll}}" disabled="{{noBrands}}">{{selAllL}}</button></div>
+<label class="pn-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Search brand or country" value="{{bq}}" onChange="{{onBq}}" aria-label="Search brands by name or country"></label>
+<div class="pn-l"><sc-for list="{{brandsV}}" as="b" hint-placeholder-count="3"><label class="bi-r"><input type="checkbox" checked="{{b.on}}" onChange="{{b.toggle}}"><span class="bi-n"><span>{{b.name}}</span><span class="bi-sl" aria-hidden="true">\</span><span class="br-cc">{{b.cc}}</span></span><span class="bi-c">{{b.country}}</span></label></sc-for><sc-if value="{{noBrands}}" hint-placeholder-val="{{false}}"><div class="ms-empty">No brands match “{{bq}}”</div></sc-if></div>
+</section>
+<section class="pn" aria-label="Members">
+<div class="pn-h"><span>{{msTitle}}</span><span class="cnt-b">{{msN}}</span><sc-if value="{{mqOpen}}" hint-placeholder-val="{{false}}"><button type="button" class="lnk" onClick="{{closeMq}}">Done</button></sc-if></div>
+<label class="pn-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Search people to add" value="{{mq}}" onChange="{{onMq}}" onClick="{{openMq}}" onKeyDown="{{mqKey}}" aria-label="Search people to add"></label>
+<sc-if value="{{mqOpen}}" hint-placeholder-val="{{false}}"><div class="pn-l ms-l" role="listbox" aria-label="People you can add"><sc-for list="{{cands}}" as="c" hint-placeholder-count="2"><button type="button" role="option" class="fo-i ms-i" onClick="{{c.add}}" aria-label="Add {{c.name}}"><span class="av" data-p="{{c.ini}}" aria-hidden="true">{{c.ini}}</span><span class="ms-t"><b>{{c.name}}</b><span>{{c.email}}</span></span><span class="ms-add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</span></button></sc-for><sc-if value="{{noCands}}" hint-placeholder-val="{{false}}"><div class="ms-empty">{{noCandMsg}}</div></sc-if></div></sc-if>
+<sc-if value="{{mqShut}}" hint-placeholder-val="{{true}}"><div class="pn-l"><sc-for list="{{geMembers}}" as="m" hint-placeholder-count="3"><div class="{{m.mbCls}}"><span class="av" data-p="{{m.ini}}" aria-hidden="true">{{m.ini}}</span><span class="mb-t"><span class="mb-n">{{m.name}}</span><span class="mb-e">{{m.email}}</span></span><span class="{{m.accCls}}">{{m.acc}}</span><button type="button" class="del" disabled="{{m.owner}}" title="{{m.delTitle}}" aria-label="{{m.delLabel}}" onClick="{{m.remove}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div></sc-for><sc-if value="{{noMem}}" hint-placeholder-val="{{false}}"><div class="ms-empty">No members yet</div></sc-if></div></sc-if>
+</section>
+<div class="sum" role="status">{{geSum}}</div>
+</div>
+<div class="ue-f"><span class="small">{{geNote}}</span><div class="row" style="flex-wrap: nowrap"><button type="button" class="btn btn-default" onClick="{{closeGe}}">Cancel</button><button type="button" class="btn btn-primary" disabled="{{geNoSave}}" onClick="{{saveGe}}">Save changes</button></div></div>
+</div>
+</sc-if>
+<sc-if value="{{geSavedOn}}" hint-placeholder-val="{{false}}"><div class="toast ok" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span class="toast-t">Changes to <b>{{geSavedN}}</b> saved</span></div></sc-if>
+<sc-if value="{{undoOpen}}" hint-placeholder-val="{{false}}"><div class="toast" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg><span class="toast-t">Group <b>{{undoName}}</b> deleted</span><button type="button" class="toast-u" onClick="{{undoDel}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>Undo</button><button type="button" class="toast-x" aria-label="Dismiss" onClick="{{hideUndo}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><span class="toast-bar" aria-hidden="true"></span></div></sc-if>
+<sc-if value="{{dgOpen}}" hint-placeholder-val="{{false}}"><div class="mask" aria-hidden="true"></div>
+<div class="mwrap" style="padding-top: 160px"><div class="modal cf" role="alertdialog" aria-modal="true" aria-labelledby="dg-t" aria-describedby="dg-d">
+<div class="cf-h"><div><h2 id="dg-t">Delete “{{dg.name}}”?</h2>
+<p id="dg-d">{{dg.count}} will lose access to {{dg.brandsL}} given by this group. Their accounts, other groups and past broadcasts stay. You can undo this right after.</p></div></div>
+<div class="cf-g"><div class="c2"><span class="t1">{{dg.name}}</span><span class="t2">{{dg.brandsL}} · {{dg.count}}</span></div></div>
+<div class="cf-f"><button type="button" class="btn btn-default" onClick="{{cancelDg}}">Cancel</button><button type="button" class="btn btn-red" onClick="{{confirmDg}}">Delete group</button></div>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}, "editing": {"editor": "text", "default": ""}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: null, q: '', dg: null, gone: {}, undo: null, ge: (props && Number(props.editing)) || null, gd: null, gv: {}, bq: '', mq: '', mqOpen: false }; }
+renderVals() {
+  const P = { AM: 'Andrii Mykiievych', BM: 'Bohdan Maiorchak', HH: 'Hlib Herashchenko', VK: 'Victor Kaminskiy', VM: 'Vladyslav Mikhalov', OK: 'Olena Kravets', DS: 'Dmytro Savchuk', IL: 'Iryna Lytvyn', MP: 'Maksym Petrenko', NB: 'Nataliia Bondar', TS: 'Taras Shevchuk', YM: 'Yuliia Melnyk', RH: 'Roman Hrytsenko', KZ: 'Kateryna Zinchenko', SP: 'Serhii Polishchuk', AT: 'Anna Tkachenko', OR: 'Oleh Rudenko', VL: 'Viktoriia Lysenko', PK: 'Pavlo Koval', BI: 'Bohdana Ivanenko', ES: 'Yevhen Sydorenko', LM: 'Liudmyla Moroz', ZH: 'Zoriana Hnatiuk' };
+  const AVC = { AM: 2, BM: 3, HH: 4, VK: 5, VM: 0, OK: 1, DS: 2, IL: 3, MP: 0, NB: 1, TS: 2, YM: 3, RH: 4, KZ: 5, SP: 0, AT: 1, OR: 2, VL: 3, PK: 0, ZH: 1, BI: 2, ES: 3, LM: 4 };
+  const mk = (ids) => ids.map((ini) => ({ ini, name: P[ini], cls: 'av av-c' + (AVC[ini] ?? 0) }));
+  const BR = { 'Test Brand': ['DE', 'Germany', 'Europe/Berlin (UTC+1)'], Test_G: ['PL', 'Poland', 'Europe/Warsaw (UTC+1)'], Design_Test: ['ZM', 'Zambia', 'Africa/Lusaka (UTC+2)'], Spin_TH: ['TH', 'Thailand', 'Asia/Bangkok (UTC+7)'], Spin_VN: ['VN', 'Vietnam', 'Asia/Ho_Chi_Minh (UTC+7)'], Spin_PH: ['PH', 'Philippines', 'Asia/Manila (UTC+8)'], Spin_ID: ['ID', 'Indonesia', 'Asia/Jakarta (UTC+7)'], Spin_MY: ['MY', 'Malaysia', 'Asia/Kuala_Lumpur (UTC+8)'] };
+  const NEW = this.props.created && typeof this.props.created === 'object' ? this.props.created : null;
+  if (NEW) Object.assign(BR, NEW.br);
+  const groups = (NEW ? [{ ...NEW, members: mk(NEW.ids) }] : []).concat([
+    { id: 1, name: 'Germany team', desc: 'Day-to-day broadcasts for the German brand', access: 'Read and edit', brands: ['Test Brand'], members: mk(['VK', 'AM', 'BM']), count: '3 people', owner: 'Victor Kaminskiy', date: '10/12/2026', time: '10:14:02' },
+    { id: 2, name: 'Design QA', desc: 'Checks templates before they go live', access: 'Read only', brands: ['Design_Test', 'Test_G'], members: mk(['HH', 'VM']), count: '2 people', owner: 'Hlib Herashchenko', date: '11/12/2026', time: '15:40:11' },
+    { id: 3, name: 'Poland team', desc: 'Broadcasts for the Polish brand', access: 'Read and edit', brands: ['Test_G'], members: mk(['VM', 'BM']), count: '2 people', owner: 'Victor Kaminskiy', date: '12/12/2026', time: '09:02:47' },
+    { id: 4, name: 'Asia media buying', desc: 'All Southeast Asia brands', access: 'Read and edit', brands: ['Spin_TH', 'Spin_VN', 'Spin_PH', 'Spin_ID', 'Spin_MY'], members: mk(['AM', 'VK', 'BM', 'HH']), count: '4 people', owner: 'Hlib Herashchenko', date: '12/12/2026', time: '11:20:05' },
+    { id: 5, name: 'Support', desc: 'Looks into delivery issues across brands', access: 'Read only', brands: ['Test Brand', 'Test_G', 'Design_Test', 'Spin_TH', 'Spin_VN'], members: mk(['VM', 'HH', 'AM', 'VK', 'BM']), count: '5 people', owner: 'Victor Kaminskiy', date: '13/12/2026', time: '08:47:39' },
+    { id: 6, name: 'Template editors', desc: 'Write and update message templates', access: 'Read and edit', brands: ['Test Brand', 'Test_G', 'Spin_TH'], members: mk(['HH', 'BM']), count: '2 people', owner: 'Hlib Herashchenko', date: '13/12/2026', time: '14:05:12' },
+    { id: 7, name: 'Thailand & Vietnam', desc: 'Weekend broadcast coverage', access: 'Read only', brands: ['Spin_TH', 'Spin_VN'], members: mk(['BM', 'VM']), count: '2 people', owner: 'Victor Kaminskiy', date: '14/12/2026', time: '09:31:58' },
+    { id: 8, name: 'Philippines desk', desc: 'Daily pushes for the Philippines', access: 'Read and edit', brands: ['Spin_PH'], members: mk(['OK', 'DS']), count: '2 people', owner: 'Hlib Herashchenko', date: '14/12/2026', time: '10:02:11' },
+    { id: 9, name: 'Indonesia & Malaysia', desc: 'Shared team for two markets', access: 'Read and edit', brands: ['Spin_ID', 'Spin_MY'], members: mk(['IL', 'TS', 'YM', 'RH']), count: '4 people', owner: 'Victor Kaminskiy', date: '14/12/2026', time: '10:30:45' },
+    { id: 10, name: 'Night shift', desc: 'Covers broadcasts after 22:00', access: 'Read and edit', brands: ['Spin_TH', 'Spin_VN', 'Spin_PH', 'Spin_ID'], members: mk(['KZ', 'SP', 'OR']), count: '3 people', owner: 'Victor Kaminskiy', date: '14/12/2026', time: '11:12:09' },
+    { id: 11, name: 'Copywriters', desc: 'Write message texts for every market', access: 'Read and edit', brands: ['Test Brand', 'Test_G', 'Spin_TH', 'Spin_VN', 'Spin_PH', 'Spin_ID', 'Spin_MY'], members: mk(['VL', 'PK', 'BI', 'LM', 'YM']), count: '5 people', owner: 'Hlib Herashchenko', date: '14/12/2026', time: '11:48:30' },
+    { id: 12, name: 'Finance review', desc: 'Checks sending volumes each month', access: 'Read only', brands: ['Test Brand', 'Test_G', 'Spin_TH', 'Spin_VN', 'Spin_PH', 'Spin_ID', 'Spin_MY', 'Design_Test'], members: mk(['AT']), count: '1 person', owner: 'Victor Kaminskiy', date: '13/12/2026', time: '16:20:14' },
+    { id: 13, name: 'Germany QA', desc: 'Tests German broadcasts before launch', access: 'Read only', brands: ['Test Brand'], members: mk(['NB', 'ES']), count: '2 people', owner: 'Victor Kaminskiy', date: '13/12/2026', time: '15:05:52' },
+    { id: 14, name: 'Poland weekend', desc: 'Weekend coverage for Poland', access: 'Read and edit', brands: ['Test_G'], members: mk(['ES', 'OR']), count: '2 people', owner: 'Victor Kaminskiy', date: '12/12/2026', time: '18:44:03' },
+    { id: 15, name: 'Design review', desc: 'Approves new template layouts', access: 'Read only', brands: ['Design_Test', 'Test Brand', 'Test_G'], members: mk(['HH', 'BI', 'VL']), count: '3 people', owner: 'Hlib Herashchenko', date: '12/12/2026', time: '12:17:26' },
+    { id: 16, name: 'Vietnam team', desc: 'Day-to-day broadcasts for Vietnam', access: 'Read and edit', brands: ['Spin_VN'], members: mk(['DS', 'IL', 'KZ']), count: '3 people', owner: 'Hlib Herashchenko', date: '11/12/2026', time: '09:51:40' },
+    { id: 17, name: 'Thailand team', desc: 'Day-to-day broadcasts for Thailand', access: 'Read and edit', brands: ['Spin_TH'], members: mk(['TS', 'SP', 'PK', 'RH', 'OK']), count: '5 people', owner: 'Hlib Herashchenko', date: '11/12/2026', time: '09:40:18' },
+    { id: 18, name: 'Onboarding', desc: 'New teammates during their first weeks', access: 'Read only', brands: ['Test Brand', 'Spin_TH'], members: mk(['ZH', 'LM']), count: '2 people', owner: 'Victor Kaminskiy', date: '10/12/2026', time: '14:33:57' },
+    { id: 19, name: 'Statistics viewers', desc: 'Read results across all brands', access: 'Read only', brands: ['Test Brand', 'Test_G', 'Design_Test', 'Spin_TH', 'Spin_VN', 'Spin_PH'], members: mk(['AT', 'MP', 'NB', 'YM']), count: '4 people', owner: 'Victor Kaminskiy', date: '10/12/2026', time: '11:09:22' },
+    { id: 20, name: 'Malaysia launch', desc: 'Temporary team for the launch', access: 'Read and edit', brands: ['Spin_MY'], members: mk(['RH', 'VL']), count: '2 people', owner: 'Victor Kaminskiy', date: '09/12/2026', time: '17:26:48' },
+    { id: 21, name: 'Archive', desc: 'Old brands kept for reference', access: 'Read only', brands: ['Design_Test'], members: mk(['HH']), count: '1 person', owner: 'Hlib Herashchenko', date: '01/12/2026', time: '10:00:00' }
+  ]).map((g) => { const v = this.state.gv[g.id]; return v ? { ...g, name: v.name, desc: v.desc, brands: v.brands, members: mk(v.ids), count: v.ids.length + (v.ids.length === 1 ? ' person' : ' people') } : g; }).map((g) => { const more = g.brands.length - 2; return { ...g, createdL: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(g.date.split('/')[1]) - 1] + ' ' + Number(g.date.split('/')[0]) + ', ' + g.time.slice(0, 5), shownB: g.brands.slice(0, 2), hasMore: more > 0, moreN: '+' + more, shownM: g.members.slice(0, 3), hasMoreM: g.members.length > 3, moreM: '+' + (g.members.length - 3), mbCls: g.members.length > 3 ? 'avs has-m' : 'avs', mTab: g.members.length > 3 ? '0' : '-1', mAria: g.members.map((m) => m.name).join(', '), bcCls: g.brands.length > 1 ? 'bc has-m' : 'bc', tab: g.brands.length > 1 ? '0' : '-1', b1: g.brands[0], cc1: BR[g.brands[0]][0], b2: g.brands[1] || '', has2: g.brands.length > 1, hasNarrow: g.brands.length > 1, moreNN: '+' + (g.brands.length - 1), brAria: g.brands.join(', '), brTitle: g.brands.length + ' brands', brList: g.brands.map((n) => ({ name: n, cc: BR[n][0], country: BR[n][1], tz: BR[n][2] })) }; })
+  .map((g) => ({ ...g, liCls: NEW && g.id === NEW.id ? 'lr li fresh' : 'lr li', accCls: g.access === 'Read only' ? 't a-ro' : 't a-rw', open: this.state.open === g.id, toggle: () => this.setState({ open: this.state.open === g.id ? null : g.id }) }));
+  const q = this.state.q || '';
+  const ql = q.trim().toLowerCase();
+    const acc = this.state.acc || null, accOpen = !!this.state.accOpen;
+  const accV = { accCls: 'inp dr' + (acc ? ' on' : ' ph') + (accOpen ? ' open' : ''), accLabel: acc || 'Access level', hasAcc: !!acc, accOpen,
+    toggleAcc: () => this.setState({ accOpen: !this.state.accOpen }), clearAcc: () => this.setState({ acc: null, accOpen: false }),
+    accOpts: ['Read only', 'Read and edit'].map((label) => ({ label, on: acc === label, cls: acc === label ? 'ddi on' : 'ddi', pick: () => this.setState({ acc: acc === label ? null : label, accOpen: false }) })) };
+  const live = groups.filter((g) => !this.state.gone[g.id]).map((g) => ({ ...g, ask: () => this.setState({ dg: g.id }), edit: () => this.setState({ ge: g.id, gd: null, bq: '', mq: '', mqOpen: false }) }));
+  const dgG = live.find((g) => g.id === this.state.dg) || null;
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const dgV = { dgOpen: !!dgG, dg: dgG ? { name: dgG.name, access: dgG.access, count: dgG.count, brandsL: plural(dgG.brands.length, 'brand') } : { name: '', access: '', count: '', brandsL: '' }, cancelDg: () => this.setState({ dg: null }), confirmDg: () => { const id = this.state.dg; clearTimeout(this._ut); clearTimeout(this._gt); this.setState({ gone: { ...this.state.gone, [id]: true }, dg: null, geSaved: null, undo: { id, name: dgG ? dgG.name : '' } }); this._ut = setTimeout(() => { if (this.state.undo && this.state.undo.id === id) this.setState({ undo: null }); }, 8000); },
+    undoOpen: !!this.state.undo, undoName: this.state.undo ? this.state.undo.name : '',
+    undoDel: () => { clearTimeout(this._ut); const u = this.state.undo; if (!u) return; this.setState({ gone: { ...this.state.gone, [u.id]: false }, undo: null }); },
+    hideUndo: () => { clearTimeout(this._ut); this.setState({ undo: null }); }, totalL: 'Total ' + plural(live.length, 'group') };
+  // edit group drawer: a draft of the open group; the table changes only on Save
+  const EM = { VK: 'victor@umber.tech', OK: 'olena.k@example.com' }, ADM = { HH: 1, VK: 1, MP: 1, AT: 1 };
+  const em = (i) => EM[i] || (P[i].split(' ')[0][0] + '.' + P[i].split(' ')[1]).toLowerCase() + '@umber.tech';
+  const eg = live.find((g) => g.id === this.state.ge) || null, base = eg ? { name: eg.name, desc: eg.desc, brands: eg.brands, ids: eg.members.map((m) => m.ini) } : { name: '', desc: '', brands: [], ids: [] };
+  const D = this.state.gd || base, setD = (p) => this.setState({ gd: { ...(this.state.gd || base), ...p } }), same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+  const bq = this.state.bq, bql = bq.trim().toLowerCase(), brandsV = [...base.brands, ...Object.keys(BR).filter((n) => !base.brands.includes(n))].filter((n) => !bql || (n + ' ' + BR[n][1]).toLowerCase().includes(bql)).map((n) => ({ name: n, cc: BR[n][0], country: BR[n][1], on: D.brands.includes(n), toggle: () => setD({ brands: D.brands.includes(n) ? D.brands.filter((x) => x !== n) : [...D.brands, n] }) }));
+  const allOn = brandsV.length > 0 && brandsV.every((b) => b.on), found = brandsV.map((b) => b.name);
+  const mq = this.state.mq, mql = mq.trim().toLowerCase(), mqOpen = this.state.mqOpen;
+  const cands = Object.keys(P).filter((i) => !D.ids.includes(i) && (!mql || (P[i] + ' ' + em(i)).toLowerCase().includes(mql))).map((i) => ({ ini: i, name: P[i], email: em(i), add: () => { setD({ ids: [...D.ids, i] }); this.setState({ mq: '' }); } }));
+  const geMembers = D.ids.map((i) => { const ow = !!eg && P[i] === eg.owner; return { ini: i, name: P[i], email: em(i), owner: ow, mbCls: base.ids.includes(i) ? 'mb' : 'mb new', acc: ADM[i] ? 'Admin' : 'User', accCls: ADM[i] ? 't ma ma-adm' : 't ma ma-usr', delTitle: ow ? 'The owner can\'t be removed' : 'Remove from group', delLabel: 'Remove ' + P[i], remove: () => setD({ ids: D.ids.filter((x) => x !== i) }) }; });
+  const clean = D.name.trim() === base.name && D.desc === base.desc && same(D.brands, base.brands) && same(D.ids, base.ids);
+  const bad = !D.name.trim() ? 'Add a group name' : !D.brands.length ? 'Pick at least one brand' : '';
+  const shut = { ge: null, gd: null, bq: '', mq: '', mqOpen: false };
+  const geV = { geOpen: !!eg, geSub: eg ? eg.name + ' · owner ' + eg.owner : '', geName: D.name, geDesc: D.desc, onGeName: (e) => setD({ name: e.target.value }), onGeDesc: (e) => setD({ desc: e.target.value }),
+    bq, onBq: (e) => this.setState({ bq: e.target.value }), brandsV, noBrands: brandsV.length === 0, geBrL: D.brands.length + ' of ' + Object.keys(BR).length, selAllL: (allOn ? 'Clear ' : 'Select ') + (bql && brandsV.length ? brandsV.length + ' found' : 'all'),
+    selectAll: () => setD({ brands: allOn ? D.brands.filter((x) => !found.includes(x)) : [...D.brands, ...found.filter((x) => !D.brands.includes(x))] }),
+    mq, mqOpen, mqShut: !mqOpen, cands, noCands: cands.length === 0, noCandMsg: mql ? 'No one matches “' + mq + '”' : 'Everyone is already in this group', msTitle: mqOpen ? 'Add people' : 'Members', msN: mqOpen ? D.ids.length + ' in group' : D.ids.length,
+    onMq: (e) => this.setState({ mq: e.target.value, mqOpen: true }), openMq: () => this.setState({ mqOpen: true }), closeMq: () => this.setState({ mqOpen: false, mq: '' }), mqKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ mqOpen: false, mq: '' }); } },
+    geMembers, noMem: geMembers.length === 0, geSum: D.ids.length + (D.ids.length === 1 ? ' person' : ' people') + ' × ' + plural(D.brands.length, 'brand') + '.',
+    geNoSave: clean || !!bad, geNote: bad || (clean ? 'No changes yet' : 'Unsaved changes'), closeGe: () => this.setState(shut),
+    saveGe: () => { clearTimeout(this._gt); clearTimeout(this._ut); this.setState({ ...shut, undo: null, gv: { ...this.state.gv, [eg.id]: { ...D, name: D.name.trim() } }, geSaved: D.name.trim() }); this._gt = setTimeout(() => this.setState({ geSaved: null }), 4000); },
+    geSavedOn: !!this.state.geSaved, geSavedN: this.state.geSaved || '' };
+  const shownG = live.filter((g) => (!ql || (g.name + ' ' + g.desc).toLowerCase().includes(ql)) && (!acc || g.access === acc));
+  const gSize = this.state.gSize || 10, gPageN = Math.max(1, Math.ceil(shownG.length / gSize)), gPage = Math.min(this.state.gPage || 1, gPageN);
+  const pageG = shownG.slice((gPage - 1) * gSize, gPage * gSize);
+  const gpV = { pageG, pages: Array.from({ length: gPageN }, (_, i) => ({ n: i + 1, cur: i + 1 === gPage ? 'page' : 'false', cls: i + 1 === gPage ? 'pg on' : 'pg', go: () => this.setState({ gPage: i + 1 }) })),
+    prevCls: 'pg nav' + (gPage <= 1 ? ' dis' : ''), nextCls: 'pg nav' + (gPage >= gPageN ? ' dis' : ''),
+    prev: () => this.setState({ gPage: Math.max(1, gPage - 1) }), next: () => this.setState({ gPage: Math.min(gPageN, gPage + 1) }),
+    rangeL: shownG.length ? ((gPage - 1) * gSize + 1) + '–' + Math.min(gPage * gSize, shownG.length) + ' of ' + shownG.length + (shownG.length === 1 ? ' group' : ' groups') : '',
+    sizes: [10, 20, 50].map((n) => ({ n, on: gSize === n, cls: gSize === n ? 'tb on' : 'tb', pick: () => this.setState({ gSize: n, gPage: 1 }) })) };
+  accV.emptyMsg = q ? 'No groups match “' + q + '”' : 'No groups yet';
+  accV.clearAll = () => this.setState({ q: '', acc: null });
+  return { ...gpV, ...dgV, ...geV, groups, shownG, groupsN: live.length, q, hasQ: !!q, ...accV, noRows: shownG.length === 0, qCls: 'hs' + (q ? ' on' : ''), onQ: (e) => this.setState({ q: e.target.value, gPage: 1 }), clearQ: () => this.setState({ q: '' }) };
+}
+}
+</script>
+</body>
+</html>

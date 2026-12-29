@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload List · KZ Broadcast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ul-stage{position:relative;width:100%;min-height:100vh;overflow:hidden}
+.ul-bg{pointer-events:none}
+.ul-bg2{position:relative}
+.ul-off{display:none}
+.cx-mask{position:absolute;inset:0;z-index:40;background:rgba(16,16,40,0.32);animation:cx-fade .2s ease-out both}
+.cx-wrap{position:absolute;inset:0;z-index:41;display:flex;justify-content:center;align-items:flex-start;padding-top:240px}
+.cx{width:440px;max-width:calc(100% - 32px);box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;box-shadow:0 24px 48px -12px rgba(16,24,40,0.24);animation:cx-in .24s cubic-bezier(.2,.8,.2,1) both}
+.cx h2{margin:0;font-size:18px;line-height:26px;font-weight:600;color:rgba(0,0,0,0.88)}
+.cx p{margin:6px 0 0;font-size:14px;line-height:22px;color:rgba(0,0,0,0.65)}
+.cx-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.cx-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.cx .btn-red{background:#d92d20;border-color:#d92d20;color:#fff}
+.cx .btn-red:hover{background:#b42318;border-color:#b42318;color:#fff}
+@keyframes cx-fade{from{opacity:0}to{opacity:1}}
+@keyframes cx-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cx,.cx-mask{animation:none}}
+
+.uf-bad{border-color:#fecdca!important}
+.fi-st.bad{color:#b42318}
+.er{border:1px solid #fecdca;background:#fff6f5;border-radius:12px;padding:12px 14px;font-size:13px;line-height:20px;color:rgba(0,0,0,0.75);flex:none}
+.er-h{display:flex;align-items:center;gap:8px;color:#b42318;margin-bottom:4px}
+.er-h b{font-size:14px;font-weight:600;color:rgba(0,0,0,0.88)}
+.er p{margin:0 0 6px}
+.er ul{margin:0 0 8px;padding-left:18px}
+.er-c{display:inline-block;padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #fecdca;font-family:ui-monospace,monospace;font-size:12px;color:#b42318}
+.stp button.er-s i{background:#fee4e2;color:#b42318}
+.stp button.er-s{color:#b42318;font-weight:600}
+
+.ul-mask{position:absolute;inset:0;background:rgba(16,16,40,0.42);z-index:30}
+.ul-wrap{position:absolute;inset:0;z-index:31;display:flex;justify-content:center;align-items:flex-start;padding:96px 16px 40px}
+.um{width:560px;max-width:100%;background:#fff;border:1px solid #e6e6f0;border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,0.18),0 4px 8px rgba(16,24,40,0.06);overflow:hidden;color:rgba(0,0,0,0.88)}
+.um-h{display:flex;align-items:flex-start;gap:14px;padding:20px 20px 18px 24px;background:#f0f0f6;border-bottom:1px solid #e6e6f0}
+.um-ic{width:44px;height:44px;border-radius:12px;background:#0000ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.um-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:1px}
+.um-tt h2{margin:0;font-size:18px;line-height:24px;font-weight:600}
+.um-tt p{margin:0;font-size:14px;line-height:20px;color:rgba(0,0,0,0.55)}
+.um-x{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:rgba(0,0,0,0.45);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.um-x:hover{background:#e4e4ee;color:rgba(0,0,0,0.88)}
+.um-b{padding:24px;display:flex;flex-direction:column;gap:12px}
+.dz{border:1.5px dashed #cbcbdc;border-radius:12px;background:#fafafd;padding:36px 24px 32px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dz:hover{border-color:#0000ff;background:#f7f7ff}
+.dz .btn.bi{margin-bottom:12px}
+.dz-t{font-size:15px;line-height:22px;font-weight:600}
+.dz-s{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45)}
+.uf{border:1px solid #e6e6f0;border-radius:12px;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.fi-r{display:flex;align-items:center;gap:12px}
+.fi-ic{width:40px;height:40px;border-radius:10px;background:#f0f0f6;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:10px;font-weight:700;letter-spacing:.3px;position:relative}
+.fi-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.fi-n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-m{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fi-m .dot{width:3px;height:3px;border-radius:50%;background:rgba(0,0,0,0.3)}
+.fi-st{display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.fi-st.ok{color:#12733a}
+.fi-st.run{color:rgba(0,0,0,0.65)}
+.fi-st.bad{color:#b42318}
+.fi-st.run svg{animation:ulspin 1s linear infinite}
+@keyframes ulspin{to{transform:rotate(360deg)}}
+.fi-p{display:flex;align-items:center;gap:12px;padding-left:52px}
+.fi-bar{flex:1;height:6px;border-radius:3px;background:rgba(0,0,0,0.06);overflow:hidden}
+.fi-bar i{display:block;height:100%;border-radius:3px;background:#0000ff}
+.fi-pc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+.um-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px 20px;border-top:1px solid #e6e6f0}
+.um-note{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:rgba(0,0,0,0.45)}
+.um-btns{display:flex;gap:8px;flex:none}
+.um-btns .btn{height:40px;border-radius:12px;padding:0 16px;font-weight:500}
+.um-btns .btn.bi{padding:4px 4px 4px 16px;gap:16px;justify-content:space-between}
+.btn-i{width:32px;height:32px;padding:0;border-radius:8px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.45);cursor:pointer;flex:none}
+.btn-i:hover{background:#f0f0f6;color:rgba(0,0,0,0.88)}
+.btn-i.dg:hover{background:#ffe1df;color:#b42318}
+
+.um{width:600px}
+.stp{display:flex;align-items:center;gap:6px;padding:12px 24px;border-bottom:1px solid #e6e6f0;font-size:13px}
+.stp button{border:0;background:none;font:inherit;display:inline-flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border-radius:999px;color:rgba(0,0,0,0.45);cursor:pointer}
+.stp button:hover{background:#f0f0f6}
+.stp button i{width:20px;height:20px;border-radius:50%;background:#f0f0f6;color:rgba(0,0,0,0.55);font-style:normal;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.stp button.on{color:rgba(0,0,0,0.88);font-weight:600}
+.stp button.on i{background:#0000ff;color:#fff}
+.stp button.dn i{background:#dcf5e3;color:#12733a}
+.stp .ln{flex:1 1 auto;height:1px;background:#e6e6f0;margin:0 6px}
+.stp button{flex:none}
+.stp .ln:last-child{display:none}
+.hint{display:flex;gap:10px;align-items:flex-start;background:#f7f7ff;border:1px solid #e5e5ff;border-radius:10px;padding:10px 12px;font-size:13px;line-height:19px;color:rgba(0,0,0,0.65)}
+.hint svg{flex:none;margin-top:2px;color:#0000ff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp div{border:1px solid #e6e6f0;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.kp b{font-size:18px;line-height:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.kp span{font-size:12px;color:rgba(0,0,0,0.55)}
+.kp .ok b{color:#12733a}.kp .warn b{color:#b54708}
+.tb2{border:1px solid #e6e6f0;border-radius:12px;overflow:hidden;flex:none}
+.kp,.hint,.uf,.dz{flex:none}
+.tb2 h4{margin:0;padding:10px 12px;background:#f0f0f6;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.tb2 h4 small{font-weight:500;color:rgba(0,0,0,0.45);font-size:12px}
+.tr2{display:grid;grid-template-columns:minmax(0,1fr) 92px 112px;gap:12px;padding:8px 12px;border-top:1px solid #f0f0f6;font-size:13px;line-height:18px;align-items:center;font-variant-numeric:tabular-nums}
+.tr2.h{color:rgba(0,0,0,0.45);font-size:12px;border-top:0;padding-bottom:4px}
+.tr2 > span:nth-child(n+2){text-align:right}
+.tr2 .nm{display:flex;flex-direction:column;min-width:0}
+.tr2 .nm b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr2 .nm small{color:rgba(0,0,0,0.45);font-size:12px}
+.tr2 .add{color:#12733a;font-weight:600}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid #f0f0f6;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.sk small{display:block;color:rgba(0,0,0,0.45);font-size:12px}
+.sk .w{color:#b54708;font-weight:600}
+.dlk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:500;color:#0000ff;cursor:pointer}
+.um .ph{display:flex;flex-direction:column;gap:6px}
+.um .ph .row{display:flex;justify-content:space-between;font-size:13px;color:rgba(0,0,0,0.55);font-variant-numeric:tabular-nums}
+.um .ph .row b{color:rgba(0,0,0,0.88);font-weight:600}
+.done-i{color:#12733a}
+.um-ic.ok{background:#12a150}
+.um-ic.bad{background:#d92d20}
+.bgx{width:460px;padding:28px 24px 24px}
+.bgx-ic{width:44px;height:44px;border-radius:12px;background:#e5e5ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.bgx-ic svg{animation:ulspin 1s linear infinite}
+.bgx-f{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;border:1px solid #e6e6f0;border-radius:12px;font-size:13px}
+.fi-ic.sm{width:32px;height:32px;border-radius:8px;font-size:9px}
+.bgx-n{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(0,0,0,0.88)}
+.bgx-m{color:rgba(0,0,0,0.45);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bgx .cx-f .btn{height:40px;border-radius:12px;min-width:96px}
+.ulpv-k{display:flex;gap:8px;flex:none}
+.ulpv-k span{padding:4px 10px;border-radius:999px;background:#f0f0f6;font-size:12px;color:rgba(0,0,0,0.6)}
+.ulpv-k b{color:rgba(0,0,0,0.88);font-weight:600;font-variant-numeric:tabular-nums}
+.ulpv-r{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr) 72px;gap:12px;padding:8px 12px;border-top:1px solid #f0f0f6;font-size:13px;line-height:18px;align-items:center}
+.ulpv-r.h{color:rgba(0,0,0,0.45);font-size:12px;border-top:0;padding-bottom:4px}
+.ulpv-r > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ulpv-r .mono{font-family:ui-monospace,monospace;font-size:12px}
+.ulpv-b{color:rgba(0,0,0,0.55)}
+.ulpv-r > span:last-child{text-align:right;color:rgba(0,0,0,0.55)}
+.um,.bgx{animation:cx-in .24s cubic-bezier(.2,.8,.2,1) both}
+.ult{display:flex;padding:12px 24px 0}
+.ult-s{display:flex;flex:1;padding:3px;gap:2px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.ult button{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:14px;line-height:22px;font-weight:500;color:rgba(0,0,0,0.65);padding:4px 12px;border-radius:9px;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.ult button:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.ult button.on,.ult button.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.ult .bdg{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-size:12px;font-weight:600;background:rgba(0,0,0,0.06);color:rgba(0,0,0,0.65)}
+.ult button.on .bdg{background:#e5e5ff;color:#0000ff}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) 84px 120px 32px;gap:12px;padding:8px 12px;border-top:1px solid #f0f0f6;font-size:13px;line-height:18px;align-items:center;font-variant-numeric:tabular-nums;min-height:32px}
+.hr.h{color:rgba(0,0,0,0.45);font-size:12px;border-top:0;padding-bottom:4px;min-height:0}
+.hr > span:nth-child(2){text-align:right}
+.hr .nm{display:flex;flex-direction:column;min-width:0}
+.hr .nm b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr .nm small{color:rgba(0,0,0,0.45);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr .add{color:#12733a;font-weight:600}
+.cx p .ftg{display:inline-flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;height:22px;padding:0 7px;border-radius:6px;background:#f0f0f6;color:rgba(0,0,0,0.88);font-size:13px;line-height:20px;font-weight:500;vertical-align:top}
+.cx p .ftg svg{flex:none;color:#0000ff}
+.cx p .ftg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .nm b.ftg{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;box-sizing:border-box;height:24px;margin-bottom:2px;padding:0 8px;border-radius:6px;background:#f0f0f6;color:rgba(0,0,0,0.88);font-size:12px;font-weight:500}
+.hr .nm b.ftg svg{flex:none;color:#0000ff}
+.hr .nm b.ftg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--tone-neutral-bg);color:var(--tone-neutral-text)}
+.htg.pend{background:var(--tone-attention-bg);color:var(--tone-attention-text)}
+.htg.fail{background:var(--tone-danger-bg);color:var(--tone-danger-text)}
+.erl{max-height:176px;overflow:auto}
+.erl.hl{max-height:248px}
+.tb2:has(.erl-pg) .erl.hl{height:248px}
+.um-st .tb2.erl-fx{flex:1 1 auto;display:flex;flex-direction:column}
+.um-st .tb2.erl-fx .erl{flex:1 1 0;height:0;min-height:176px;max-height:none}
+.um-st{display:grid}
+.um-st > *,.um-st .um-b{grid-area:1 / 1}
+.um-st .um-off{visibility:hidden}
+.um-solo .um-off{display:none}
+.erl-pg{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:rgba(0,0,0,0.55);font-variant-numeric:tabular-nums}
+.pgr{display:flex;align-items:center;gap:4px}
+.pgr button{min-width:32px;height:32px;padding:0 6px;box-sizing:border-box;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14px;font-weight:500;color:rgba(0,0,0,0.65);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.pgr button:hover{background:#ececf4;color:rgba(0,0,0,0.88)}
+.pgr button.on,.pgr button.on:hover{background:#e5e5ff;color:#0000ff;font-weight:600;cursor:default}
+.pgr button.nav{border:1px solid #dedeea;background:#fff;color:rgba(0,0,0,0.65)}
+.pgr button.nav:hover{background:#f8f8fc}
+.pgr button.nav:disabled,.pgr button.nav:disabled:hover{color:rgba(0,0,0,0.25);background:#fff;border-color:#ececf4;cursor:not-allowed}
+.pgr button.nav:first-child{margin-right:4px}
+.pgr button.nav:last-child{margin-left:4px}
+.erl .sk:first-child{border-top:0}
+.sk .bad{color:#b42318;font-weight:600;white-space:nowrap}
+.erl-m{padding:8px 12px;border-top:1px solid #f0f0f6}
+.srt{display:inline-flex;align-items:center;gap:6px;height:28px;margin:-4px -6px;padding:0 8px;border:0;border-radius:6px;background:transparent;font:inherit;font-size:12px;font-weight:500;color:rgba(0,0,0,0.55);cursor:pointer;transition:background-color .15s,color .15s}
+.srt:hover{background:#e6e6f0;color:rgba(0,0,0,0.88)}
+.erl-s{margin:0;padding:10px 12px;font-size:13px;line-height:18px;color:rgba(0,0,0,0.55);border-bottom:1px solid #f0f0f6}
+.rmb{margin:16px 0 0;padding:0;border:1px solid #e6e6f0;border-radius:12px;overflow:hidden}
+.rmb button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:0;background:#fff;font:inherit;font-size:14px;line-height:20px;text-align:left;color:rgba(0,0,0,0.88);cursor:pointer;transition:background-color .15s}
+.rmb button + button{border-top:1px solid #f0f0f6}
+.rmb button:hover{background:#f8f8fc}
+.rmb button:focus-visible{outline:2px solid #0000ff;outline-offset:-2px}
+.rmb .bx{width:18px;height:18px;box-sizing:border-box;border:1.5px solid #cbcbdc;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.rmb .on .bx{background:#0000ff;border-color:#0000ff;color:#fff}
+.rmb .n{flex:1;min-width:0;display:flex;flex-direction:column}
+.rmb .n small{font-size:12px;line-height:18px;color:rgba(0,0,0,0.55)}
+.rmb .v{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+/* two kinds of files: people for bots, and broadcasts */
+.kd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:12px 24px 0}
+.kd button{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #dedeea;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.kd button:hover{background:#f8f8fc;border-color:#cbcbdc}
+.kd button.on{background:#f7f7ff;border-color:#0000ff}
+.kd .rd{width:16px;height:16px;margin-top:2px;box-sizing:border-box;border:1.5px solid #cbcbdc;border-radius:50%;background:#fff;flex:none;transition:border-color .15s,border-width .15s}
+.kd .on .rd{border:5px solid #0000ff}
+.kd .tx{display:flex;flex-direction:column;min-width:0}
+.kd .tx b{font-size:14px;line-height:20px;font-weight:600;color:rgba(0,0,0,0.88)}
+.kd .tx small{font-size:12px;line-height:18px;color:rgba(0,0,0,0.55)}
+.kd button:focus-visible{outline:2px solid #0000ff;outline-offset:2px}
+.um .kd + .um-solo > .um-b,.um .kd + .um-st > .um-b{padding-top:16px}
+.htg.ok{background:#dcf5e3;color:#12733a}
+.lk-u{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:#0000ff;cursor:pointer}
+.lk-u:hover{text-decoration:underline}
+.hr{grid-template-columns:minmax(0,1fr) 84px 136px 32px;gap:16px}
+.hr.h{overflow:hidden;scrollbar-gutter:stable}.erl.hl{scrollbar-gutter:stable}
+.cx .rmb + p{margin-top:12px}
+.ulpv-r.bc{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 108px 64px}
+.cx .btn-red[disabled]{opacity:.4;cursor:not-allowed}
+.cx-mask{z-index:50}.cx-mask + .cx-wrap{z-index:51;padding-top:180px}
+@media (max-height:800px){.ul-wrap{padding-top:16px!important}.cx-mask + .cx-wrap{padding-top:72px}.um-h{padding-top:14px;padding-bottom:12px}}
+.yr{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#ececf4;color:#4a4a68;font-size:11px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.yr.far{background:#fedf89;color:#7a2e0e}
+.ulpv-r.bc{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 144px 60px}
+.ulpv-r .dt{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.ulpv-r.far{background:#fffaeb}
+.fi-st.am{color:#b54708}
+.yck{display:flex;align-items:flex-start;gap:10px;width:100%;padding:12px 14px;border:1px solid #fedf89;border-radius:10px;background:#fffaeb;color:#7a2e0e;font:inherit;font-size:13px;line-height:20px;text-align:left;cursor:pointer}
+.yck b{display:block;font-size:14px;font-weight:600}
+.yck .bx{width:18px;height:18px;margin-top:1px;box-sizing:border-box;border:1.5px solid #b54708;border-radius:5px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.yck.on .bx{background:#0000ff;border-color:#0000ff;color:#fff}
+.yck:focus-visible{outline:2px solid #0000ff;outline-offset:2px}
+.um-btns .btn-primary[disabled]{opacity:.45;cursor:not-allowed}
+</style>
+</helmet>
+<div class="ul-stage">
+<div class="{{bgACls}}" aria-hidden="true"><dc-import name="Main" hint-size="1440px,924px"></dc-import></div>
+<div class="{{bgBCls}}"><dc-import name="Main" upload="proc" hint-size="1440px,924px"></dc-import></div>
+<div class="{{bgCCls}}"><dc-import name="Main" upload="done" hint-size="1440px,924px"></dc-import></div>
+<div class="{{bgDCls}}"><dc-import name="Main" upload="fail" hint-size="1440px,924px"></dc-import></div>
+<sc-if value="{{open}}" hint-placeholder-val="{{true}}"><div class="ul-mask"></div>
+
+<sc-if value="{{isBg}}" hint-placeholder-val="{{false}}"><div class="cx-wrap"><div class="cx bgx" role="dialog" aria-modal="true" aria-labelledby="bg-t" aria-describedby="bg-d">
+<span class="bgx-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></span>
+<h2 id="bg-t">Updating the list in the background</h2>
+<p id="bg-d">This can take a few minutes for a big file. You can close this window and keep using the portal. Progress shows in the sidebar, and we let you know when it’s done.</p>
+<div class="bgx-f"><span class="fi-ic sm" aria-hidden="true">CSV</span><span class="bgx-n">livechat-export-dec-10.csv</span><span class="bgx-m">~1 204 330 rows</span></div>
+<div class="cx-f"><button type="button" class="btn btn-primary" onClick="{{close}}">Got it</button></div>
+</div></div></sc-if>
+
+<sc-if value="{{notBg}}" hint-placeholder-val="{{true}}"><div class="ul-wrap">
+<div class="um" role="dialog" aria-modal="true" aria-labelledby="ul-title">
+<div class="um-h">
+<span class="{{icCls}}" aria-hidden="true"><sc-if value="{{icUp}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"></path></svg></sc-if><sc-if value="{{icDone}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{icFail}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6.5v7M12 17.5v.01"></path></svg></sc-if></span>
+<div class="um-tt"><h2 id="ul-title">{{title}}</h2><p>{{sub}}</p></div>
+<button type="button" class="um-x" aria-label="Close" onClick="{{askCancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+
+
+<div class="ult"><div class="ult-s" role="tablist" aria-label="Upload list"><button type="button" role="tab" class="{{tabUpCls}}" aria-selected="{{tabUpSel}}" onClick="{{toUpload}}">Upload</button><button type="button" role="tab" class="{{tabHiCls}}" aria-selected="{{tabHiSel}}" onClick="{{toHist}}">History</button></div></div>
+
+<sc-if value="{{kdOn}}" hint-placeholder-val="{{true}}"><div class="kd" role="radiogroup" aria-label="What is in the file"><button type="button" role="radio" class="{{kdP}}" aria-checked="{{isPpl}}" onClick="{{toPpl}}"><span class="rd" aria-hidden="true"></span><span class="tx"><b>People for bots</b><small>Add people to bot lists from a LiveChat export</small></span></button><button type="button" role="radio" class="{{kdB}}" aria-checked="{{isBc}}" onClick="{{toBc}}"><span class="rd" aria-hidden="true"></span><span class="tx"><b>Broadcasts</b><small>Create many broadcasts from one file</small></span></button></div></sc-if>
+<div class="{{stCls}}"><div class="{{histPaneCls}}">
+<div class="tb2"><h4>{{histH}}<button type="button" class="srt" onClick="{{histSort}}" aria-label="{{histSortAria}}" title="Change sort order"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"></path></svg>{{histSortLabel}}</button></h4>
+<div class="hr h"><span>File</span><span>{{histC2}}</span><span>Status</span><span></span></div>
+<div class="erl hl" role="list" aria-label="Previous imports"><sc-for list="{{histShown}}" as="h" hint-placeholder-count="4"><div class="hr" role="listitem"><span class="nm"><b class="ftg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>{{h.f}}</span></b><small>{{h.d}}</small></span><span class="{{h.addCls}}">{{h.add}}</span><span><sc-if value="{{h.st}}" hint-placeholder-val="{{true}}"><span class="{{h.tgCls}}">{{h.st}}</span></sc-if><sc-if value="{{h.undo}}" hint-placeholder-val="{{false}}"><button type="button" class="lk-u" style="margin-left: 8px" onClick="{{h.back}}">Undo</button></sc-if></span><span><sc-if value="{{h.canDel}}" hint-placeholder-val="{{true}}"><button type="button" class="btn-i dg" title="{{h.delTip}}" aria-label="{{h.delLabel}}" onClick="{{h.del}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></sc-if></span></div></sc-for></div>
+<sc-if value="{{histPagerOn}}" hint-placeholder-val="{{false}}"><nav class="erl-m erl-pg" aria-label="Import pages"><span>{{histRange}}</span><div class="pgr"><button type="button" class="nav" aria-label="Previous page" onClick="{{histPrev}}" disabled="{{histPrevOff}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><sc-for list="{{histPages}}" as="p" hint-placeholder-count="2"><button type="button" class="{{p.cls}}" aria-current="{{p.cur}}" aria-label="{{p.label}}" onClick="{{p.go}}">{{p.n}}</button></sc-for><button type="button" class="nav" aria-label="Next page" onClick="{{histNext}}" disabled="{{histNextOff}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></nav></sc-if>
+</div>
+<div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>{{histTip}}</span></div>
+</div>
+
+<sc-if value="{{pickPane}}" hint-placeholder-val="{{true}}"><div class="{{upPaneCls}}">
+<div class="dz">
+<button type="button" class="btn btn-default bi" onClick="{{choose}}">Choose file<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"></path></svg></span></button>
+<div class="dz-t">Choose a file or drag &amp; drop it here</div>
+<div class="dz-s">{{pickS}}</div>
+</div>
+<div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>{{pickTip}}</span></div>
+</div></sc-if>
+
+<sc-if value="{{previewPane}}" hint-placeholder-val="{{false}}"><div class="{{upPaneCls}}">
+<div class="uf"><div class="fi-r"><span class="fi-ic" aria-hidden="true">CSV</span>
+<div class="fi-tx"><span class="fi-n">livechat-export-dec-10.csv</span><span class="fi-m"><span>182 MB</span><span class="dot"></span><span>~1 204 330 rows</span><span class="dot"></span><span class="fi-st ok"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>LiveChat format</span></span></div>
+<button type="button" class="btn-i dg" title="Remove file" aria-label="Remove file" onClick="{{reset}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+</div>
+<div class="tb2 ulpv"><h4>Preview<small>First 5 rows</small></h4>
+<div class="ulpv-r h"><span>Telegram ID</span><span>Name</span><span>Bot</span><span>Last chat</span></div>
+<sc-for list="{{pv}}" as="r" hint-placeholder-count="5"><div class="ulpv-r"><span class="mono">{{r.id}}</span><span>{{r.n}}</span><span class="ulpv-b">@{{r.bot}}</span><span>{{r.d}}</span></div></sc-for>
+</div>
+<div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>Uploading only adds people. Nobody is removed from a list, and people already on it are skipped.</span></div>
+</div></sc-if>
+
+<sc-if value="{{bcPane}}" hint-placeholder-val="{{false}}"><div class="{{upPaneCls}}">
+<div class="uf"><div class="fi-r"><span class="fi-ic" aria-hidden="true">CSV</span><div class="fi-tx"><span class="fi-n">broadcasts-week-52.csv</span><span class="fi-m"><span>14 KB</span><span class="dot"></span><span>8 broadcasts</span><span class="dot"></span><sc-if value="{{yFine}}" hint-placeholder-val="{{true}}"><span class="fi-st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Broadcast format</span></sc-if><sc-if value="{{yBad}}" hint-placeholder-val="{{false}}"><span class="fi-st am">2 dates to check</span></sc-if></span></div>
+<button type="button" class="btn-i dg" title="Remove file" aria-label="Remove file" onClick="{{reset}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></div>
+<div class="tb2 ulpv"><h4>Preview<small>First 5 rows</small></h4>
+<div class="ulpv-r bc h"><span>Broadcast</span><span>Brand</span><span>Send time</span><span>People</span></div>
+<sc-for list="{{pvB}}" as="r" hint-placeholder-count="5"><div class="{{r.cls}}"><span>{{r.n}}</span><span>{{r.b}}</span><span class="dt">{{r.t}}<sc-if value="{{r.y}}" hint-placeholder-val="{{false}}"><span class="yr far">{{r.y}}</span></sc-if></span><span>{{r.p}}</span></div></sc-for></div>
+<sc-if value="{{yBad}}" hint-placeholder-val="{{false}}"><button type="button" role="checkbox" class="{{yCls}}" aria-checked="{{yOk}}" onClick="{{yTg}}"><span class="bx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span><b>2 broadcasts are planned for 2027</b>Check the year. If it’s right, tick this box. If not, fix the file and upload it again.</span></button></sc-if><sc-if value="{{yFine}}" hint-placeholder-val="{{true}}"><div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>Each row becomes a broadcast and waits for approval. Nothing is sent yet.</span></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{donePane}}" hint-placeholder-val="{{false}}"><div class="{{upPaneCls}}" style="max-height: 520px; overflow: auto">
+<div class="kp"><div><b>1 204 330</b><span>Rows in the file</span></div><div class="ok"><b>286 410</b><span>People added</span></div><div class="warn"><b>24 800</b><span>Rows skipped</span></div></div>
+<div class="tb2"><h4>By brand<small>893 120 were already on the lists</small></h4>
+<div class="tr2 h"><span>Brand · bot</span><span>Added</span><span>Already on list</span></div>
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="4"><div class="tr2"><span class="nm"><b>{{b.n}}</b><small>{{b.c}} · @{{b.bot}}</small></span><span class="add">+{{b.add}}</span><span>{{b.had}}</span></div></sc-for>
+</div>
+<div class="tb2"><h4>Skipped rows<button type="button" class="dlk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"></path></svg>Download skipped rows</button></h4>
+<sc-for list="{{skips}}" as="k" hint-placeholder-count="3"><div class="sk"><span>{{k.r}}<small>{{k.d}}</small></span><span class="w">{{k.v}}</span></div></sc-for>
+</div>
+</div></sc-if>
+
+<sc-if value="{{failPane}}" hint-placeholder-val="{{false}}"><div class="{{upPaneCls}}">
+<div class="uf uf-bad"><div class="fi-r"><span class="fi-ic" aria-hidden="true">CSV</span>
+<div class="fi-tx"><span class="fi-n">livechat-export-dec-10.csv</span><span class="fi-m"><span>182 MB</span><span class="dot"></span><span class="fi-st bad"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7.5v5.5M12 16.5v.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path></svg>{{errCount}} issues found</span></span></div></div>
+</div>
+<div class="tb2 erl-fx"><h4>{{errSum}}<button type="button" class="dlk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"></path></svg>Download error report</button></h4>
+<div class="erl" role="list" aria-label="Issues found"><sc-for list="{{errShown}}" as="e" hint-placeholder-count="5"><div class="sk" role="listitem"><span>{{e.r}}<small>{{e.d}}</small></span><span class="bad">{{e.v}} rows</span></div></sc-for></div>
+<sc-if value="{{errPagerOn}}" hint-placeholder-val="{{false}}"><nav class="erl-m erl-pg" aria-label="Issue pages"><span>{{errRange}}</span><div class="pgr"><button type="button" class="nav" aria-label="Previous page" onClick="{{errPrev}}" disabled="{{errPrevOff}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><sc-for list="{{errPages}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" aria-current="{{p.cur}}" aria-label="{{p.label}}" onClick="{{p.go}}">{{p.n}}</button></sc-for><button type="button" class="nav" aria-label="Next page" onClick="{{errNext}}" disabled="{{errNextOff}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></nav></sc-if>
+</div>
+<div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>Nobody was added. The lists are the same as before this upload.</span></div>
+</div></sc-if>
+</div>
+
+<div class="um-f">
+<span class="um-note">{{note}}</span>
+<div class="um-btns">
+<sc-if value="{{isPick}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-default" onClick="{{askCancel}}">Cancel</button><button type="button" class="btn btn-primary" disabled="" style="opacity: 0.45; cursor: not-allowed">{{startL}}</button></sc-if>
+<sc-if value="{{isPreview}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-default" onClick="{{askCancel}}">Cancel</button><button type="button" class="btn btn-primary" disabled="{{yOff}}" onClick="{{start}}">{{startL}}</button></sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-default" onClick="{{reset}}">Upload another list</button><button type="button" class="btn btn-primary" onClick="{{close}}">Done</button></sc-if>
+<sc-if value="{{isHist}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-default" onClick="{{toUpload}}">Upload a file</button><button type="button" class="btn btn-primary" onClick="{{close}}">Close</button></sc-if>
+<sc-if value="{{isFail}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-default bi" onClick="{{start}}">Try again<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></span></button><button type="button" class="btn btn-primary bi" onClick="{{reset}}">Upload new file<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"></path></svg></span></button></sc-if>
+</div>
+</div>
+</div>
+</div></sc-if>
+<sc-if value="{{confirmOn}}" hint-placeholder-val="{{false}}"><div class="cx-mask" aria-hidden="true"></div>
+<div class="cx-wrap"><div class="cx" role="alertdialog" aria-modal="true" aria-labelledby="cx-t" aria-describedby="cx-d">
+<h2 id="cx-t">Discard this file?</h2><p id="cx-d">Nothing has been uploaded yet. To update the list later, you’ll need to choose the file again.</p>
+<div class="cx-f"><button type="button" class="btn btn-default" onClick="{{keepGoing}}">Keep file</button><button type="button" class="btn btn-red" onClick="{{confirmCancel}}">Discard</button></div>
+</div></div></sc-if>
+<sc-if value="{{delOn}}" hint-placeholder-val="{{false}}"><div class="cx-mask" aria-hidden="true"></div>
+<div class="cx-wrap"><div class="cx" role="alertdialog" aria-modal="true" aria-labelledby="dx-t" aria-describedby="dx-d">
+<h2 id="dx-t">{{delTitle}}</h2><p id="dx-d">{{delText}}</p>
+<div class="cx-f"><button type="button" class="btn btn-default" onClick="{{delKeep}}">Keep</button><button type="button" class="btn btn-red" onClick="{{delGo}}">{{delL}}</button></div>
+</div></div></sc-if>
+<sc-if value="{{rmOn}}" hint-placeholder-val="{{false}}"><div class="cx-mask" aria-hidden="true"></div>
+<div class="cx-wrap"><div class="cx" role="alertdialog" aria-modal="true" aria-labelledby="rm-t" aria-describedby="rm-d">
+<h2 id="rm-t">Which bots got this file by mistake?</h2><p id="rm-d">People that <span class="ftg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span>{{rmF}}</span></span> added will be removed from the bots you choose. People who were on a list before this upload stay.</p>
+<div class="rmb" role="group" aria-label="Bots"><button type="button" role="checkbox" class="{{rmAllC}}" aria-checked="{{rmAllOn}}" onClick="{{rmAll}}"><span class="bx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span class="n">All bots</span><span class="v">{{rmTot}}</span></button><sc-for list="{{rmL}}" as="b" hint-placeholder-count="4"><button type="button" role="checkbox" class="{{b.cls}}" aria-checked="{{b.on}}" onClick="{{b.pick}}"><span class="bx" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span><span class="n">{{b.n}}<small>@{{b.bot}}</small></span><span class="v">{{b.v}}</span></button></sc-for></div>
+<p>This can’t be undone. To bring people back, upload the file again.</p>
+<div class="cx-f"><button type="button" class="btn btn-default" onClick="{{delKeep}}">Keep</button><button type="button" class="btn btn-red" disabled="{{rmOff}}" onClick="{{rmGo}}">{{rmBtn}}</button></div>
+</div></div></sc-if></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"year": {"editor": "enum", "options": ["", "true"], "default": ""}, "kind": {"editor": "enum", "options": ["people", "broadcasts"], "default": "people"}, "del": {"editor": "text", "default": ""}, "step": {"editor": "enum", "options": ["pick", "preview", "bg", "done", "fail"], "default": "pick"}, "closed": {"editor": "boolean", "default": false}, "tab": {"editor": "enum", "options": ["upload", "history"], "default": "upload"}, "$preview": {"width": 1440, "height": 924}}'>
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  const alias = { proc: 'bg', review: 'done' };
+  let st = props && props.step; st = alias[st] || st;
+  this.state = { step: ['pick', 'preview', 'bg', 'done', 'fail'].includes(st) ? st : 'pick', closed: !!(props && props.closed), tab: props && props.tab === 'history' ? 'history' : 'upload', errPage: 0, histPage: 0, delId: null, gone: {}, kind: props && props.kind === 'broadcasts' ? 'bc' : 'ppl', rem: {}, rmS: [] };
+  if (props && props.del) this.state = { ...this.state, delId: props.del, rmS: props.del === 'a' ? [1] : [] };
+}
+renderVals() {
+  const step = this.state.step, at = step === 'preview' ? 1 : 0;
+  const steps = [['pick', 'Upload'], ['preview', 'Preview']].map(([k, label], i) => ({
+    n: i < at ? '✓' : String(i + 1), label, cur: k === step ? 'step' : 'false',
+    cls: k === step ? 'on' : (i < at ? 'dn' : ''), go: () => (k === 'pick' || at >= i) && this.setState({ step: k }) }));
+  const pv = [
+    { id: '7391 0452 18', n: 'Anna K.', bot: 'kz_test_brand_bot', d: 'Dec 9' },
+    { id: '6022 8817 40', n: 'Marek W.', bot: 'kz_test_g_bot', d: 'Dec 9' },
+    { id: '5180 3326 91', n: 'Luis R.', bot: 'kz_lucky_mx_bot', d: 'Dec 8' },
+    { id: '8473 1109 05', n: 'Kenji S.', bot: 'kz_spin_jp_bot', d: 'Dec 8' },
+    { id: '7014 6658 23', n: 'Jonas B.', bot: 'kz_test_brand_bot', d: 'Dec 7' }
+  ];
+  const brands = [
+    { n: 'Test Brand', c: 'Germany', bot: 'kz_test_brand_bot', add: '120 300', had: '410 200' },
+    { n: 'Test_G', c: 'Poland', bot: 'kz_test_g_bot', add: '98 110', had: '302 510' },
+    { n: 'Lucky MX', c: 'Mexico', bot: 'kz_lucky_mx_bot', add: '41 760', had: '118 950' },
+    { n: 'Spin JP', c: 'Japan', bot: 'kz_spin_jp_bot', add: '26 240', had: '61 460' }
+  ];
+  const skips = [
+    { r: 'Bot not connected in the portal', d: 'Connect the bot, then upload the skipped rows file', v: '18 230' },
+    { r: 'No Telegram ID', d: 'The row has no chat ID', v: '4 120' },
+    { r: 'ID damaged by Excel', d: 'For example 1.23E+09 instead of the full number', v: '2 450' },
+    { r: 'Brand you can’t access', d: 'Ask an admin to upload these rows', v: '0' }
+  ];
+  const errs = [
+    { r: 'Invalid brand', d: 'The brand in the row isn’t in the portal', v: 150 },
+    { r: 'Unknown bot ID', d: 'No connected bot has this ID', v: 84 },
+    { r: 'No Telegram ID', d: 'The row has no chat ID', v: 42 },
+    { r: 'Incorrect import time', d: 'The date or time can’t be read', v: 30 },
+    { r: 'ID damaged by Excel', d: 'For example 1.23E+09 instead of the full number', v: 18 },
+    { r: 'Duplicates', d: 'The same person appears more than once', v: 10 },
+    { r: 'Wrong number of columns', d: 'A LiveChat export has 9 columns', v: 3 },
+    { r: 'Empty name', d: 'The name column is blank', v: 2 },
+    { r: 'Bot not connected in the portal', d: 'Connect the bot, then upload the file again', v: 64 },
+    { r: 'Brand doesn’t match the bot', d: 'The bot belongs to another brand', v: 27 },
+    { r: 'Invalid country', d: 'The country isn’t in the portal', v: 22 },
+    { r: 'Import time in the future', d: 'The date is later than today', v: 14 },
+    { r: 'Name too long', d: 'Names can have up to 64 characters', v: 8 },
+    { r: 'Unreadable characters in name', d: 'The name has symbols that can’t be read', v: 6 },
+    { r: 'Telegram ID too short', d: 'The chat ID has too few digits', v: 5 },
+    { r: 'Missing bot ID', d: 'The bot ID column is blank', v: 4 },
+    { r: 'Bot ID in the wrong column', d: 'The bot ID is in another column', v: 4 },
+    { r: 'Unknown column header', d: 'A header doesn’t match the LiveChat export', v: 1 },
+    { r: 'Extra values in row', d: 'The row has text after the last column', v: 1 },
+    { r: 'Empty row', d: 'The row has no values', v: 1 }
+  ].sort((a, b) => b.v - a.v);
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const PER = 10, errTotal = errs.reduce((s, e) => s + e.v, 0), pages = Math.max(1, Math.ceil(errs.length / PER));
+  const pg = Math.min(Math.max(0, this.state.errPage || 0), pages - 1);
+  const errShown = errs.slice(pg * PER, pg * PER + PER).map((e) => ({ r: e.r, d: e.d, v: fmt(e.v) }));
+  const errPages = Array.from({ length: pages }, (_, i) => ({ n: String(i + 1), cls: i === pg ? 'on' : '', cur: i === pg ? 'page' : 'false', label: 'Page ' + (i + 1), go: () => this.setState({ errPage: i }) }));
+  const T = {
+    pick: ['Upload list', 'One LiveChat export for all brands, matched to bots by bot ID', 'um-ic'],
+    preview: ['Upload list', 'Check the file before the update starts', 'um-ic'],
+    done: ['List updated', 'livechat-export-dec-10.csv · finished Dec 17, 10:42', 'um-ic ok'],
+    fail: ['Update failed', 'livechat-export-dec-10.csv · checked Dec 17, 10:31', 'um-ic bad'],
+    bg: ['', '', 'um-ic']
+  }[step];
+  const notes = { pick: '', preview: 'The update runs in the background.', done: 'People were added to each bot’s list.', fail: '', bg: '' };
+  const hist = this.state.tab === 'history', up = !hist, gone = this.state.gone || {};
+  const H = [
+    { id: 'a', f: 'livechat-export-dec-10.csv', d: 'Dec 17, 10:42 · 1 204 330 rows', add: '+286 410', n: 3, s: 'pend' },
+    { id: 'b', f: 'livechat-export-dec-08.csv', d: 'Dec 15, 16:05 · 412 880 rows', add: '+52 140', n: 1, s: 'pend' },
+    { id: 'c', f: 'livechat-export-dec-03.csv', d: 'Dec 10, 09:18 · 980 450 rows', add: '+154 020', n: 4, s: 'sent' },
+    { id: 'd', f: 'livechat-export-nov-30.csv', d: 'Dec 3, 11:57 · stopped at row 48 213', add: '0', n: 0, s: 'fail' },
+    { id: 'e', f: 'livechat-export-nov-26.csv', d: 'Nov 28, 14:20 · 756 210 rows', add: '+98 330', n: 3, s: 'sent' },
+    { id: 'f', f: 'livechat-export-nov-22.csv', d: 'Nov 24, 10:03 · 310 540 rows', add: '+41 870', n: 2, s: 'sent' },
+    { id: 'g', f: 'livechat-export-nov-18.csv', d: 'Nov 20, 17:45 · 1 012 400 rows', add: '+176 900', n: 5, s: 'sent' },
+    { id: 'h', f: 'livechat-export-nov-15.csv', d: 'Nov 17, 09:12 · 288 760 rows', add: '+33 410', n: 1, s: 'sent' },
+    { id: 'i', f: 'livechat-export-nov-11.csv', d: 'Nov 13, 12:38 · 640 120 rows', add: '+87 250', n: 3, s: 'sent' },
+    { id: 'j', f: 'livechat-export-nov-08.csv', d: 'Nov 10, 15:51 · 402 930 rows', add: '+55 060', n: 2, s: 'sent' },
+    { id: 'k', f: 'livechat-export-nov-04.csv', d: 'Nov 6, 11:07 · 870 300 rows', add: '+120 480', n: 4, s: 'sent' },
+    { id: 'l', f: 'livechat-export-nov-01.csv', d: 'Nov 3, 16:29 · stopped at row 12 004', add: '0', n: 0, s: 'fail' },
+    { id: 'm', f: 'livechat-export-oct-28.csv', d: 'Oct 30, 10:44 · 512 660 rows', add: '+70 190', n: 2, s: 'sent' },
+    { id: 'n', f: 'livechat-export-oct-25.csv', d: 'Oct 27, 13:16 · 335 080 rows', add: '+46 520', n: 1, s: 'sent' }
+  ];
+  const word = (n) => n === 1 ? 'broadcast' : 'broadcasts';
+  const isBc = this.state.kind === 'bc', rem = this.state.rem || {}, num = (v) => Number(String(v).replace(/\D/g, '')) || 0;
+  // people files: how many people each bot got from the file
+  const tot = brands.reduce((t, b) => t + num(b.add), 0);
+  const parts = (x) => { const all = num(x.add); let left = all; return brands.map((b, i) => { const v = i === brands.length - 1 ? left : Math.round(all * num(b.add) / tot); left -= v; return { ...b, i, v }; }); };
+  // broadcast files: planned = not started yet, out = already sent or sending
+  const HB = [...(this.state.made ? [{ id: 'z', f: 'broadcasts-week-52.csv', d: 'Dec 17, 11:05', all: 8, out: 0 }] : []),
+    { id: 'p', f: 'broadcasts-week-51-fixed.csv', d: 'Dec 16, 17:05', all: 12, out: 0 }, { id: 'q', f: 'broadcasts-week-51.csv', d: 'Dec 14, 16:40', all: 25, out: 16 }, { id: 'r', f: 'broadcasts-week-50.csv', d: 'Dec 7, 12:21', all: 18, out: 18 },
+    { id: 's', f: 'broadcasts-week-49.csv', d: 'Nov 30, 15:02 · 6 rows without a brand', all: 0, out: 0 }, { id: 't', f: 'broadcasts-black-friday.csv', d: 'Nov 25, 10:18', all: 31, out: 31 }];
+  const histList = isBc ? HB.map((x) => { const g = !!gone[x.id], n = x.all - x.out;
+    return { f: x.f, d: x.d, add: String(x.all), addCls: '', st: g ? (x.out ? n + ' deleted' : 'Deleted') : !x.all ? 'Upload failed' : !n ? 'All sent' : x.out ? n + ' not sent yet' : n + ' planned',
+      tgCls: 'htg' + (g ? '' : !x.all ? ' fail' : !n ? ' ok' : ' pend'), canDel: !g && n > 0, undo: g, back: () => this.setState({ gone: { ...this.state.gone, [x.id]: false } }), delTip: 'Delete broadcasts from this file',
+      delLabel: 'Delete broadcasts from ' + x.f, del: () => this.setState({ delId: x.id }) }; })
+  : H.map((x) => { const ps = parts(x), r = rem[x.id] || [], live = ps.filter((b) => !r.includes(b.i)), v = live.reduce((t, b) => t + b.v, 0), bad = x.s === 'fail';
+    return { f: x.f, d: x.d, add: v ? '+' + fmt(v) : '0', addCls: v ? 'add' : '', st: bad ? 'Upload failed' : !live.length ? 'Removed' : r.length ? 'On ' + live.length + ' of ' + ps.length + ' bots' : 'On ' + ps.length + ' bots',
+      tgCls: 'htg' + (bad ? ' fail' : r.length || !live.length ? '' : ' ok'), canDel: v > 0, undo: false, back: () => {}, delTip: 'Remove people added by this file',
+      delLabel: 'Remove people added by ' + x.f, del: () => this.setState({ delId: x.id, rmS: [] }) }; });
+  const histOld = !!this.state.histOld;
+  if (histOld) histList.reverse();
+  const HPER = 10, hPages = Math.max(1, Math.ceil(histList.length / HPER)), hp = Math.min(Math.max(0, this.state.histPage || 0), hPages - 1);
+  const histShown = histList.slice(hp * HPER, hp * HPER + HPER);
+  const histPages = Array.from({ length: hPages }, (_, i) => ({ n: String(i + 1), cls: i === hp ? 'on' : '', cur: i === hp ? 'page' : 'false', label: 'Page ' + (i + 1), go: () => this.setState({ histPage: i }) }));
+  const dx = isBc ? HB.find((x) => x.id === this.state.delId) : null, dn = dx ? dx.all - dx.out : 0;
+  const rx = isBc ? null : H.find((x) => x.id === this.state.delId), rmS = this.state.rmS || [], rp = rx ? parts(rx).filter((b) => !(rem[rx.id] || []).includes(b.i)) : [], rN = rp.filter((b) => rmS.includes(b.i)).reduce((t, b) => t + b.v, 0), rAll = rp.length > 0 && rp.every((b) => rmS.includes(b.i));
+  const YB = !!this.props.year;
+  const opV = { isBc, isPpl: !isBc, kdOn: hist || step === 'pick', kdP: isBc ? '' : 'on', kdB: isBc ? 'on' : '', toPpl: () => this.setState({ kind: 'ppl', histPage: 0, delId: null }), toBc: () => this.setState({ kind: 'bc', histPage: 0, delId: null }),
+    histH: isBc ? 'Broadcast files' : 'People files', histC2: isBc ? 'Broadcasts' : 'Added',
+    histTip: isBc ? 'Wrong file? Delete its broadcasts that haven’t started yet. Broadcasts that were already sent stay.' : 'Wrong file? Remove the people it added, from one bot or from all of them.',
+    pickS: isBc ? 'One row per broadcast: brand, message, send time · CSV' : 'LiveChat export · CSV or TXT · up to 200 MB', pickTip: isBc ? 'Each row becomes a broadcast and waits for approval. This doesn’t change the lists of people.' : 'Uploading only adds people. Nobody is removed from a list, and people already on it are skipped.',
+    startL: isBc ? 'Create broadcasts' : 'Start update list', bcPane: isBc && step === 'preview',
+    pvB: [['Christmas free spins', 'Test Brand', 'Dec 24, 18:00', '17 904'], ['Christmas free spins', 'Spin_VN', 'Dec 24, 18:00', '70 000'], ['Boxing day cashback', 'Test_G', 'Dec 26, 12:00', '48 210'], ['Weekend reload 50%', 'Spin_TH', 'Dec 26, 19:00', '12 480'], ['New Year countdown', 'Test Brand', 'Dec 31, 20:00', '17 904']].map(([n, b, t, p], i) => ({ n, b, t, p, y: YB && (i === 1 || i === 4) ? '2027' : '', cls: 'ulpv-r bc' + (YB && (i === 1 || i === 4) ? ' far' : '') })),
+    yBad: YB, yFine: !YB, yOk: !!this.state.yOk, yCls: 'yck' + (this.state.yOk ? ' on' : ''), yTg: () => this.setState({ yOk: !this.state.yOk }), yOff: YB && isBc && !this.state.yOk,
+    delTitle: dx ? (dx.out ? 'Delete ' + dn + ' of ' + dx.all + ' broadcasts?' : 'Delete ' + dn + ' ' + word(dn) + '?') : '', delL: 'Delete ' + dn + ' ' + word(dn),
+    rmOn: !!rx, rmF: rx ? rx.f : '', rmTot: '−' + fmt(rp.reduce((t, b) => t + b.v, 0)), rmAllC: rAll ? 'on' : '', rmAllOn: rAll, rmAll: () => this.setState({ rmS: rAll ? [] : rp.map((b) => b.i) }), rmOff: !rN, rmBtn: rN ? 'Remove ' + fmt(rN) + ' people' : 'Remove people',
+    rmL: rp.map((b) => ({ n: b.n, bot: b.bot, v: '−' + fmt(b.v), on: rmS.includes(b.i), cls: rmS.includes(b.i) ? 'on' : '', pick: () => this.setState({ rmS: rmS.includes(b.i) ? rmS.filter((k) => k !== b.i) : [...rmS, b.i] }) })),
+    rmGo: () => rx && this.setState({ delId: null, rmS: [], rem: { ...rem, [rx.id]: [...(rem[rx.id] || []), ...rmS] } }) };
+  const closed = !!this.state.closed;
+  const cs = !closed ? (step === 'done' ? 'done' : step === 'fail' ? 'fail' : '') : (step === 'bg' ? 'proc' : step === 'done' ? 'done' : step === 'fail' ? 'fail' : '');
+  const bg = (k, base) => cs === k ? base : base + ' ul-off';
+  return { ...opV, open: !closed, bgACls: bg('', 'ul-bg'), bgBCls: bg('proc', 'ul-bg2'), bgCCls: bg('done', 'ul-bg2'), bgDCls: bg('fail', 'ul-bg2'),
+    title: hist ? 'Upload history' : isBc ? 'Upload broadcasts' : T[0], sub: hist ? 'Every file you uploaded, ' + (histOld ? 'oldest first' : 'newest first') : isBc ? (step === 'pick' ? 'One file with many broadcasts' : 'Check the file before broadcasts are created') : T[1], histSortLabel: histOld ? 'Oldest first' : 'Newest first', histSortAria: histOld ? 'Sorted oldest first. Show newest first' : 'Sorted newest first. Show oldest first', histSort: () => this.setState({ histOld: !histOld, histPage: 0 }), icCls: hist ? 'um-ic' : T[2], icUp: hist || step === 'pick' || step === 'preview', icDone: up && step === 'done', icFail: up && step === 'fail',
+    isHist: hist, hist: histList, histShown, histPages, histPagerOn: histList.length > HPER, histRange: (hp * HPER + 1) + '–' + Math.min(histList.length, hp * HPER + HPER) + ' of ' + histList.length + ' files', histPrevOff: hp === 0, histNextOff: hp >= hPages - 1, histPrev: () => this.setState({ histPage: Math.max(0, hp - 1) }), histNext: () => this.setState({ histPage: Math.min(hPages - 1, hp + 1) }), histN: String(histList.length), tabUpCls: up ? 'on' : '', tabHiCls: hist ? 'on' : '', tabUpSel: up ? 'true' : 'false', tabHiSel: hist ? 'true' : 'false',
+    toUpload: () => this.setState({ tab: 'upload' }), toHist: () => this.setState({ tab: 'history' }),
+    delOn: !!dx, delText: !dx ? '' : dx.out ? 'The ' + dn + ' from ' + dx.f + ' that haven’t started won’t be sent. The other ' + dx.out + ' were already sent, so they stay.' : 'All broadcasts made from ' + dx.f + ' will be deleted and won’t be sent.',
+    delKeep: () => this.setState({ delId: null }), delGo: () => this.setState({ delId: null, gone: Object.assign({}, gone, { [this.state.delId]: true }) }),
+    stCls: step === 'fail' ? 'um-st' : 'um-solo', histPaneCls: hist ? 'um-b' : 'um-b um-off', upPaneCls: hist ? 'um-b um-off' : 'um-b', pickPane: step === 'pick', previewPane: step === 'preview' && !isBc, donePane: step === 'done', failPane: step === 'fail',
+    isPick: up && step === 'pick', isPreview: up && step === 'preview', isBg: step === 'bg', notBg: step !== 'bg', isDone: up && step === 'done', isFail: up && step === 'fail',
+    showSteps: step === 'pick' || step === 'preview', steps, pv, brands, skips, errShown, errCount: String(errs.length), errSum: errs.length + ' issues in ' + fmt(errTotal) + ' rows', errHasMore: errs.length > PER, errPagerOn: errs.length > PER, errPages, errRange: (pg * PER + 1) + '–' + Math.min(errs.length, pg * PER + PER) + ' of ' + errs.length + ' issues', errPrevOff: pg === 0, errNextOff: pg >= pages - 1, errPrev: () => this.setState({ errPage: Math.max(0, pg - 1) }), errNext: () => this.setState({ errPage: Math.min(pages - 1, pg + 1) }), note: hist ? '' : isBc ? '' : notes[step],
+    choose: () => this.setState({ step: 'preview' }), reset: () => this.setState({ step: 'pick' }), start: () => this.setState(isBc ? { step: 'pick', tab: 'history', made: true, histPage: 0, gone: { ...gone, z: false } } : { step: 'bg' }),
+    close: () => this.setState({ closed: true }),
+    askCancel: () => up && step === 'preview' ? this.setState({ confirm: true }) : this.setState({ closed: true }),
+    confirmOn: !!this.state.confirm, keepGoing: () => this.setState({ confirm: false }),
+    confirmCancel: () => this.setState({ confirm: false, closed: true, step: 'pick' }) };
+}
+}
+</script>
+</body>
+</html>

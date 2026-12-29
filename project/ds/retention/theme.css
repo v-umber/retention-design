@@ -1,0 +1,232 @@
+/* Retention - Design System — portal theme “Clean” for this canvas.
+   Restyles the Ant kit classes and the screens' rp.css classes. Load after rp.css and ds/retention/tokens.css.
+   Source of truth: the design system's tokens.json + theme/antd-theme.json. */
+/* ======================================================================
+   Portal theme “Clean” — antd components restyled (README → Тема antd)
+   Same names and markup as antd; only the look changes.
+   Light Sider, brand blue #0000ff, grey table header band, pill tags, barely-there shadows.
+   ====================================================================== */
+body{background:var(--color-bg-container);}
+:focus-visible{outline:none;box-shadow:var(--shadow-focus);}
+
+/* Button: radius 8, medium weight, flat */
+.btn{font-weight:var(--font-weight-medium);border-radius:var(--radius);}
+.btn-primary,.btn-default{box-shadow:none;}
+.btn-default{border-color:#dedeea;color:var(--color-text);}
+.btn-default:hover{background:var(--color-bg-layout);border-color:#cbcbdc;color:var(--color-text);}
+.btn-sm{border-radius:var(--radius-sm);}
+.btn-danger-ghost{background:var(--color-bg-container);color:var(--color-error);border-color:var(--color-error-border);}
+.btn-danger-ghost:hover{background:var(--color-error-bg);border-color:var(--color-error);}
+.btn.focus{box-shadow:var(--shadow-focus);}
+
+/* Input / Select / DatePicker: radius 8, light border, soft focus ring */
+.field{border-radius:var(--radius);border-color:#dedeea;}
+.field:hover{border-color:var(--color-primary-border);}
+.field:focus-within,.field.focus{border-color:var(--color-primary);box-shadow:var(--shadow-focus);}
+.field.invalid,.field.invalid:hover{border-color:var(--color-error);}
+.field.invalid:focus-within{box-shadow:0 0 0 3px var(--color-error-bg);}
+.field.disabled{background:var(--color-bg-layout);color:var(--color-text-disabled);border-color:#dedeea;}
+.field .pre{font-size:var(--font-size-sm);color:var(--color-text-tertiary);flex:none;}
+
+/* Tag: borderless pill, medium */
+.tag{border-color:transparent !important;border-radius:var(--radius-round);font-weight:var(--font-weight-medium);padding:0 10px;}
+.tag-default{background:#efeff6;color:var(--color-text-secondary);}
+
+/* Badge count: small pill next to labels */
+.badge-count{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--color-error);color:var(--color-text-light-solid);
+  font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;}
+.badge-count.muted{background:#efeff6;color:var(--color-text-secondary);}
+.badge-count.primary{background:var(--color-primary-bg);color:var(--sider-item-active-text);}
+
+/* Card: radius 12, hairline, almost no shadow */
+.card{border-radius:var(--radius-lg);border-color:var(--color-border-secondary);box-shadow:var(--shadow-card);}
+.card-head{border-bottom-color:var(--color-border-secondary);padding:16px 20px;}
+.card-body{padding:20px;}
+
+/* Table: grey header band with 12px labels, airy rows */
+.table-wrap{background:var(--color-bg-container);border:1px solid var(--color-border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;}
+.table thead th{background:var(--table-header-bg);color:var(--color-text-secondary);font-weight:var(--font-weight-medium);font-size:var(--font-size-sm);
+  border-bottom:1px solid var(--color-border-secondary);padding:10px 16px;}
+.table tbody td{padding:14px 16px;border-bottom-color:var(--color-split);}
+.table tbody tr:hover{background:#f8f8fc;}
+
+/* Tabs: medium labels, brand ink bar, count pills */
+.tab{font-weight:var(--font-weight-medium);color:var(--color-text-secondary);}
+.tab.active{color:var(--sider-item-active-text);}
+.tab.active::after{height:2px;border-radius:2px 2px 0 0;}
+
+/* Alert: borderless soft fill, radius 12 */
+.alert{border-color:transparent;border-radius:var(--radius-lg);}
+
+/* Modal: radius 16, roomier */
+.modal{border-radius:16px;padding:24px;}
+
+/* Tooltip */
+.tooltip{border-radius:var(--radius);}
+
+/* Checkbox / Switch */
+.checkbox{border-radius:var(--radius-xs);}
+.switch{background:#cbcbdc;}
+.switch.on{background:var(--color-primary);}
+
+/* Statistic: big light numbers */
+.stat-value{font-weight:var(--font-weight-medium);letter-spacing:-0.01em;}
+.counter{border-radius:var(--radius-lg);border-color:var(--color-border-secondary);box-shadow:var(--shadow-card);}
+.counter .c-value{font-size:28px;line-height:36px;font-weight:var(--font-weight-medium);letter-spacing:-0.01em;}
+
+/* Menu in the light Sider: tinted selected item */
+.sider{background:var(--sider-bg);border-right:1px solid var(--sider-border);}
+.menu-item{border-radius:var(--radius);color:var(--sider-item-text);}
+.menu-item.active{background:var(--sider-item-active);color:var(--sider-item-active-text);font-weight:var(--font-weight-medium);}
+.menu-item:hover:not(.active){background:var(--color-bg-layout);color:var(--color-text);}
+.timeswitch{color:var(--color-text-secondary);}
+
+/* Progress */
+.progress{border-radius:var(--radius-round);}
+.progress > i{border-radius:var(--radius-round);}
+
+/* Bulk bar */
+.bulkbar{background:var(--color-primary-bg);border-color:transparent;}
+/* ---------------- rp.css screens ---------------- */
+.rp{background:var(--color-bg-layout)}
+/* Sider: light, hairline on the right */
+.sdw{background:var(--sider-bg);border-right:1px solid var(--sider-border)}
+.sd{background:var(--sider-bg);border-right:0;color:var(--sider-item-text)}
+.sd-logo{color:var(--color-text-heading);font-weight:600}
+.rp .ni,.sd .ni{color:var(--sider-item-text)}
+.ni{border-radius:var(--radius);margin:2px 8px;width:calc(100% - 16px)}
+.ni:hover{background:var(--color-bg-layout);color:var(--color-text)}
+.ni.sel{background:var(--sider-item-active);color:var(--sider-item-active-text)!important;font-weight:var(--font-weight-medium)}
+.ni.sel::after{display:none}
+.sd-trig{background:var(--sider-bg);border-top-color:var(--sider-border);color:var(--color-text-secondary)}
+.pop{border-radius:var(--radius-lg);border:1px solid var(--color-border-secondary)}
+.pop-i{border-radius:var(--radius-sm)}
+.pop-i.on{background:var(--color-primary-bg);color:var(--sider-item-active-text);font-weight:var(--font-weight-medium)}
+
+/* Cards, stats, lists */
+.cd,.auth-card{background:var(--color-bg-container);border:1px solid var(--color-border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.stat,.li{border:1px solid var(--color-border-secondary);border-radius:var(--radius-lg);background:var(--color-bg-container);box-shadow:var(--shadow-card)}
+.stat-v{font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.h1{letter-spacing:-0.01em}
+
+/* Table: grey header band */
+.tbl th{background:var(--table-header-bg);color:var(--color-text-secondary);font-weight:var(--font-weight-medium);font-size:var(--font-size-sm);padding:10px 16px;border-bottom:1px solid var(--color-border-secondary)}
+.tbl td{border-bottom-color:var(--color-split);padding:14px 16px}
+.tbl tr.r:hover td{background:#f8f8fc}
+
+/* Tags: borderless pills, tone tokens */
+.t{border-radius:var(--radius-round);font-weight:var(--font-weight-medium);padding:0 10px;border:0}
+.t-err{background:var(--tone-danger-bg);color:var(--tone-danger-text)}
+.t-blue{background:var(--tone-progress-bg);color:var(--tone-progress-text)}
+.t-warn{background:var(--tone-attention-bg);color:var(--tone-attention-text)}
+.t-def,.t-line{background:#efeff6;color:var(--color-text-secondary);border:0}
+.t-green{background:var(--tone-success-bg);color:var(--tone-success-text);border:0}
+.bdg{font-weight:var(--font-weight-medium);border-radius:var(--radius-round)}
+
+/* Buttons */
+.btn-default{border-color:#dedeea;box-shadow:none}
+.btn-default:hover{background:var(--color-bg-layout);border-color:#cbcbdc;color:var(--color-text)}
+.btn-dg{background:var(--color-bg-container);color:var(--color-error);border-color:var(--color-error-border);box-shadow:none}
+.btn-dg:hover{color:var(--color-error);border-color:var(--color-error);background:var(--color-error-bg)}
+.btn-lg{border-radius:var(--radius)}
+.lnk,a.lnk{color:var(--color-link)}
+.lnk-dg,.ddi.dg{color:var(--color-error)}
+.more{border-radius:var(--radius);box-shadow:none;border-color:#dedeea}
+.more:hover{background:var(--color-bg-layout)}
+.dd{border-radius:var(--radius-lg);border:1px solid var(--color-border-secondary)}
+.ddi{border-radius:var(--radius-sm)}
+
+/* Tabs, pager */
+.tb{font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
+.tb.on{color:var(--sider-item-active-text)}
+.tb.on::after{height:2px;border-radius:2px 2px 0 0}
+.pg{border-radius:var(--radius)}
+.pg.on{background:var(--color-primary-bg);color:var(--sider-item-active-text);border-color:transparent;font-weight:var(--font-weight-medium)}
+.pgsz{border-radius:var(--radius);border-color:#dedeea}
+
+/* Forms */
+.inp{border-radius:var(--radius);border-color:#dedeea}
+.inp:hover{border-color:var(--color-primary-border)}
+.inp:focus{border-color:var(--color-primary);box-shadow:var(--shadow-focus)}
+.inp:disabled{border-radius:var(--radius);background:var(--color-bg-layout)}
+.inp.w{border-color:var(--color-warning)}
+.req::before{color:var(--color-error)}
+.help-w{color:var(--tone-attention-text)}
+.otp input{border-radius:var(--radius);border-color:#dedeea}
+.otp input:focus{outline:none;border-color:var(--color-primary);box-shadow:var(--shadow-focus)}
+.upl{border-radius:var(--radius-lg);border-color:#cbcbdc;background:#f8f8fc}
+.upl:hover{border-color:var(--color-primary);background:var(--color-primary-bg)}
+.iconx{border-radius:var(--radius)}
+
+/* Overlays */
+.modal{border-radius:16px;padding:24px}
+.drawer .dh,.drawer .df{border-color:var(--color-border-secondary)}
+
+/* Misc */
+.av{background:var(--color-primary)}
+.pv-av{background:var(--color-primary-bg);color:var(--sider-item-active-text)}
+.steps .ln{background:var(--color-border-secondary)}
+.switch{background:#cbcbdc}
+.switch.on{background:var(--color-primary)}
+
+/* List pages: the header (title, filters, tabs) sits on the page background; only the table gets the white card */
+.cd:has(> .tw){background:transparent;border:0;box-shadow:none;overflow:visible!important}
+.cd:has(> .tw) > .cd-p{padding:0 0 16px}
+.cd.cd-p:has(> .tw){padding:0}
+.cd:has(> .tw) > .tw{background:var(--color-bg-container);border:1px solid var(--color-border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.cd:has(> .tw) > .pager{padding-left:0;padding-right:0}
+
+/* Tag (status): soft rounded rectangle, icon + label, semibold (antd <Tag bordered={false} icon={…}>) */
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius);border-color:transparent !important;font-weight:var(--font-weight-strong);font-size:var(--font-size-sm);line-height:26px;}
+.tag-default{background:var(--tone-neutral-bg);color:var(--tone-neutral-text);}
+.tag .pulse{display:none;}
+
+/* Tabs: pill items, the selected one tinted blue; no ink bar (antd <Segmented> look) */
+.tabs{gap:4px;border-bottom:0;}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-weight:var(--font-weight-medium);color:var(--color-text-secondary);}
+.tab:hover{background:#efeff6;color:var(--color-text);}
+.tab.active{background:var(--color-primary-bg);color:var(--sider-item-active-text);}
+.tab.active::after{display:none;}
+.tab .badge-count.muted{background:rgba(0,0,0,0.06);}
+.tab.active .badge-count.muted{background:var(--color-bg-container);color:var(--sider-item-active-text);}
+
+/* Status tags: soft rounded rectangle, icon + label, semibold */
+.t{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--radius);border:0;font-weight:var(--font-weight-strong);font-size:12px;line-height:26px;white-space:nowrap}
+.t-def,.t-line{background:var(--tone-neutral-bg);color:var(--tone-neutral-text)}
+
+/* Tabs: pill items, the selected one tinted blue, no underline */
+.tabs{gap:4px;border-bottom:0}
+.tb{padding:8px 14px;border-radius:10px;font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
+.tb:hover{background:#efeff6;color:var(--color-text)}
+.tb.on{background:var(--color-primary-bg);color:var(--sider-item-active-text)}
+.tb.on::after{display:none}
+.bdg{box-shadow:none;font-weight:var(--font-weight-medium)}
+.bdg.n{background:rgba(0,0,0,0.06);color:var(--color-text-secondary)}
+.tb.on .bdg.n{background:var(--color-bg-container);color:var(--sider-item-active-text)}
+.bdg.d{background:var(--tone-danger-bg);color:var(--tone-danger-text)}
+
+/* Tabs: inactive pills get a hairline border; the selected one keeps the same size with a tinted border */
+.tb{border:1px solid #dedeea}
+.tb:hover{border-color:#cbcbdc}
+.tb.on{border-color:var(--color-primary-bg)}
+.tab{border:1px solid #dedeea;}
+.tab:hover{border-color:#cbcbdc;}
+.tab.active{border-color:var(--color-primary-bg);}
+
+/* Status icons: one simple glyph per status meaning (not per tone). Plain tags (roles, Deleted, file columns) have none. */
+.t::before,.tag::before{content:none}
+.s-draft::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-scheduled::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-sending::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3 3 10.5l7 2.5 2.5 7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3 3 10.5l7 2.5 2.5 7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-sent::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-partial::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 12.5 4.5 4.5 9-9.5'/%3E%3Cpath d='M20 8v5M20 17v.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 12.5 4.5 4.5 9-9.5'/%3E%3Cpath d='M20 8v5M20 17v.01'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-waiting::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-failed::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-expired::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5M12 16v.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5M12 16v.01'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Button with a trailing icon tile (.bi) */
+.btn.bi,.rp .btn.bi,.sd .btn.bi{height:40px;border-radius:12px;padding:4px 4px 4px 16px;gap:16px;justify-content:space-between;font-weight:500}
+.btn.bi .ico{width:32px;height:32px;border-radius:8px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.24)}
+.btn-default.bi .ico{background:#f5f5fa;color:rgba(0,0,0,0.88)}
+.btn-primary.bi:hover .ico{background:rgba(255,255,255,0.32)}
+.btn-default.bi:hover .ico{background:#ececf4}
+.s-cancelled::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E") center/contain no-repeat}

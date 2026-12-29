@@ -1,0 +1,67 @@
+/* ============================================================================
+   Ant Design System — Color & Type Foundations
+   Recreated from "Ant Design System for Figma 5.16" (antforfigma.com),
+   which reproduces Ant Design (antd) v5. Token values are the canonical
+   antd v5 "seed → map" design tokens.
+
+   Colour (palette + semantic roles), the font faces and families, radius,
+   spacing, control heights and shadows are kept in tokens.json and compiled
+   to tokens.css: load tokens.css before this file. What stays here is what
+   tokens.json has no place for: the type-scale variables, motion, and the
+   .ant-* type role classes.
+   ============================================================================ */
+
+:root {
+  /* ============================================================================
+     TYPOGRAPHY
+     Ant Design uses the NATIVE SYSTEM font stack (no webfont shipped).
+     Code uses the platform monospace stack.
+     ============================================================================ */
+
+  /* Type scale (px) */
+  --font-size:     14px;   /* body / base */
+  --font-size-sm:  12px;
+  --font-size-lg:  16px;
+  --font-size-xl:  20px;
+  --font-size-h1:  38px;
+  --font-size-h2:  30px;
+  --font-size-h3:  24px;
+  --font-size-h4:  20px;
+  --font-size-h5:  16px;
+
+  /* Line heights (unitless) */
+  --line-height:     1.5714285714285714; /* base 14 → 22px */
+  --line-height-sm:  1.6666666666666667; /* 12 → 20px */
+  --line-height-lg:  1.5;                /* 16 → 24px */
+  --line-height-h1:  1.2105263157894737;
+  --line-height-h2:  1.2666666666666666;
+  --line-height-h3:  1.3333333333333333;
+  --line-height-h4:  1.4;
+  --line-height-h5:  1.5;
+
+  /* Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500; /* headings */
+  --font-weight-strong: 600;
+
+  /* Motion — antd standard easing + durations */
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-out:    cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in:     cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --motion-fast: 0.1s;
+  --motion-mid:  0.2s;
+  --motion-slow: 0.3s;
+}
+
+/* ---------- Semantic type roles (apply as classes) ---------- */
+.ant-h1 { font-size: var(--font-size-h1); line-height: var(--line-height-h1); font-weight: var(--font-weight-medium); color: var(--color-text-heading); margin:0; }
+.ant-h2 { font-size: var(--font-size-h2); line-height: var(--line-height-h2); font-weight: var(--font-weight-medium); color: var(--color-text-heading); margin:0; }
+.ant-h3 { font-size: var(--font-size-h3); line-height: var(--line-height-h3); font-weight: var(--font-weight-medium); color: var(--color-text-heading); margin:0; }
+.ant-h4 { font-size: var(--font-size-h4); line-height: var(--line-height-h4); font-weight: var(--font-weight-medium); color: var(--color-text-heading); margin:0; }
+.ant-h5 { font-size: var(--font-size-h5); line-height: var(--line-height-h5); font-weight: var(--font-weight-medium); color: var(--color-text-heading); margin:0; }
+.ant-body      { font-size: var(--font-size);    line-height: var(--line-height);    color: var(--color-text); }
+.ant-body-sm   { font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--color-text); }
+.ant-secondary { color: var(--color-text-secondary); }
+.ant-tertiary  { color: var(--color-text-tertiary); }
+.ant-code      { font-family: var(--font-family-code); font-size: 0.875em; background: var(--color-fill-tertiary);
+                 border: 1px solid var(--color-split); border-radius: var(--radius-sm); padding: 0.2em 0.4em; }

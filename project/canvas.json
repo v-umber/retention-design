@@ -1,0 +1,1509 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AuditGoBroadcast.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "From the log · Open broadcast",
+      "w": 1440,
+      "x": 13860,
+      "y": 12708
+    },
+    "AuditGoList.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "From the log · Go to the list",
+      "w": 1440,
+      "x": 12320,
+      "y": 12708
+    },
+    "AuditGoTemplate.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "From the log · Open template",
+      "w": 1440,
+      "x": 15400,
+      "y": 12708
+    },
+    "AuditGoUser.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "From the log · Show in users",
+      "w": 1440,
+      "x": 10780,
+      "y": 12708
+    },
+    "AuditLogs.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs",
+      "w": 1440,
+      "x": 0,
+      "y": 12708
+    },
+    "AuditLogsActions.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · Action filter",
+      "w": 1440,
+      "x": 1540,
+      "y": 12708
+    },
+    "AuditLogsEmpty.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · No results",
+      "w": 1440,
+      "x": 7700,
+      "y": 12708
+    },
+    "AuditLogsEntry.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · Entry panel",
+      "w": 1440,
+      "x": 4620,
+      "y": 12708
+    },
+    "AuditLogsGroup.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · 20 approvals at once",
+      "w": 1440,
+      "x": 6160,
+      "y": 12708
+    },
+    "AuditLogsPerson.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · One person",
+      "w": 1440,
+      "x": 3080,
+      "y": 12708
+    },
+    "AuditLogsUpload.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Audit Logs · Uploaded list, panel",
+      "w": 1440,
+      "x": 9240,
+      "y": 12708
+    },
+    "Brands-l00i.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Brands · Manage bot",
+      "w": 1440,
+      "x": 3080,
+      "y": 9754
+    },
+    "Brands.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Brands",
+      "w": 1440,
+      "x": 0,
+      "y": 9754
+    },
+    "BrandsDeleteBlocked.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Brands · Delete with planned broadcasts",
+      "w": 1440,
+      "x": 13860,
+      "y": 15708
+    },
+    "BrandsFew.dc.html": {
+      "expand": "fill",
+      "h": 936,
+      "is_interactive": true,
+      "title": "Brands · few brands",
+      "w": 1440,
+      "x": 1540,
+      "y": 9754
+    },
+    "BrandsRemoveUpload.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Same file in two bots · Remove",
+      "w": 1440,
+      "x": 12320,
+      "y": 15708
+    },
+    "BrandsToken.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Brands · Token not valid",
+      "w": 1440,
+      "x": 13860,
+      "y": 14208
+    },
+    "BroadcastPanel.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Broadcast panel",
+      "w": 1440,
+      "x": 6160,
+      "y": 6706
+    },
+    "Broadcasts2FA.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "2FA is off · Nobody can approve",
+      "w": 1440,
+      "x": 12320,
+      "y": 17208
+    },
+    "BroadcastsBulkPartial.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Bulk cancel · One had already started",
+      "w": 1440,
+      "x": 0,
+      "y": 15708
+    },
+    "BroadcastsCancelled.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Cancelled filter, Restore",
+      "w": 1440,
+      "x": 20020,
+      "y": 15708
+    },
+    "BroadcastsCancelledLive.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "A colleague cancelled it while you were reviewing",
+      "w": 1440,
+      "x": 15400,
+      "y": 17208
+    },
+    "BroadcastsChanged.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "A colleague changed it while you were reviewing",
+      "w": 1440,
+      "x": 13860,
+      "y": 17208
+    },
+    "BroadcastsDelay.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Delayed start",
+      "w": 1440,
+      "x": 4620,
+      "y": 14208
+    },
+    "BroadcastsFailReason.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Failed · Why and what to do",
+      "w": 1440,
+      "x": 3080,
+      "y": 15708
+    },
+    "BroadcastsFailed.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Why it failed",
+      "w": 1440,
+      "x": 9240,
+      "y": 14208
+    },
+    "BroadcastsNewTime.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Missed approval · Pick a new time",
+      "w": 1440,
+      "x": 6160,
+      "y": 17208
+    },
+    "BroadcastsNotAllowed.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "User · Can’t approve a colleague’s broadcast",
+      "w": 1440,
+      "x": 10780,
+      "y": 17208
+    },
+    "BroadcastsPaused.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Paused, Telegram isn’t responding",
+      "w": 1440,
+      "x": 6160,
+      "y": 14208
+    },
+    "BroadcastsReapprove.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Edited after approval · Approve again",
+      "w": 1440,
+      "x": 9240,
+      "y": 17208
+    },
+    "BroadcastsRetry.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Retry",
+      "w": 1440,
+      "x": 10780,
+      "y": 14208
+    },
+    "BroadcastsSame.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Same broadcast for many brands · Send time next to Approve",
+      "w": 1440,
+      "x": 0,
+      "y": 17208
+    },
+    "BroadcastsStopped.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Stopped after 10 minutes",
+      "w": 1440,
+      "x": 7700,
+      "y": 14208
+    },
+    "BroadcastsToken.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Token not valid",
+      "w": 1440,
+      "x": 12320,
+      "y": 14208
+    },
+    "BroadcastsUndo.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Cancelled by mistake · Undo",
+      "w": 1440,
+      "x": 1540,
+      "y": 15708
+    },
+    "BroadcastsUser.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · What a User sees",
+      "w": 1440,
+      "x": 26180,
+      "y": 6706
+    },
+    "BroadcastsYear.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Wrong year · Badge and warning",
+      "w": 1440,
+      "x": 1540,
+      "y": 17208
+    },
+    "FilterBrand.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Filter · Brand open",
+      "w": 1440,
+      "x": 21560,
+      "y": 6706
+    },
+    "FilterCountry.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Filter · Country open",
+      "w": 1440,
+      "x": 20020,
+      "y": 6706
+    },
+    "FilterDate.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Filter · Date open",
+      "w": 1440,
+      "x": 23100,
+      "y": 6706
+    },
+    "FilterStatus.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Filter · Status open",
+      "w": 1440,
+      "x": 18480,
+      "y": 6706
+    },
+    "FiltersApplied.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Filters · applied",
+      "w": 1440,
+      "x": 16940,
+      "y": 6706
+    },
+    "GroupCreate.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Users · Create group (modal)",
+      "w": 1440,
+      "x": 7700,
+      "y": 11290
+    },
+    "GroupCreateMany.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Users · Create group, 50 brands",
+      "w": 1440,
+      "x": 10780,
+      "y": 11290
+    },
+    "GroupEdit.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Users · Edit group (side panel)",
+      "w": 1440,
+      "x": 9240,
+      "y": 11290
+    },
+    "Groups.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Users · Groups",
+      "w": 1440,
+      "x": 1540,
+      "y": 11290
+    },
+    "Login.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Login",
+      "w": 1440,
+      "x": -110,
+      "y": 402
+    },
+    "Login2FA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Login · 2FA confirm",
+      "w": 1440,
+      "x": 1430,
+      "y": 402
+    },
+    "LoginInvalidEmail.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Login · Invalid email",
+      "w": 1440,
+      "x": 2970,
+      "y": 402
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts",
+      "w": 1440,
+      "x": 0,
+      "y": 6706
+    },
+    "NewBroadcast.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · New broadcast",
+      "w": 1440,
+      "x": 7700,
+      "y": 6706
+    },
+    "NewBroadcastAsap.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · As soon as approved, bot is busy",
+      "w": 1440,
+      "x": 1540,
+      "y": 14208
+    },
+    "NewBroadcastBusy.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Bot is busy",
+      "w": 1440,
+      "x": 0,
+      "y": 14208
+    },
+    "NewBroadcastEdit.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Edit an approved broadcast",
+      "w": 1440,
+      "x": 7700,
+      "y": 17208
+    },
+    "NewBroadcastEmpty.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Empty list",
+      "w": 1440,
+      "x": 18480,
+      "y": 15708
+    },
+    "NewBroadcastImage.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Image has no access",
+      "w": 1440,
+      "x": 15400,
+      "y": 15708
+    },
+    "NewBroadcastNoBot.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Brand has no bot",
+      "w": 1440,
+      "x": 16940,
+      "y": 15708
+    },
+    "NewBroadcastToken.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Token not valid",
+      "w": 1440,
+      "x": 3080,
+      "y": 14208
+    },
+    "NewBroadcastYear.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "New broadcast · Date in another year",
+      "w": 1440,
+      "x": 3080,
+      "y": 17208
+    },
+    "NewLogin.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Log in",
+      "w": 1440,
+      "x": -19671,
+      "y": 6408
+    },
+    "NewLogin2FA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Log in · 2FA",
+      "w": 1440,
+      "x": -16591,
+      "y": 6408
+    },
+    "NewLoginInvalidEmail.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Log in · Invalid email",
+      "w": 1440,
+      "x": -18131,
+      "y": 6408
+    },
+    "NewSignup2FA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Sign up · 2FA setup",
+      "w": 1440,
+      "x": -18131,
+      "y": 7908
+    },
+    "NewSignup2FALocked.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Too many attempts",
+      "w": 1440,
+      "x": -11971,
+      "y": 7908
+    },
+    "NewSignup2FAQRError.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · QR code failed to load",
+      "w": 1440,
+      "x": -10431,
+      "y": 7908
+    },
+    "NewSignup2FAWrongCode.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Wrong 2FA code",
+      "w": 1440,
+      "x": -13511,
+      "y": 7908
+    },
+    "NewSignupInviteExpired.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Invitation expired",
+      "w": 1440,
+      "x": -8891,
+      "y": 7908
+    },
+    "NewSignupInviteInvalid.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Invalid invitation link",
+      "w": 1440,
+      "x": -5811,
+      "y": 7908
+    },
+    "NewSignupInviteUsed.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Invitation already used",
+      "w": 1440,
+      "x": -7351,
+      "y": 7908
+    },
+    "NewSignupPassword.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Sign up · Set password",
+      "w": 1440,
+      "x": -19671,
+      "y": 7908
+    },
+    "NewSignupPwMismatch.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Passwords don't match",
+      "w": 1440,
+      "x": -15051,
+      "y": 7908
+    },
+    "NewSignupPwWeak.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "New · Edge · Password too weak",
+      "w": 1440,
+      "x": -16591,
+      "y": 7908
+    },
+    "NewTemplate.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Templates · New template",
+      "w": 1440,
+      "x": 1540,
+      "y": 8230
+    },
+    "SearchName.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Search · Broadcast name",
+      "w": 1440,
+      "x": 24640,
+      "y": 6706
+    },
+    "Sidebar.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Sidebar",
+      "w": 200,
+      "x": -310,
+      "y": 6706
+    },
+    "Signup2FA.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Sign up · 2FA setup",
+      "w": 1440,
+      "x": 1430,
+      "y": 1802
+    },
+    "Signup2FALocked.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Too many attempts",
+      "w": 1440,
+      "x": 4510,
+      "y": 3180
+    },
+    "Signup2FAQRError.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · QR code failed to load",
+      "w": 1440,
+      "x": 6050,
+      "y": 3180
+    },
+    "Signup2FAWrongCode.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Wrong 2FA code",
+      "w": 1440,
+      "x": 2970,
+      "y": 3180
+    },
+    "SignupInviteExpired.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Invitation expired",
+      "w": 1440,
+      "x": -110,
+      "y": 4300
+    },
+    "SignupInviteInvalid.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Invalid invitation link",
+      "w": 1440,
+      "x": 2970,
+      "y": 4300
+    },
+    "SignupInviteUsed.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Invitation already used",
+      "w": 1440,
+      "x": 1430,
+      "y": 4300
+    },
+    "SignupPassword.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Sign up · Set password",
+      "w": 1440,
+      "x": -110,
+      "y": 1802
+    },
+    "SignupPwMismatch.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Passwords don't match",
+      "w": 1440,
+      "x": 1430,
+      "y": 3180
+    },
+    "SignupPwWeak.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "page": "page-egnor9",
+      "title": "Edge · Password too weak",
+      "w": 1440,
+      "x": -110,
+      "y": 3180
+    },
+    "SimpleForgot.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Forgot password",
+      "w": 1440,
+      "x": 12320,
+      "y": 3812
+    },
+    "SimpleForgotSent.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Forgot password · Email sent",
+      "w": 1440,
+      "x": 13860,
+      "y": 3812
+    },
+    "SimpleLogin.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in",
+      "w": 1440,
+      "x": 0,
+      "y": 3812
+    },
+    "SimpleLogin2FA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · 2FA",
+      "w": 1440,
+      "x": 4620,
+      "y": 3812
+    },
+    "SimpleLogin2FAFilled.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · 2FA filled",
+      "w": 1440,
+      "x": 6160,
+      "y": 3812
+    },
+    "SimpleLoginBackup.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · Backup code",
+      "w": 1440,
+      "x": 7700,
+      "y": 3812
+    },
+    "SimpleLoginBackupFilled.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · Backup code filled",
+      "w": 1440,
+      "x": 9240,
+      "y": 3812
+    },
+    "SimpleLoginBackupWrong.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Wrong backup code",
+      "w": 1440,
+      "x": 10780,
+      "y": 3812
+    },
+    "SimpleLoginInvalidEmail.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · Invalid email",
+      "w": 1440,
+      "x": 1540,
+      "y": 3812
+    },
+    "SimpleLoginPasswordChanged.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · Password changed",
+      "w": 1440,
+      "x": 16940,
+      "y": 3812
+    },
+    "SimpleLoginWrongPassword.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Log in · Incorrect password",
+      "w": 1440,
+      "x": 3080,
+      "y": 3812
+    },
+    "SimpleResetExpired.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Link no longer works",
+      "w": 1440,
+      "x": 18480,
+      "y": 3812
+    },
+    "SimpleResetPassword.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Set a new password",
+      "w": 1440,
+      "x": 15400,
+      "y": 3812
+    },
+    "SimpleSignup2FA.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Sign up · 2FA setup",
+      "w": 1440,
+      "x": 1540,
+      "y": 5312
+    },
+    "SimpleSignup2FALocked.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Too many attempts",
+      "w": 1440,
+      "x": 9240,
+      "y": 5312
+    },
+    "SimpleSignup2FAQRError.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · QR code failed to load",
+      "w": 1440,
+      "x": 10780,
+      "y": 5312
+    },
+    "SimpleSignup2FAWrongCode.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Wrong 2FA code",
+      "w": 1440,
+      "x": 7700,
+      "y": 5312
+    },
+    "SimpleSignupBackup.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Sign up · Backup codes",
+      "w": 1440,
+      "x": 3080,
+      "y": 5312
+    },
+    "SimpleSignupInviteExpired.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Invitation expired",
+      "w": 1440,
+      "x": 12320,
+      "y": 5312
+    },
+    "SimpleSignupInviteInvalid.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Invalid invitation link",
+      "w": 1440,
+      "x": 15400,
+      "y": 5312
+    },
+    "SimpleSignupInviteUsed.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Invitation already used",
+      "w": 1440,
+      "x": 13860,
+      "y": 5312
+    },
+    "SimpleSignupPassword.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Sign up · Set password",
+      "w": 1440,
+      "x": 0,
+      "y": 5312
+    },
+    "SimpleSignupPwMismatch.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Passwords don't match",
+      "w": 1440,
+      "x": 6160,
+      "y": 5312
+    },
+    "SimpleSignupPwWeak.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Simple · Edge · Password too weak",
+      "w": 1440,
+      "x": 4620,
+      "y": 5312
+    },
+    "Templates.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Templates",
+      "w": 1440,
+      "x": 0,
+      "y": 8230
+    },
+    "TemplatesCreate.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Templates · Create broadcasts",
+      "w": 1440,
+      "x": 3080,
+      "y": 8230
+    },
+    "UploadBroadcastsPreview.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload broadcasts · Preview",
+      "w": 1440,
+      "x": 10780,
+      "y": 15708
+    },
+    "UploadBroadcastsYear.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload broadcasts · Dates in another year",
+      "w": 1440,
+      "x": 4620,
+      "y": 17208
+    },
+    "UploadDeleteBroadcasts.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcast file · Delete what hasn’t started",
+      "w": 1440,
+      "x": 9240,
+      "y": 15708
+    },
+    "UploadDone.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Upload list updated (sidebar)",
+      "w": 1440,
+      "x": 3080,
+      "y": 6706
+    },
+    "UploadFailed.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Upload list failed (sidebar)",
+      "w": 1440,
+      "x": 4620,
+      "y": 6706
+    },
+    "UploadHistoryBroadcasts.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload history · Broadcast files",
+      "w": 1440,
+      "x": 7700,
+      "y": 15708
+    },
+    "UploadHistoryPeople.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload history · People files",
+      "w": 1440,
+      "x": 6160,
+      "y": 15708
+    },
+    "UploadList.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload list · Choose file (modal)",
+      "w": 1440,
+      "x": 9240,
+      "y": 6706
+    },
+    "UploadListChecking.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload list · Started in background (modal)",
+      "w": 1440,
+      "x": 12320,
+      "y": 6706
+    },
+    "UploadListDone.dc.html": {
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload list · Results (modal)",
+      "w": 1440,
+      "x": 13860,
+      "y": 6706
+    },
+    "UploadListFailed.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload list · Failed, upload again (modal)",
+      "w": 1440,
+      "x": 15400,
+      "y": 6706
+    },
+    "UploadListPreview.dc.html": {
+      "h": 924,
+      "is_interactive": true,
+      "title": "Upload list · Preview (modal)",
+      "w": 1440,
+      "x": 10780,
+      "y": 6706
+    },
+    "UploadProgress.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Broadcasts · Upload list updating (sidebar)",
+      "w": 1440,
+      "x": 1540,
+      "y": 6706
+    },
+    "UploadRemovePeople.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "Wrong list · Remove people it added",
+      "w": 1440,
+      "x": 4620,
+      "y": 15708
+    },
+    "UserEdit.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "All users · Edit user (side panel)",
+      "w": 1440,
+      "x": 6160,
+      "y": 11290
+    },
+    "UserInvite.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "All users · Invite user (step 1)",
+      "w": 1440,
+      "x": 3080,
+      "y": 11290
+    },
+    "UserInviteAccess.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "All users · Invite user (step 2)",
+      "w": 1440,
+      "x": 4620,
+      "y": 11290
+    },
+    "UserInviteBrands.dc.html": {
+      "expand": "fill",
+      "h": 924,
+      "is_interactive": true,
+      "title": "All users · Invite user (brands without a group)",
+      "w": 1440,
+      "x": 12320,
+      "y": 11290
+    },
+    "Users.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "All users",
+      "w": 1440,
+      "x": 0,
+      "y": 11290
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-10T09:21:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/3uyMY3h6r42exuEGfrLfod",
+      "copiedAt": "2026-12-10T09:20:19Z",
+      "namespace": "antdesignsystem_4ffd13",
+      "title": "Ant Design System",
+      "version": "1796819818-c11d"
+    },
+    {
+      "artifact": "https://claude.ai/artifact/He3wwcjx5essdRXMUkKoYL",
+      "copiedAt": "2026-12-10T12:52:00Z",
+      "namespace": "retention",
+      "title": "Retention - Design System",
+      "version": "1796908383-d15c"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t-main",
+    "t-templates",
+    "t-brands",
+    "note-hshog5",
+    "t-auth-new",
+    "t-signup-new",
+    "t-auth-simple",
+    "t-signup-simple",
+    "t-auth",
+    "t-signup",
+    "t-signup-edge",
+    "t-audit",
+    "t-telegram",
+    "t-ops",
+    "t-time"
+  ],
+  "notes": {
+    "note-hshog5": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Users",
+      "w": 240,
+      "x": 0,
+      "y": 10990
+    },
+    "t-audit": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Audit Logs",
+      "w": 240,
+      "x": 0,
+      "y": 12408
+    },
+    "t-auth": {
+      "kind": "title1",
+      "maxW": 4520,
+      "page": "page-egnor9",
+      "size": 96,
+      "text": "Sign in",
+      "w": 240,
+      "x": -110,
+      "y": 102
+    },
+    "t-auth-new": {
+      "kind": "title1",
+      "maxW": 4520,
+      "size": 96,
+      "text": "Sign in",
+      "w": 240,
+      "x": -19671,
+      "y": 6108
+    },
+    "t-auth-simple": {
+      "kind": "title1",
+      "maxW": 4520,
+      "size": 96,
+      "text": "Sign in · simple",
+      "w": 240,
+      "x": 0,
+      "y": 3512
+    },
+    "t-brands": {
+      "kind": "title1",
+      "maxW": 4520,
+      "size": 96,
+      "text": "Brands",
+      "w": 240,
+      "x": 0,
+      "y": 9454
+    },
+    "t-main": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Broadcasts",
+      "w": 240,
+      "x": 0,
+      "y": 6406
+    },
+    "t-ops": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Operational issues",
+      "w": 240,
+      "x": 0,
+      "y": 15408
+    },
+    "t-signup": {
+      "kind": "title1",
+      "maxW": 2980,
+      "page": "page-egnor9",
+      "size": 96,
+      "text": "Sign up (invitation)",
+      "w": 240,
+      "x": -110,
+      "y": 1502
+    },
+    "t-signup-edge": {
+      "kind": "title1",
+      "maxW": 7600,
+      "page": "page-egnor9",
+      "size": 96,
+      "text": "Sign up · edge cases",
+      "w": 240,
+      "x": -110,
+      "y": 2900
+    },
+    "t-signup-new": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Sign up",
+      "w": 240,
+      "x": -19671,
+      "y": 7608
+    },
+    "t-signup-simple": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Sign up · simple",
+      "w": 240,
+      "x": 0,
+      "y": 5012
+    },
+    "t-telegram": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Telegram limits",
+      "w": 240,
+      "x": 0,
+      "y": 13908
+    },
+    "t-templates": {
+      "kind": "title1",
+      "maxW": 4520,
+      "size": 96,
+      "text": "Templates",
+      "w": 240,
+      "x": 0,
+      "y": 7930
+    },
+    "t-time": {
+      "kind": "title1",
+      "maxW": 8000,
+      "size": 96,
+      "text": "Timing and approval",
+      "w": 240,
+      "x": 0,
+      "y": 16908
+    }
+  },
+  "order": [
+    "Login.dc.html",
+    "Login2FA.dc.html",
+    "LoginInvalidEmail.dc.html",
+    "SignupPassword.dc.html",
+    "Signup2FA.dc.html",
+    "SignupPwWeak.dc.html",
+    "SignupPwMismatch.dc.html",
+    "Signup2FAWrongCode.dc.html",
+    "Signup2FALocked.dc.html",
+    "Signup2FAQRError.dc.html",
+    "SignupInviteExpired.dc.html",
+    "SignupInviteUsed.dc.html",
+    "SignupInviteInvalid.dc.html",
+    "Main.dc.html",
+    "Sidebar.dc.html",
+    "UploadProgress.dc.html",
+    "UploadDone.dc.html",
+    "UploadFailed.dc.html",
+    "BroadcastPanel.dc.html",
+    "NewBroadcast.dc.html",
+    "UploadList.dc.html",
+    "UploadListPreview.dc.html",
+    "UploadListChecking.dc.html",
+    "UploadListDone.dc.html",
+    "UploadListFailed.dc.html",
+    "FiltersApplied.dc.html",
+    "FilterStatus.dc.html",
+    "FilterCountry.dc.html",
+    "FilterBrand.dc.html",
+    "FilterDate.dc.html",
+    "SearchName.dc.html",
+    "BroadcastsUser.dc.html",
+    "Templates.dc.html",
+    "NewTemplate.dc.html",
+    "TemplatesCreate.dc.html",
+    "Brands.dc.html",
+    "BrandsFew.dc.html",
+    "Brands-l00i.dc.html",
+    "Users.dc.html",
+    "Groups.dc.html",
+    "UserInvite.dc.html",
+    "UserInviteAccess.dc.html",
+    "UserInviteBrands.dc.html",
+    "UserEdit.dc.html",
+    "GroupCreate.dc.html",
+    "GroupEdit.dc.html",
+    "GroupCreateMany.dc.html",
+    "AuditLogs.dc.html",
+    "AuditLogsActions.dc.html",
+    "AuditLogsPerson.dc.html",
+    "AuditLogsEntry.dc.html",
+    "AuditLogsGroup.dc.html",
+    "AuditLogsEmpty.dc.html",
+    "AuditLogsUpload.dc.html",
+    "AuditGoUser.dc.html",
+    "AuditGoList.dc.html",
+    "AuditGoBroadcast.dc.html",
+    "AuditGoTemplate.dc.html",
+    "NewBroadcastBusy.dc.html",
+    "NewBroadcastAsap.dc.html",
+    "NewBroadcastToken.dc.html",
+    "BroadcastsDelay.dc.html",
+    "BroadcastsPaused.dc.html",
+    "BroadcastsStopped.dc.html",
+    "BroadcastsFailed.dc.html",
+    "BroadcastsRetry.dc.html",
+    "BroadcastsToken.dc.html",
+    "BrandsToken.dc.html",
+    "BroadcastsBulkPartial.dc.html",
+    "BroadcastsUndo.dc.html",
+    "BroadcastsFailReason.dc.html",
+    "UploadRemovePeople.dc.html",
+    "UploadHistoryPeople.dc.html",
+    "UploadHistoryBroadcasts.dc.html",
+    "UploadDeleteBroadcasts.dc.html",
+    "UploadBroadcastsPreview.dc.html",
+    "BrandsRemoveUpload.dc.html",
+    "BrandsDeleteBlocked.dc.html",
+    "NewBroadcastImage.dc.html",
+    "NewBroadcastNoBot.dc.html",
+    "NewBroadcastEmpty.dc.html",
+    "BroadcastsCancelled.dc.html",
+    "BroadcastsSame.dc.html",
+    "BroadcastsYear.dc.html",
+    "NewBroadcastYear.dc.html",
+    "UploadBroadcastsYear.dc.html",
+    "BroadcastsNewTime.dc.html",
+    "NewBroadcastEdit.dc.html",
+    "BroadcastsReapprove.dc.html",
+    "BroadcastsNotAllowed.dc.html",
+    "Broadcasts2FA.dc.html",
+    "BroadcastsChanged.dc.html",
+    "BroadcastsCancelledLive.dc.html",
+    "NewLogin.dc.html",
+    "NewLoginInvalidEmail.dc.html",
+    "NewLogin2FA.dc.html",
+    "NewSignupPassword.dc.html",
+    "NewSignup2FA.dc.html",
+    "NewSignupPwWeak.dc.html",
+    "NewSignupPwMismatch.dc.html",
+    "NewSignup2FAWrongCode.dc.html",
+    "NewSignup2FALocked.dc.html",
+    "NewSignup2FAQRError.dc.html",
+    "NewSignupInviteExpired.dc.html",
+    "NewSignupInviteUsed.dc.html",
+    "NewSignupInviteInvalid.dc.html",
+    "SimpleLogin.dc.html",
+    "SimpleLoginInvalidEmail.dc.html",
+    "SimpleLoginWrongPassword.dc.html",
+    "SimpleLogin2FA.dc.html",
+    "SimpleLogin2FAFilled.dc.html",
+    "SimpleLoginBackup.dc.html",
+    "SimpleLoginBackupFilled.dc.html",
+    "SimpleLoginBackupWrong.dc.html",
+    "SimpleForgot.dc.html",
+    "SimpleForgotSent.dc.html",
+    "SimpleResetPassword.dc.html",
+    "SimpleLoginPasswordChanged.dc.html",
+    "SimpleResetExpired.dc.html",
+    "SimpleSignupPassword.dc.html",
+    "SimpleSignup2FA.dc.html",
+    "SimpleSignupBackup.dc.html",
+    "SimpleSignupPwWeak.dc.html",
+    "SimpleSignupPwMismatch.dc.html",
+    "SimpleSignup2FAWrongCode.dc.html",
+    "SimpleSignup2FALocked.dc.html",
+    "SimpleSignup2FAQRError.dc.html",
+    "SimpleSignupInviteExpired.dc.html",
+    "SimpleSignupInviteUsed.dc.html",
+    "SimpleSignupInviteInvalid.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Actual Design"
+    },
+    {
+      "id": "page-egnor9",
+      "name": "Legacy"
+    }
+  ],
+  "title": "KZ Broadcast admin"
+}

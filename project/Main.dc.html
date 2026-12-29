@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broadcasts · KZ Broadcast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.dr{height:36px;font-size:14px;border-radius:8px}
+.dr .pre{font-size:12px;color:rgba(0,0,0,0.45);flex:none}
+.bar-t{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bar-t .tabs{margin:0;padding:3px;gap:2px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.tabs .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);padding:4px 12px;line-height:22px;border-radius:9px}
+.tabs .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.tabs .tb.on,.tabs .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.tabs .tb .bdg.n{background:rgba(0,0,0,0.06);color:rgba(0,0,0,0.65)}
+.tabs .tb.on .bdg.n{background:#e5e5ff;color:#0000ff}
+.fl-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lst{--cols:18px minmax(0,2fr) minmax(0,1.1fr) 136px 72px 168px minmax(0,1fr) 132px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px;padding:0 6px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.lr{display:grid;grid-template-columns:var(--cols);gap:16px;align-items:center;padding:14px 16px}
+.lh{padding:14px 16px 4px;font-size:13px;color:rgba(0,0,0,0.65);font-weight:500}
+.li{background:#fff;border-radius:8px;box-shadow:0 1px 2px 0 rgba(16,24,40,0.04)}
+.ls{background:#e4e4ee;margin:0 -6px;padding:12px 22px;color:rgba(0,0,0,0.65)}
+.c2{display:flex;flex-direction:column;min-width:0}
+.c2 .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c2 .t1 a{color:inherit;text-decoration:none}
+.c2 .t1 a:hover{color:#0000ff}
+.c2 .t2.by{display:flex;align-items:center;gap:4px}
+.c2 .t2.by{gap:6px}
+.c2 .t2.by .by-av{flex:none;width:22px;height:22px;border-radius:50%;background:#e5e5ff;color:#0000ff;font-size:10px;line-height:22px;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;overflow:visible}
+.c2 .t2.by span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.c2 .t2{font-size:13px;line-height:20px;color:rgba(0,0,0,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh{display:flex;justify-content:space-between}
+.rt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.rt .n{font-size:15px;color:rgba(0,0,0,0.88)}
+.rt .dash{color:rgba(0,0,0,0.45)}
+.pc{font-size:12px;line-height:18px;padding:0 4px;border-radius:4px;font-weight:500;margin-left:6px}
+.pc.ok{background:#dcf5e3;color:#12733a}
+.pc.bad{background:#ffe1df;color:#b42318}
+.bar{height:4px;border-radius:2px;background:rgba(0,0,0,0.06);display:flex;overflow:hidden;margin-top:8px}
+.dl{min-width:0}
+.dl-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;line-height:22px}
+.dl-tot{font-size:13px;color:rgba(0,0,0,0.45);white-space:nowrap;display:inline-flex;align-items:center}
+.dl-tot .dl-sl{margin:0 4px 0 0;color:rgba(0,0,0,0.25)}
+.dl-tot b{font-size:15px;font-weight:600;color:rgba(0,0,0,0.88);margin-right:4px}
+.dl-p{font-size:13px;font-weight:600;color:rgba(0,0,0,0.45)}
+.dl-p.run{color:#0000ff}
+.dl-p.bad{color:#b42318}
+.dl .bar{height:6px;border-radius:3px;margin:6px 0 6px}
+.dl .bar i:first-child{border-radius:3px 0 0 3px}
+.dl-b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;line-height:18px;color:rgba(0,0,0,0.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-b .pc{font-size:11px;line-height:16px;padding:0 4px;margin-left:5px}
+.dl-b .fl{font-size:13px;color:inherit}
+.dl-t .fl b{margin-left:4px}
+.dl-dot{margin:0 6px;color:rgba(0,0,0,0.3)}
+.dl-bl{justify-content:flex-start}
+.dl-bl > span:first-child:empty{display:none}
+.dl-t .pc.pg2{font-size:12px;line-height:18px;padding:0 6px;margin:0;background:#ececf4;color:#4a4a68;font-weight:600}
+.dl-f{color:#b42318;font-weight:500}
+.dl-f .fl{color:inherit;text-decoration-color:rgba(180,35,24,0.4)}
+.dl-pr{display:flex;align-items:center;gap:8px;margin:6px 0}
+.dl-pr .bar{flex:1 1 0;min-width:0;margin:0}
+.dl-pct{font-size:12px;line-height:16px;font-weight:600;color:rgba(0,0,0,0.65);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.dl-tot .pc.pp{font-size:11px;line-height:16px;padding:0 5px;margin-left:8px;background:#ececf4;color:#4a4a68;font-weight:600;vertical-align:1px}
+.dl-t .pc{margin-left:6px}
+.dl-b b.dn{font-weight:600;color:rgba(0,0,0,0.88);margin-left:2px}
+.dl-sum{color:rgba(0,0,0,0.65);font-weight:500}
+.sub{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;line-height:16px;color:rgba(0,0,0,0.45);font-variant-numeric:tabular-nums}
+.pop .nc{display:block;font-size:11px;color:rgba(255,255,255,0.6)}
+.bar .ok{background:#2fbf71}
+.bar .bad{background:#e5484d}
+.fl{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted rgba(0,0,0,0.35);text-underline-offset:4px}
+.fl:hover{color:#0000ff}
+.pc.nil{background:#ececf4;color:#4a4a68}
+.btn-soft{height:32px;padding:0 12px;border-radius:8px;background:#e5e5ff;color:#0000ff;border:0;font:inherit;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn-soft:hover{background:#c7c7ff}
+.act{display:flex;justify-content:flex-end;align-items:center;gap:6px;position:relative}
+.act .btn-soft{justify-content:center;width:88px}
+.btn-i{width:32px;height:32px;padding:0;border-radius:8px;border:1px solid #dedeea;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.65);cursor:pointer}
+.btn-i:hover{border-color:#cbcbdc;color:rgba(0,0,0,0.88);background:#f8f8fc}
+.btn-i.go{border-color:transparent;background:#f5f5fa;color:rgba(0,0,0,0.35)}
+.btn-i.go:hover{background:#ececf4;border-color:transparent;color:rgba(0,0,0,0.65)}
+.ft .pager{gap:4px}
+.ft .pager .pg{min-width:32px;height:32px;padding:0 6px;border-radius:8px;border:0;color:rgba(0,0,0,0.65);text-decoration:none;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}
+.ft .pager a.pg:hover{background:#ececf4;color:rgba(0,0,0,0.88)}
+.ft .pager .pg.on{background:#e5e5ff;color:#0000ff;font-weight:600;cursor:default}
+.ft .pager .pg.nav{border:1px solid #dedeea;background:#fff;color:rgba(0,0,0,0.65)}
+.ft .pager .pg.nav:hover{background:#f8f8fc}
+.ft .pager .pg.dis{color:rgba(0,0,0,0.25);background:#fff;border-color:#ececf4;cursor:not-allowed}
+.ft .pager .pg.nav:first-child{margin-right:4px}
+.ft .pager .pg.nav:last-child{margin-left:4px}
+.ft .pager .gap{min-width:24px;text-align:center;color:rgba(0,0,0,0.45);letter-spacing:1px}
+.btn-i.dg{color:#b42318}
+.btn-i.dg:hover{background:#ffe1df;border-color:#ffa39e}
+.lst .t,.pn .t,.fpop .t{background:color-mix(in srgb,currentColor 7%,#fff)!important;border:1px solid color-mix(in srgb,currentColor 22%,#fff);border-radius:999px;padding:0 10px 0 8px;height:24px;line-height:22px;font-size:12px;font-weight:600;gap:5px}
+.lst .t.s-scheduled,.pn .t.s-scheduled,.fpop .t.s-scheduled{color:#6941c6}
+.lst .t.s-sending,.pn .t.s-sending,.fpop .t.s-sending{color:#0e7490}
+.lst .t.s-waiting,.pn .t.s-waiting,.fpop .t.s-waiting{color:#b54708}
+.lst .t.s-draft,.pn .t.s-draft,.fpop .t.s-draft{color:#475467}
+.lst .t.s-waiting::before,.pn .t.s-waiting::before,.fpop .t.s-waiting::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21c0-3.9 3.1-6 7-6 1.4 0 2.7.3 3.7.8'/%3E%3Cpath d='m15 18 2.5 2.5L22 16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21c0-3.9 3.1-6 7-6 1.4 0 2.7.3 3.7.8'/%3E%3Cpath d='m15 18 2.5 2.5L22 16'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn-x{height:32px;padding:0 12px;border-radius:8px;background:transparent;border:1px solid #dedeea;color:#b42318;font:inherit;font-weight:500;cursor:pointer}
+.btn-x:hover{background:#ffe1df;border-color:#ffa39e}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.psz{display:flex;align-items:center;gap:10px}
+.psz-l{font-size:13px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.psz-t{display:flex;gap:2px;padding:3px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.psz-t .tb{border:0;background:transparent;color:rgba(0,0,0,0.65);min-width:36px;height:26px;padding:0 10px;border-radius:9px;font:inherit;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}
+.psz-t .tb:hover{background:rgba(255,255,255,0.5);color:rgba(0,0,0,0.88)}
+.psz-t .tb.on,.psz-t .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.li.sel{box-shadow:0 0 0 2px #0000ff}
+.btn-i.go.on{background:#0000ff;color:#fff}
+.pn{position:absolute;top:12px;right:12px;bottom:12px;width:420px;max-width:calc(100% - 24px);background:#fff;border:1px solid #e6e6f0;border-radius:16px;box-shadow:0 24px 48px -12px rgba(16,24,40,0.18),0 4px 10px rgba(16,24,40,0.06);z-index:40;display:flex;flex-direction:column;overflow:hidden;color:rgba(0,0,0,0.88)}
+.pn-h{background:#f0f0f6;border-bottom:1px solid #e6e6f0;padding:20px 20px 20px 24px;display:flex;flex-direction:column;gap:18px}
+.pn-top{display:flex;align-items:flex-start;gap:14px}
+.pn-av{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #e6e6f0;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pn-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pn-tt h2{margin:0;font-size:18px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-tt p{margin:0;font-size:13px;line-height:20px;color:rgba(0,0,0,0.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-x{width:32px;height:32px;border:1px solid #e6e6f0;border-radius:8px;background:#fff;color:rgba(0,0,0,0.45);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pn-x:hover{background:#f8f8fc;border-color:#cbcbdc;color:rgba(0,0,0,0.88)}
+.pn-kv{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.pn-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pn-meta > span{flex:none;margin:0}
+.pn-meta .pn-kv{justify-content:flex-end;min-width:0}
+.pn-kv div{display:inline-flex;align-items:center;gap:5px;height:24px;max-width:100%;min-width:0;background:transparent;border:1px solid #dedeea;border-radius:999px;padding:0 10px;font-size:12px;line-height:22px}
+.pn-kv dt{color:rgba(0,0,0,0.45);margin:0;white-space:nowrap}
+.pn-kv dt.ic{display:inline-flex;color:rgba(0,0,0,0.45)}
+.pn-kv .ar{color:rgba(0,0,0,0.3);margin:0 2px}
+.pn-kv dd{margin:0;font-weight:600;color:rgba(0,0,0,0.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-b{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.pn-b > *,.pn-h,.pn-f{flex:none}
+.pn-rt .rh{font-size:13px;color:rgba(0,0,0,0.65);font-weight:500;margin-bottom:8px}
+.pn-rt .tot{margin-top:10px;font-size:13px;color:rgba(0,0,0,0.45);display:flex;justify-content:space-between}
+.pn-rt .tot b{color:rgba(0,0,0,0.88);font-weight:600;font-variant-numeric:tabular-nums}
+.pn-st{display:none}
+.pn-st > div{border:1px solid #e6e6f0;border-radius:12px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pn-st b{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.pn-st span{font-size:13px;color:rgba(0,0,0,0.55)}
+.pn-st .ok b{color:#12733a}
+.pn-st .bad b{color:#b42318}
+.pn-c{border:1px solid #e6e6f0;border-radius:12px;padding:16px}
+.pn-c h3{margin:0 0 12px;font-size:15px;line-height:22px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.pn-c h3 small{font-size:12px;font-weight:500;color:rgba(0,0,0,0.45)}
+.msg{background:#eef3f8;border-radius:12px;padding:12px;display:flex;justify-content:flex-start}
+.msg-b{width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.08)}
+.msg-img{height:120px;background:linear-gradient(135deg,#c7c7ff,#e5e5ff 60%,#f0f0f6);display:flex;align-items:center;justify-content:center;color:#0000ff;font-size:12px;font-weight:600}
+.msg-t{padding:10px 12px;font-size:13px;line-height:19px;white-space:pre-line}
+.msg-k{display:flex;flex-direction:column;gap:4px;padding:0 6px 6px}
+.msg-k span{display:block;text-align:center;background:#f0f0f6;border-radius:8px;padding:6px;font-size:13px;font-weight:500;color:#0000ff}
+.tlx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tlx li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;position:relative;padding-bottom:14px}
+.tlx li:last-child{padding-bottom:0}
+.tlx li::before{content:"";position:absolute;left:7px;top:14px;bottom:-2px;width:2px;background:#e6e6f0}
+.tlx li:last-child::before{display:none}
+.tlx i{width:10px;height:10px;border-radius:50%;margin:4px 3px 0;background:#cbcbdc;position:relative;z-index:1}
+.tlx i.ok{background:#2fbf71}.tlx i.bad{background:#e5484d}.tlx i.pr{background:#0000ff}
+.tlx i.tl-sc{background:#6941c6}.tlx i.tl-sd{background:#0e7490}.tlx i.tl-pd{background:#b54708}.tlx i.tl-dr{background:#475467}.tlx i.tl-cx{background:#98a2b3}
+.tlx b{font-weight:500}
+.tlx em{font-style:normal;font-size:13px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.tlx small{display:block;font-size:13px;color:rgba(0,0,0,0.45)}
+.pn-f{border-top:1px solid #e6e6f0;padding:16px 24px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.pn-f .note{flex:1;font-size:13px;color:rgba(0,0,0,0.45)}
+.pn-f .btn{height:40px;border-radius:12px;padding:0 16px;font-weight:500}
+.btn-dg{background:#fff;border:1px solid #ffa39e;color:#b42318}
+.btn-dg:hover{background:#ffe1df}
+.rp{height:100vh;min-height:640px;overflow-x:clip}
+.rp-main{overflow-x:clip}
+.rp-main{min-height:0;height:100%;box-sizing:border-box}
+.rp-main > .lst{flex:1 1 auto;min-height:0}
+.lst-b{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:0 -6px;padding:1px 6px;scrollbar-width:thin;scrollbar-color:#c9c9d6 transparent}
+.lst-b > *{flex:none}
+.rp-main > .lst > :not(.lst-b){flex:none}
+.rp-main > .ft{flex:none}
+.dl-fc{min-width:0;display:flex;align-items:center;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-fc .dl-f{font-weight:600}
+.dl-fc .fl{font-size:14px}
+.dl-na{color:rgba(0,0,0,0.25)}
+.dl-bl:has(> span:only-child:empty){display:none}
+.dl2{grid-column:span 2;position:relative;display:grid;grid-template-columns:136px 72px;column-gap:16px;align-items:center;cursor:default}
+.dl2 .bar,.dl2 .dl-b{grid-column:1/-1}
+.dl-fx{display:flex;align-items:center;font-size:14px;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-fx .dl-f{display:inline-flex;align-items:center;font-weight:600}
+.dl-fx .pc{font-size:11px;line-height:16px;padding:0 4px;margin-left:6px}
+.dl-in{margin-top:10px;font-size:13px;line-height:24px}
+.dl-in .tp-dl{display:flex;width:100%;margin-top:12px;box-sizing:border-box;font-size:14px}
+.dl-in .tp-r{align-items:center}
+.dl-in .tp-r .pc{font-size:11px;line-height:16px;padding:0 4px;margin-left:6px}
+.dl-in .tp-r{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;font-weight:600}
+.dl-in .tp-r > span:first-child{color:rgba(0,0,0,0.55);font-weight:400;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl-in .dot{width:8px;height:8px;border-radius:2px;display:block;flex:none;margin:0;position:static;transform:none}
+.dl-in .dot.ok{background:#2fbf71}.dl-in .dot.bad{background:#e5484d}.dl-in .dot.nil{background:#dedeea}
+.lst-b .lr:hover{position:relative;z-index:5}
+.dl-fx{justify-content:flex-end}
+.dl-sum2{grid-column:span 2;justify-content:space-between;gap:12px}
+.dl-dv{flex:1 1 auto;height:1px;max-width:none;background:transparent;position:relative}
+.dl-dv::after{content:"";position:absolute;left:50%;top:-8px;width:1px;height:16px;background:#c9c9d6}
+.dl-fx .dl-fn{color:#b42318}
+.br-n{display:flex;align-items:center;gap:6px;min-width:0}
+.br-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.br-m{flex:none;font-size:11px;line-height:18px;font-weight:600;padding:0 6px;border-radius:999px;background:#ececf4;color:#4a4a68;cursor:default}
+.br{position:relative;cursor:default}
+.br-cc{flex:none;font-size:11px;line-height:16px;font-weight:600;padding:0 5px;border-radius:4px;border:1px solid #dedeea;color:rgba(0,0,0,0.55);letter-spacing:.02em}
+.br-tip{display:none;position:absolute;top:calc(100% + 8px);left:-12px;width:260px;z-index:30;padding:12px 14px;background:#fff;color:rgba(0,0,0,0.88);font-size:13px;line-height:20px;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06)}
+.br-tip::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.br:hover .br-tip{display:block}
+.br-tip .bt-tt{font-size:12px;font-weight:600;color:rgba(0,0,0,0.45);margin-bottom:6px}
+.br-tip .bt-r + .bt-r{margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f6}
+.br-tip .bt-h{display:flex;align-items:center;gap:6px;font-weight:600}
+.bt-c{margin-left:auto;padding-left:12px;font-weight:400;font-size:12px;color:rgba(0,0,0,0.45);white-space:nowrap}
+.bt-sl{font-weight:400;color:rgba(0,0,0,0.35)}
+.br-tip .bt-s{font-size:12px;color:rgba(0,0,0,0.5)}
+.rp > .sdw{flex:0 0 230px;width:230px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.sdw .sd{width:100%}
+.sdw > *{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sdw .sd{flex:1 1 auto;min-height:0;height:100%}
+.ls-act{grid-column:span 2;display:flex;justify-content:flex-end}
+.ls .ls-dl{height:32px;padding:0 12px;background:#fff;font-size:13px}
+.ls{padding-top:8px !important;padding-bottom:8px !important}
+.ls-act{gap:8px;align-items:center}
+.rpt{position:relative}
+.rpt > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rpt > summary::-webkit-details-marker{display:none}
+.rpt > summary .chev{color:rgba(0,0,0,0.35);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.rpt[open] > summary{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.rpt[open] > summary .chev{transform:rotate(180deg);color:#0000ff}
+.ls:has(.rpt[open]){overflow:visible;padding-right:calc(22px + var(--sg,0px))}
+.rpt-m{position:absolute;right:0;bottom:calc(100% + 6px);z-index:50;min-width:180px;padding:6px;background:#fff;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06);animation:rp-pop-in .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom right}
+.rpt-m .fo-i{text-decoration:none}
+.rpt-m .fo-i svg{flex:none;color:rgba(0,0,0,0.45)}
+@media (prefers-reduced-motion:reduce){.rpt-m{animation:none!important}}
+.st-c{padding-left:24px}
+.fw{position:relative}
+.fw > .inp.dr{height:32px;font-size:14px;width:168px;padding:0 10px 0 12px;color:rgba(0,0,0,0.88)}
+.fw > .inp.dr .chev{color:rgba(0,0,0,0.3);flex:none}
+.fw > .inp.dr .fv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.fw > .inp.dr .pre{color:rgba(0,0,0,0.45);font-size:inherit;line-height:22px;flex:none}
+.fw > .inp.dr:has(.pre) .fv{line-height:22px}
+.fw > .inp.dr.ph .fv{color:rgba(0,0,0,0.45)}
+.fw > .inp.dr.open{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.fw > .inp.dr.open .chev{transform:rotate(180deg);color:#0000ff}
+.fw > .inp.dr.on{background:#f5f5ff;border-color:#c7c7ff;color:#0000ff;font-weight:500}
+.fw > .inp.dr.on .pre{color:rgba(0,0,255,0.6)}
+.fw > .inp.dr.on .chev{visibility:hidden}
+.fw > .inp.dr.on.open{border-color:#0000ff}
+.fx-x{position:absolute;right:8px;top:8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.fx-x:hover{background:#0000ff;color:#fff}
+.fpop{position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:240px;padding:6px;background:#fff;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06)}
+.fo-i{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;background:none;border-radius:8px;font:inherit;font-size:14px;color:rgba(0,0,0,0.88);cursor:pointer;text-align:left}
+.fo-i:hover{background:#f5f5fa}
+.fo-i .cb{width:16px;height:16px;flex:none;border-radius:4px;border:1px solid #c9c9d6;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:transparent}
+.fo-i.on .cb{background:#0000ff;border-color:#0000ff;color:#fff}
+.fo-i.on{font-weight:500}
+.fo-l{flex:1 1 auto;display:flex;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-br{align-items:center;gap:6px}
+.fo-br .fb-n{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fo-cn{flex:none;padding-left:12px;font-size:12px;color:rgba(0,0,0,0.45);font-weight:400}
+.fo-n{flex:none;font-size:12px;color:rgba(0,0,0,0.4);font-variant-numeric:tabular-nums;font-weight:400}
+.fpop-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:8px 4px 2px;border-top:1px solid #f0f0f6}
+.fl-lnk{border:0;background:none;padding:0 6px;font:inherit;font-size:13px;font-weight:500;color:#0000ff;cursor:pointer}
+.fl-lnk.off{pointer-events:none;color:rgba(0,0,0,0.25);cursor:default}
+.fpop .btn-sm{height:28px;padding:0 12px;border-radius:8px;font-size:13px}
+.fpop-d{left:auto;right:0;width:360px;padding:10px}
+.fd-tabs{display:flex;gap:2px;padding:3px;background:#f2f2f7;border-radius:10px}
+.fd-t{flex:1 1 auto;height:28px;padding:0 6px;border:0;border-radius:8px;background:none;font:inherit;font-size:12px;font-weight:500;color:rgba(0,0,0,0.55);cursor:pointer;white-space:nowrap}
+.fd-t:hover{color:rgba(0,0,0,0.88)}
+.fd-t.on{background:#fff;color:#0000ff;box-shadow:0 1px 2px rgba(16,24,40,0.08)}
+.cal{padding:12px 2px 4px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:14px;font-weight:600}
+.cal-nv{width:28px;height:28px;border:0;border-radius:8px;background:none;color:rgba(0,0,0,0.55);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cal-nv:hover{background:#f5f5fa}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.cal-wd{height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(0,0,0,0.4)}
+.cd{height:36px;border:0;border-radius:0;margin:0;padding:0;background:none;font:inherit;font-size:13px;color:rgba(0,0,0,0.88);cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.cd span{width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.cd:hover span{background:#f5f5fa}
+.cd.out{color:rgba(0,0,0,0.25)}
+.cd.fut{color:rgba(0,0,0,0.25);cursor:default}
+.cd.fut:hover span{background:none}
+.cd.today span{box-shadow:inset 0 0 0 1px #c7c7ff;font-weight:600}
+.cd.in{background:#e5e5ff}
+.cd.in span,.cd.in:hover span{background:none;color:#0000ff}
+.cd.s{background:linear-gradient(90deg,transparent 50%,#e5e5ff 50%)}
+.cd.e{background:linear-gradient(90deg,#e5e5ff 50%,transparent 50%)}
+.cd.s.e{background:none}
+.cd.s span,.cd.e span,.cd.s:hover span,.cd.e:hover span{background:#0000ff;color:#fff;font-weight:600;box-shadow:none}
+.fd-sum{display:flex;align-items:center;gap:8px;margin-top:4px;padding:6px 2px 2px;font-size:13px}
+.fd-sum .fd-v{flex:1 1 0;min-width:0}
+.fd-v{height:30px;padding:0 10px;border:1px solid #ececf3;background:#f5f5fa;color:rgba(0,0,0,0.55);border-radius:8px;display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default;user-select:none}
+.fd-v.ph{color:rgba(0,0,0,0.3)}
+
+.fd-ar{color:rgba(0,0,0,0.3)}
+.fd-tz{margin-left:auto;font-size:12px;color:rgba(0,0,0,0.4)}
+.fpop-d .fpop-f{padding-top:8px;margin-top:4px;border-top:0}
+/* ---- micro-animations ---- */
+@keyframes rp-pn-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes rp-pop-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rp-tip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes rp-row-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rp-fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rp-fly{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-1.5px)}}
+@keyframes rp-tick{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes rp-fade{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.pn{animation:rp-pn-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rp-pn-in2{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes rp-row-in2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rp-pn-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(32px)}}
+.pn{will-change:transform,opacity}
+.pn.k2{animation-name:rp-pn-in2;animation-duration:.42s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+.pn.k2 .pn-b > *{animation-name:rp-row-in2}
+.pn.out{animation:rp-pn-out .22s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+.pn-b > *{animation:rp-row-in .36s cubic-bezier(.2,.8,.2,1) both}
+.pn-b > :nth-child(2){animation-delay:.04s}.pn-b > :nth-child(3){animation-delay:.08s}.pn-b > :nth-child(4){animation-delay:.12s}.pn-b > :nth-child(n+5){animation-delay:.16s}
+.fpop{animation:rp-pop-in .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:top left}
+.fpop-d{transform-origin:top right}
+.br:hover .br-tip{animation:rp-tip-in .16s ease-out both}
+.lst-b .lr{animation:rp-row-in .4s cubic-bezier(.2,.8,.2,1) both;transition:background-color .15s,box-shadow .2s,border-color .15s,transform .2s}
+.lst-b > :nth-child(2) .lr,.lst-b .lr:nth-child(2){animation-delay:.03s}
+.lst-b .lr:nth-child(3){animation-delay:.06s}.lst-b .lr:nth-child(4){animation-delay:.09s}.lst-b .lr:nth-child(5){animation-delay:.12s}.lst-b .lr:nth-child(6){animation-delay:.15s}.lst-b .lr:nth-child(7){animation-delay:.18s}.lst-b .lr:nth-child(n+8){animation-delay:.21s}
+.bar i{animation:rp-fill .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.bar i + i{animation-delay:.6s}
+.t.s-sending::before{animation:none}
+.tabs > *,.psz-t > *,.fd-t,.fo-i,.cd span,.cal-nv,.btn,.fl-lnk,.fx-x,.pg{transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s}
+.fw > .inp.dr{transition:border-color .15s,box-shadow .2s,background-color .15s,color .15s}
+.fw > .inp.dr .chev{transition:transform .2s cubic-bezier(.2,.8,.2,1),color .15s}
+.fo-i .cb{transition:background-color .12s,border-color .12s}
+.fo-i.on .cb svg{animation:rp-tick .22s cubic-bezier(.2,.8,.2,1) both}
+.fx-x{animation:rp-fade .16s ease-out both}
+.cd.s span,.cd.e span{animation:rp-tick .2s cubic-bezier(.2,.8,.2,1) both}
+.btn:active,.tabs > :active,.psz-t > :active,.fd-t:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pn,.pn-b > *,.fpop,.br-tip,.lst-b .lr,.bar i,.t.s-sending::before,.fo-i.on .cb svg,.fx-x,.cd span{animation:none!important}}
+.lh-n{display:inline-flex;align-items:center;gap:6px}
+.lh-c{min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:#ececf3;color:rgba(0,0,0,0.6);font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.hs-w{position:relative;display:flex;align-items:center;min-width:0}
+.hs{display:flex;align-items:center;gap:6px;width:100%;max-width:240px;height:32px;margin:-6px 0 -4px -9px;padding:0 26px 0 10px;border:1px solid transparent;background:#f8f8fc;border-radius:8px;box-shadow:none;color:rgba(0,0,0,0.3);cursor:text;transition:background-color .15s,border-color .15s,box-shadow .2s,color .15s}
+.hs:hover{background:#f8f8fc;border-color:transparent}
+.hs:focus-within{background:#fff;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff;color:#0000ff}
+.hs.on{background:#f8f8fc;border-color:transparent;color:#0000ff}
+.hs.on:focus-within{border-color:#0000ff}
+.hs-ic{flex:none}
+.hs-i{flex:1 1 auto;min-width:0;height:100%;border:0;padding:0;background:transparent;outline:none;font:inherit;font-size:13px;font-weight:400;color:rgba(0,0,0,0.88)}
+.hs-i::placeholder{color:rgba(0,0,0,0.4);font-weight:400;opacity:1;transition:color .15s}
+.hs:hover .hs-i::placeholder{color:rgba(0,0,0,0.5)}
+.hs:focus-within .hs-i::placeholder{color:rgba(0,0,0,0.3)}
+.hs-i::-webkit-search-cancel-button,.hs-i::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.hs-x{position:absolute;left:calc(min(100%, 240px) - 31px);top:50%;margin-top:-8px;width:16px;height:16px;border-radius:999px;border:0;padding:0;background:#c7c7ff;color:#0000ff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;animation:rp-fade .16s ease-out both;transition:background-color .15s,color .15s}
+.hs-x:hover{background:#0000ff;color:#fff}
+.lr-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 16px;color:rgba(0,0,0,0.45);font-size:13px;text-align:center}
+.pn-f .pn-dup{position:relative;width:40px;padding:0;margin-right:auto;flex:none;justify-content:center;color:rgba(0,0,0,0.65)}
+.pn-dup:hover{color:#0000ff}
+.pn-dup::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:6px 10px;border-radius:8px;background:#1d1d29;color:#fff;font-size:12px;font-weight:500;line-height:16px;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.pn-dup:hover::after,.pn-dup:focus-visible::after{opacity:1;transform:none}
+.ck-c{display:flex;align-items:center;justify-content:center}
+.ck{width:18px;height:18px;padding:0;border-radius:5px;border:1.5px solid #c9c9d6;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:background-color .12s,border-color .12s,box-shadow .15s}
+.ck:hover{border-color:#0000ff}
+.ck:focus-visible{box-shadow:0 0 0 3px #e5e5ff}
+.ck svg{display:none}
+.ck.on,.ck.mix{background:#0000ff;border-color:#0000ff}
+.ck.on .ck-y{display:block;animation:rp-tick .22s cubic-bezier(.2,.8,.2,1) both}
+.ck.mix .ck-d{display:block}
+.li.picked{background:#f7f7ff;box-shadow:0 0 0 1.5px #c7c7ff}
+.li.picked.sel{box-shadow:0 0 0 2px #0000ff}
+@keyframes bk-in{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.bulk{position:absolute;left:calc(50% + 100px);bottom:24px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:14px;background:#101828;color:rgba(255,255,255,0.9);font-size:14px;line-height:20px;box-shadow:0 20px 40px -12px rgba(16,24,40,0.45),0 2px 6px rgba(16,24,40,0.2);white-space:nowrap;animation:bk-in .26s cubic-bezier(.2,.8,.2,1) both}
+.bk-n b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.bk-dv{width:1px;height:20px;background:rgba(255,255,255,0.16);margin:0 6px}
+.bk-b{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s,transform .12s}
+.bk-b:hover{background:rgba(255,255,255,0.1)}
+.bk-b:active{transform:scale(.97)}
+.bk-b.pri{background:#0000ff}
+.bk-b.pri:hover{background:#2a2aff}
+.bk-b.dg{color:#fda29b}
+.bk-b.dg:hover{background:rgba(253,162,155,0.12)}
+.bk-c{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,0.16);font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.bk-b.pri .bk-c{background:rgba(255,255,255,0.24)}
+.bk-none{font-size:13px;color:rgba(255,255,255,0.55);padding:0 6px}
+.bk-x{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,0.6);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bk-x:hover{background:rgba(255,255,255,0.1);color:#fff}
+.bk-toast{position:absolute;left:calc(50% + 100px);bottom:24px;transform:translateX(-50%);z-index:44;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#101828;color:#fff;font-size:14px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);animation:bk-in .26s cubic-bezier(.2,.8,.2,1) both}
+.bk-toast svg{color:#6ce9a6}
+@media (prefers-reduced-motion:reduce){.bulk,.bk-toast,.ck.on .ck-y{animation:none!important}}
+.ls .ls-l{grid-column:1 / span 3}
+.lst > .lh,.lst > .ls{overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;scrollbar-gutter:stable}
+.lst > .lh::-webkit-scrollbar-thumb,.lst > .ls::-webkit-scrollbar-thumb{background:transparent}
+.sdw > .sb-v{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.sdw > .sb-v > *{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sdw > .sb-v.sb-off{display:none}
+
+.lst-b .li{cursor:pointer}
+.ntc{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid #fedf89;background:#fffaeb;color:#7a2e0e;font-size:14px;line-height:20px}
+.ntc > svg{flex:none;margin-top:1px;color:#b54708}
+.ntc-b{flex:1;min-width:0}
+.ntc h3,.ntc .ntc-t{display:block;margin:0;font-size:14px;line-height:20px;font-weight:600;color:#7a2e0e}
+.ntc p{margin:4px 0 0;font-size:13px;line-height:20px}
+.ntc.bad{border-color:#fecdca;background:#fef3f2;color:#912018}
+.ntc.bad > svg{color:#d92d20}
+.ntc.bad h3,.ntc.bad .ntc-t{color:#912018}
+.ntc .btn{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;background:#fff;display:inline-flex;align-items:center;flex:none;text-decoration:none;color:rgba(0,0,0,0.88)}
+/* bot queue, pauses, retries */
+@media (max-width:1399px){.lst .st-c{padding-left:12px}.lst .lr{gap:12px}.lst{--cols:18px minmax(0,2fr) minmax(0,1.1fr) 136px 62px 156px minmax(0,1.1fr) 132px}}
+.st-c{display:flex;align-items:center;gap:6px;min-width:0}
+.lt{position:relative;display:inline-flex;flex:none;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:#fef0c7;color:#b54708;cursor:default}
+.lt.if{background:#ececf4;color:#4a4a68}
+.lt.bad{background:#ffe1df;color:#b42318}
+.lt:focus-visible{outline:2px solid #0000ff;outline-offset:2px}
+.lt-tip{display:none;position:absolute;top:calc(100% + 8px);left:50%;margin-left:-140px;width:280px;z-index:30;padding:12px 14px;background:#fff;color:rgba(0,0,0,0.65);font-size:13px;line-height:20px;font-weight:400;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06);text-align:left;white-space:normal}
+.lt-tip::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.lt-tip b{display:block;font-weight:600;color:rgba(0,0,0,0.88)}
+.lt:hover .lt-tip,.lt:focus-visible .lt-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.lst .t.s-paused,.pn .t.s-paused,.fpop .t.s-paused{color:#b54708}
+.lst .t.s-stopped,.pn .t.s-stopped,.fpop .t.s-stopped{color:#b42318}
+.t.s-paused::before,.t.s-stopped::before{content:"";flex:none;box-sizing:border-box;width:9px;height:10px;border:solid currentColor;border-width:0 3px}
+.t.s-stopped::before{width:9px;height:9px;border:0;border-radius:2px;background:currentColor}
+.bar.wait .ok{animation:none;opacity:.55}
+.rp-main > .ntc{flex:none;align-items:center}
+.rp-main > .ntc > svg{margin:0}
+.tm{margin:0;display:flex;flex-direction:column;gap:8px}
+.tm > div{display:flex;justify-content:space-between;gap:16px}
+.tm dt{color:rgba(0,0,0,0.55)}
+.tm dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.tm .am dd{color:#b54708;font-weight:600}
+.tm-w{margin:12px 0 0;font-size:13px;line-height:20px;color:rgba(0,0,0,0.65)}
+.tm-m{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #f0f0f6;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:20px}
+.tm-m > li{display:flex;justify-content:space-between;gap:12px}
+.tm-m .h{font-weight:600}
+.tm-m .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-m .w{flex:none;font-variant-numeric:tabular-nums;font-weight:500}
+.ntc.stk{flex-direction:column;gap:8px}
+.ntc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ntc-tg{width:28px;height:28px;margin:-4px -6px -4px 0;padding:0;border:0;background:none;border-radius:8px;color:#b54708;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background-color .15s}
+.ntc-tg:hover{background:rgba(181,71,8,0.1)}
+.ntc-tg svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ntc-tg.min svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.ntc-tg svg{transition:none}}
+.pz-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pz-n{flex:none;padding:0 8px;border-radius:6px;background:#fedf89;color:#7a2e0e;font-size:12px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.pz{margin-top:12px;color:rgba(0,0,0,0.88);font-size:13px;line-height:20px}
+.pz-w{margin-top:10px}
+.pz-b{height:6px;border-radius:3px;background:#fedf89;overflow:hidden}
+.pz-b i{display:block;width:40%;height:100%;background:#dc6803}
+.pz-l{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.pz-r{margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pz-r > div{display:flex;justify-content:space-between;gap:12px}
+.pz-r dt{flex:none;color:rgba(0,0,0,0.55)}
+.pz-r dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.fr{list-style:none;margin:0;padding:0}
+.fr > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0}
+.fr > li + li{border-top:1px solid #f0f0f6}
+.fr > li:first-child{padding-top:0}
+.fr > li:last-child{padding-bottom:0}
+.fr .k{font-weight:500}
+.fr .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.fr .d{grid-column:1/-1;font-size:13px;line-height:20px;color:rgba(0,0,0,0.55)}
+.fr .y{display:inline-block;margin-left:8px;padding:0 6px;border-radius:4px;background:#e5e5ff;color:#0000ff;font-size:12px;line-height:18px;font-weight:600}
+.pn-f .rt-t{margin-right:auto;font-size:13px;line-height:18px;color:rgba(0,0,0,0.55)}
+.rtm{width:480px;padding:24px;border-radius:16px;animation:rp-pop-in .22s cubic-bezier(.2,.8,.2,1) both}
+.rtm h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.rtm > p{margin:6px 0 0;font-size:14px;line-height:22px;color:rgba(0,0,0,0.65)}
+.rtm .fr{margin-top:16px;padding:14px 16px;border-radius:12px;background:#f5f5fa}
+.rtm .fr > li + li{border-color:#e6e6f0}
+.rtm-f{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.rtm-f .btn{height:36px;border-radius:8px;padding:0 16px;font-weight:500}
+.rp-m{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);animation:rp-m-in .2s ease-out both}
+@keyframes rp-m-in{from{opacity:0}to{opacity:1}}
+.rp-w{position:fixed;inset:0;z-index:61;display:flex;align-items:flex-start;justify-content:center;padding:140px 16px 24px;overflow:auto}
+@media (prefers-reduced-motion:reduce){.rtm,.rp-m,.lt-tip{animation:none!important}}
+/* partial result, undo, failure reasons */
+.st-c .why.gr{color:rgba(0,0,0,0.55)}
+.ntc.gr{border-color:#c7c7ff;background:#f5f5ff;color:#00009e}
+.ntc.gr > svg{color:#0000ff}
+.ntc.gr h3,.ntc.gr .ntc-t{color:#00009e}
+.st-c{flex-wrap:wrap;row-gap:2px}
+.st-c .why{flex:0 0 100%;font-size:12px;line-height:16px;color:#b42318;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-toast .bk-u{height:28px;padding:0 10px;margin:-4px -6px -4px 6px;border:0;border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .15s}
+.bk-toast .bk-u:hover{background:rgba(255,255,255,0.2)}
+.bk-toast .bk-u:focus-visible{outline:2px solid #8b8bff;outline-offset:2px}
+.rs-l{list-style:none;margin:16px 0 0;padding:0 16px;border-radius:12px;background:#f5f5fa;max-height:264px;overflow:auto}
+.rs-l > li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.rs-l > li + li{border-top:1px solid #e6e6f0}
+.rs-l .n{min-width:0;display:flex;flex-direction:column}
+.rs-l .n b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-l .n small{font-size:13px;line-height:18px;color:rgba(0,0,0,0.55)}
+.rs-l .t{flex:none}
+.act .btn-soft{white-space:nowrap;padding-left:8px;padding-right:8px}
+.ntc p.nx{margin-top:8px}
+.ntc p.nx b{font-weight:600}
+/* send time, years, approval states */
+.yr{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#ececf4;color:#4a4a68;font-size:11px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.yr.far{background:#fedf89;color:#7a2e0e}
+.lst{--cols:18px minmax(0,2fr) minmax(0,1.1fr) 136px 72px 156px 158px 132px}
+@media (max-width:1399px){.lst{--cols:18px minmax(0,1.75fr) minmax(0,1.2fr) 110px 48px 142px 138px 126px}.dl2{grid-template-columns:110px 48px;column-gap:12px}}
+.tmc .st1{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tmc .st1.none{font-weight:400;color:rgba(0,0,0,0.55)}
+.tmc .t2{font-variant-numeric:tabular-nums}
+.st-c .why.am{color:#b54708}
+.act .ap-no{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:88px;height:32px;border-radius:8px;background:#ececf4;color:rgba(0,0,0,0.55);font-weight:500;cursor:not-allowed}
+.act .ap-no:focus-visible{outline:2px solid #0000ff;outline-offset:2px}
+.act .ap-no .lt-tip{left:auto;right:0;margin:0;width:250px;cursor:default}
+.act .ap-no:hover .lt-tip,.act .ap-no:focus-visible .lt-tip{display:block;animation:rp-tip-in .16s ease-out both}
+.cg{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid #fedf89;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:20px}
+.cg li{display:flex;justify-content:space-between;gap:12px}
+.cg li > span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cg b{font-weight:600}
+.ntm label{display:block;margin:16px 0 6px;font-size:14px;line-height:20px;font-weight:500}
+.ntm .nt-r{display:flex;gap:8px}
+.ntm input{flex:1 1 0;min-width:0;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid #dedeea;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:rgba(0,0,0,0.88)}
+.ntm input:focus{outline:none;border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff}
+.ntm input.bad{border-color:#d92d20}
+.ntm input.am{border-color:#fdb022;background:#fffcf5}
+.ntm .nt-h{margin:8px 0 0;font-size:13px;line-height:20px;color:rgba(0,0,0,0.55)}
+.ntm .nt-h.bad{color:#b42318}
+.ntm .ntc{margin-top:12px}
+.tm dd .yr{margin-left:6px;vertical-align:1px}
+.tmx h3{margin:0;gap:12px}
+.tmx .tm{margin-top:12px}
+.tm-hl{display:inline-flex;align-items:baseline;gap:8px;flex:none}
+.tm-v{display:inline-flex;align-items:center;gap:6px;min-width:0;font-variant-numeric:tabular-nums;text-align:right}
+.fw > .inp.dr .chev.cal-i,.fw > .inp.dr.open .chev.cal-i{transform:none}
+</style>
+</helmet>
+<div class="rp" style="position: relative">
+<div class="sdw"><div class="{{sbA}}"><dc-import name="Sidebar" viewer="{{viewer}}" active="Broadcasts" hint-size="200px,900px"></dc-import></div><div class="{{sbB}}"><dc-import name="Sidebar" viewer="{{viewer}}" active="Broadcasts" upload="proc" hint-size="200px,900px"></dc-import></div><div class="{{sbC}}"><dc-import name="Sidebar" viewer="{{viewer}}" active="Broadcasts" upload="done" hint-size="200px,900px"></dc-import></div><div class="{{sbD}}"><dc-import name="Sidebar" viewer="{{viewer}}" active="Broadcasts" upload="fail" hint-size="200px,900px"></dc-import></div></div>
+<main class="rp-main">
+<div class="hd" style="align-items: center">
+<div class="h-row"><h1 class="h1">Broadcasts</h1><button type="button" class="h-info" aria-label="About Broadcasts"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span class="h-tip" role="tooltip">Write broadcasts, approve them and follow how they are delivered. You can approve your own broadcasts. Admins can approve any.</span></button></div>
+<div class="acts"><a class="btn btn-primary bi" href="NewBroadcast.dc.html">New Broadcast<span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span></a></div>
+</div>
+<div class="bar-t">
+<div role="tablist" class="tabs">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="{{t.bdgCls}}">{{t.count}}</span></button></sc-for>
+</div>
+<div class="fl-r">
+<sc-for list="{{fms}}" as="f" hint-placeholder-count="3"><div class="fw">
+<button type="button" class="{{f.cls}}" aria-haspopup="listbox" aria-expanded="{{f.open}}" onClick="{{f.toggle}}"><span class="fv">{{f.label}}</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button>
+<sc-if value="{{f.has}}" hint-placeholder-val="{{false}}"><button type="button" class="fx-x" aria-label="Clear {{f.name}}" onClick="{{f.clear}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><div class="fpop" role="listbox" aria-multiselectable="true">
+<sc-for list="{{f.opts}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span class="cb" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span><sc-if value="{{o.lead}}" hint-placeholder-val="{{false}}"><span class="br-cc">{{o.cc}}</span></sc-if><sc-if value="{{o.isTag}}" hint-placeholder-val="{{false}}"><span class="fo-l"><span class="{{o.tag}}">{{o.label}}</span></span></sc-if><sc-if value="{{o.noTag}}" hint-placeholder-val="{{true}}"><span class="fo-l">{{o.label}}</span></sc-if><sc-if value="{{o.isBr}}" hint-placeholder-val="{{false}}"><span class="fo-l fo-br"><span class="fb-n">{{o.label}}</span><span class="bt-sl" aria-hidden="true">\</span><span class="br-cc">{{o.cc}}</span></span><span class="fo-cn">{{o.cn}}</span></sc-if><sc-if value="{{o.hasCc}}" hint-placeholder-val="{{false}}"><span class="br-cc">{{o.cc}}</span></sc-if><sc-if value="{{o.showN}}" hint-placeholder-val="{{true}}"><span class="fo-n">{{o.n}}</span></sc-if></button></sc-for>
+<div class="fpop-f"><button type="button" class="{{f.clrCls}}" onClick="{{f.clear}}">Clear</button><button type="button" class="btn btn-primary btn-sm" onClick="{{closeF}}">Done</button></div>
+</div></sc-if>
+</div></sc-for>
+<div class="fw">
+<button type="button" class="{{fdt.cls}}" aria-haspopup="dialog" aria-expanded="{{fdt.open}}" onClick="{{fdt.toggle}}" style="width: 220px; gap: 4px"><span class="pre">Date:</span><span class="fv" style="flex: 1 1 auto">{{fdt.label}}</span><svg class="chev cal-i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></button>
+<sc-if value="{{fdt.has}}" hint-placeholder-val="{{false}}"><button type="button" class="fx-x" aria-label="Clear date" onClick="{{fdt.clear}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if>
+<sc-if value="{{fdt.open}}" hint-placeholder-val="{{false}}"><div class="fpop fpop-d" role="dialog" aria-label="Date range">
+<div class="fd-tabs" role="tablist"><sc-for list="{{fdt.opts}}" as="o" hint-placeholder-count="5"><button type="button" role="tab" class="{{o.cls}}" aria-selected="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<div class="cal"><div class="cal-h"><button type="button" class="cal-nv" aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button><b>December 2026</b><button type="button" class="cal-nv" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button></div>
+<div class="cal-g" role="grid"><sc-for list="{{fdt.wd}}" as="w" hint-placeholder-count="7"><span class="cal-wd">{{w}}</span></sc-for><sc-for list="{{fdt.days}}" as="d" hint-placeholder-count="35"><button type="button" class="{{d.cls}}" onClick="{{d.pick}}" aria-label="{{d.aria}}"><span>{{d.n}}</span></button></sc-for></div></div>
+<div class="fd-sum"><span class="{{fdt.fromCls}}" aria-disabled="true">{{fdt.from}}</span><span class="fd-ar">→</span><span class="{{fdt.toCls}}" aria-disabled="true">{{fdt.to}}</span></div>
+<div class="fpop-f"><button type="button" class="{{fdt.clrCls}}" onClick="{{fdt.clear}}">Clear</button><button type="button" class="btn btn-primary btn-sm" onClick="{{closeF}}">Apply</button></div>
+</div></sc-if>
+</div>
+</div>
+</div>
+<sc-if value="{{faOn}}" hint-placeholder-val="{{false}}"><div class="ntc" role="status"><div class="ntc-b"><span class="ntc-t">Turn on two-factor authentication to approve broadcasts</span><p>You can still create and edit broadcasts. Nobody can approve them without 2FA.</p></div><a class="btn btn-default" href="NewSignup2FA.dc.html">Turn on 2FA</a></div></sc-if>
+<sc-if value="{{tkOn}}" hint-placeholder-val="{{false}}"><div class="ntc bad" role="status"><div class="ntc-b"><span class="ntc-t">{{tkT}}</span><p>{{tkNL}} for <b style="font-weight: 600">{{tkBr}}</b> will fail until someone adds a new token. Other brands aren’t affected.</p></div><a class="btn btn-default" href="BrandsToken.dc.html">Replace token</a></div></sc-if>
+<div class="lst" role="table" aria-label="Broadcasts">
+<div class="lr lh" role="row"><div role="columnheader" class="ck-c"><button type="button" role="checkbox" class="{{allCk}}" aria-checked="{{allAria}}" aria-label="Select all broadcasts" onClick="{{toggleAll}}"><svg class="ck-y" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><svg class="ck-d" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button></div><div role="columnheader" class="hs-w"><label class="{{qCls}}"><svg class="hs-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" class="hs-i" placeholder="Broadcast name" value="{{q}}" onChange="{{onQ}}" aria-label="Search by broadcast name"></label><sc-if value="{{hasQ}}" hint-placeholder-val="{{false}}"><button type="button" class="hs-x" aria-label="Clear search" onClick="{{clearQ}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if></div><span role="columnheader">Brand</span><span role="columnheader">Delivery</span><span role="columnheader" style="text-align: right">Failed</span><span role="columnheader" class="st-c">Status</span><span role="columnheader">Send time</span><span role="columnheader" style="text-align: right">Action</span></div>
+<div class="lst-b"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div class="{{r.rowCls}}" role="row" onClick="{{r.rowOpen}}">
+<div role="cell" class="ck-c"><button type="button" role="checkbox" class="{{r.ckCls}}" aria-checked="{{r.picked}}" aria-label="Select {{r.name}}" onClick="{{r.togglePick}}"><svg class="ck-y" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button></div>
+<div class="c2" role="cell"><span class="t1"><a href="#">{{r.name}}</a></span><span class="t2 by" title="{{r.byL}}"><span class="by-av" data-p="{{r.byI}}" aria-hidden="true">{{r.byI}}</span><span>{{r.byN}}</span></span></div>
+<div class="c2 br" role="cell"><span class="br-n"><span class="br-t">{{r.brand}}</span><span class="br-cc">{{r.cc}}</span><sc-if value="{{r.hasMore}}" hint-placeholder-val="{{false}}"><span class="br-m">{{r.moreN}}</span></sc-if></span>
+<div class="br-tip" role="tooltip"><div class="bt-tt">{{r.brTitle}}</div><sc-for list="{{r.brList}}" as="b" hint-placeholder-count="1"><div class="bt-r"><div class="bt-h"><span>{{b.name}}</span><span class="bt-sl" aria-hidden="true">\</span><span class="br-cc">{{b.cc}}</span><span class="bt-c">{{b.country}}</span></div><div class="bt-s">{{b.tz}} · @{{b.bot}}</div></div></sc-for></div></div>
+<div role="cell" class="dl dl2">
+<div class="dl-t"><span class="dl-tot"><b>{{r.procN}}</b><span class="dl-sl" aria-label="of">/</span>{{r.procL}}</span></div>
+<div class="dl-fx"><sc-if value="{{r.none}}" hint-placeholder-val="{{false}}"><span class="dl-na">–</span></sc-if><sc-if value="{{r.has}}" hint-placeholder-val="{{true}}"><span class="dl-f"><span class="dl-fn">{{r.failF}}</span></span></sc-if></div>
+<div class="{{r.barCls}}" aria-hidden="true"><i class="ok" style="width: {{r.okW}}"></i><i class="bad" style="width: {{r.badW}}"></i></div>
+</div>
+<div role="cell" class="st-c"><span class="{{r.tag}}" title="{{r.tip}}" aria-label="{{r.tip}}">{{r.label}}</span><sc-if value="{{r.lt}}" hint-placeholder-val="{{false}}"><span class="{{r.ltCls}}" tabindex="0" role="note" aria-label="{{r.ltAria}}"><sc-if value="{{r.ltKey}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"></circle><path d="m11.2 11.8 8.3-8.3M16 7l3 3"></path></svg></sc-if><sc-if value="{{r.ltClock}}" hint-placeholder-val="{{true}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if><span class="lt-tip" role="tooltip"><b>{{r.ltT}}</b>{{r.ltD}}</span></span></sc-if></div>
+<div class="c2 tmc" role="cell"><span class="{{r.stC}}">{{r.stT}}<sc-if value="{{r.yr}}" hint-placeholder-val="{{false}}"><span class="{{r.yrC}}" title="{{r.yrT}}">{{r.yr}}</span></sc-if></span><span class="t2" title="{{r.stY}}">{{r.stY}}</span></div>
+<div class="act" role="cell">
+<sc-if value="{{r.noAp}}" hint-placeholder-val="{{false}}"><span class="ap-no" tabindex="0" role="button" aria-disabled="true" aria-label="{{r.noApA}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Approve<span class="lt-tip" role="tooltip"><b>{{r.noApT}}</b>{{r.noApD}}</span></span></sc-if>
+<sc-if value="{{r.isBtn}}" hint-placeholder-val="{{true}}"><a class="btn-soft" href="{{r.btnHref}}" onClick="{{r.act}}">{{r.btn}}</a></sc-if>
+<button type="button" class="{{r.goCls}}" title="Open broadcast" aria-label="Open {{r.name}}" aria-expanded="{{r.sel}}" onClick="{{r.openPanel}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+<sc-if value="{{r.isMenu}}" hint-placeholder-val="{{false}}"><button type="button" class="more" aria-label="More actions" onClick="{{r.toggle}}">···</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{false}}"><div class="dd" role="menu" style="right: 0; left: auto; top: 30px"><a class="ddi" role="menuitem" href="#">Edit</a><a class="ddi dg" role="menuitem" href="#">Cancel broadcast</a></div></sc-if></sc-if>
+</div>
+</div></sc-for><sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><div class="lr-empty" role="row"><span role="cell">No broadcasts match “{{q}}”</span><button type="button" class="fl-lnk" onClick="{{clearQ}}">Clear search</button></div></sc-if></div>
+<div class="lr ls" role="row"><span role="cell" class="ls-l">Broadcast Summary</span><div class="dl-b dl-sum dl-sum2" role="cell"><span><b class="dn">{{sum.sent}}</b><span class="pc ok">{{sum.okPct}}</span></span><i class="dl-dv" aria-hidden="true"></i><span><b class="dn">{{sum.failed}}</b><span class="pc bad">{{sum.badPct}}</span></span></div><span></span><div class="ls-act" role="cell" onClick="{{rptOne}}" onKeyDown="{{rptKey}}"><details class="rpt"><summary class="btn btn-default ls-dl" aria-haspopup="menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Daily report<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></summary><div class="rpt-m" role="menu" aria-label="Daily report format"><a class="fo-i" role="menuitem" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span class="fo-l">CSV</span></a><a class="fo-i" role="menuitem" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M4 15h16M10 4v16"></path></svg><span class="fo-l">Excel</span></a></div></details><details class="rpt"><summary class="btn btn-default ls-dl" aria-haspopup="menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Export</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></summary><div class="rpt-m" role="menu" aria-label="Export format"><a class="fo-i" role="menuitem" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg><span class="fo-l">CSV</span></a><a class="fo-i" role="menuitem" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 10h16M4 15h16M10 4v16"></path></svg><span class="fo-l">Excel</span></a></div></details></div></div>
+</div>
+<div class="ft">
+<nav class="pager" aria-label="Pagination" style="padding: 0"><span class="pg nav dis" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></svg></span><span class="pg on" aria-current="page">1</span><a class="pg" href="#">2</a><a class="pg" href="#">3</a><a class="pg" href="#">4</a><a class="pg" href="#">5</a><span class="gap" aria-hidden="true">…</span><a class="pg" href="#">12</a><a class="pg nav" href="#" aria-label="Next page"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></a></nav>
+<div class="psz" role="group" aria-label="Show on page"><span class="psz-l">Show on page</span><div class="psz-t" role="tablist"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" role="tab" class="{{z.cls}}" aria-selected="{{z.on}}" onClick="{{z.pick}}">{{z.n}}</button></sc-for></div></div>
+</div>
+<sc-if value="{{pOpen}}" hint-placeholder-val="{{false}}"><aside class="{{pnCls}}" role="dialog" aria-labelledby="pn-title">
+<div class="pn-h">
+<div class="pn-top">
+<span class="pn-av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span>
+<div class="pn-tt"><h2 id="pn-title">{{p.name}}</h2><p>{{p.brandL}}</p></div>
+<button type="button" class="pn-x" aria-label="Close panel" onClick="{{closePanel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div class="pn-meta"><span class="{{p.tag}}" title="{{p.tip}}">{{p.label}}</span>
+<dl class="pn-kv">
+
+<div title="Created by"><dt class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Created by"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></dt><dd>{{p.by}}</dd></div>
+<div title="{{p.brandsTip}}"><dd>{{p.botL}}</dd></div>
+</dl></div>
+</div>
+<div class="pn-b">
+<sc-if value="{{p.lvOn}}" hint-placeholder-val="{{false}}"><section class="{{p.lvC}}" role="alert"><div class="ntc-b"><h3>{{p.lvT}}</h3><p>{{p.lvD}}</p><sc-if value="{{p.lvCh}}" hint-placeholder-val="{{false}}"><ul class="cg"><sc-for list="{{p.ch}}" as="c" hint-placeholder-count="2"><li><span>{{c.k}}</span><span>{{c.a}}<b>{{c.b}}</b></span></li></sc-for></ul></sc-if></div></section></sc-if>
+<sc-if value="{{p.reOn}}" hint-placeholder-val="{{false}}"><section class="ntc stk" role="status"><div class="ntc-top"><h3>Edited after approval</h3><button type="button" class="{{reTgCls}}" aria-expanded="{{reOpen}}" aria-label="{{reTgL}}" onClick="{{reTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{reOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p style="margin-top: 0">{{p.reD}}</p><ul class="cg"><sc-for list="{{p.ch}}" as="c" hint-placeholder-count="2"><li><span>{{c.k}}</span><span>{{c.a}}<b>{{c.b}}</b></span></li></sc-for></ul></div></sc-if></section></sc-if>
+<sc-if value="{{p.noAp}}" hint-placeholder-val="{{false}}"><section class="ntc gr" role="status"><div class="ntc-b"><h3>{{p.noApT}}</h3><p>{{p.noApD}}</p></div></section></sc-if>
+<sc-if value="{{p.farOn}}" hint-placeholder-val="{{false}}"><section class="ntc stk" role="status"><div class="ntc-top"><h3>{{p.farT}}</h3><button type="button" class="{{fyTgCls}}" aria-expanded="{{fyOpen}}" aria-label="{{fyTgL}}" onClick="{{fyTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{fyOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p style="margin-top: 0">Is the year right? If not, edit the broadcast and pick another date.</p></div></sc-if></section></sc-if>
+<sc-if value="{{p.paused}}" hint-placeholder-val="{{false}}"><section class="ntc stk" role="status"><div class="ntc-top"><h3>Telegram isn’t responding</h3><button type="button" class="{{pzTgCls}}" aria-expanded="{{pzOpen}}" aria-label="{{pzTgL}}" onClick="{{pzTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{pzOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p style="margin-top: 0">We keep trying. You don’t need to do anything.</p><div class="pz-w"><div class="pz-b" aria-hidden="true"><i></i></div><div class="pz-l"><span>Paused at 11:38</span><span>Tries until 11:48</span></div></div></div></sc-if></section></sc-if>
+<sc-if value="{{p.stopped}}" hint-placeholder-val="{{false}}"><section class="ntc bad stk" role="status"><div class="ntc-top"><h3>Sending stopped at 11:48</h3><button type="button" class="{{stTgCls}}" aria-expanded="{{stOpen}}" aria-label="{{stTgL}}" onClick="{{stTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{stOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p style="margin-top: 0">It won’t continue on its own.</p><div class="pz"><dl class="pz-r"><div><dt>Reason</dt><dd>Telegram didn’t respond for 10 min</dd></div><div><dt>Not reached</dt><dd>{{p.leftF}} people</dd></div></dl></div></div></sc-if></section></sc-if>
+<sc-if value="{{p.cxOn}}" hint-placeholder-val="{{false}}"><section class="ntc gr" role="status"><div class="ntc-b"><h3>{{p.cxT}}</h3><p>{{p.cxD}}</p></div></section></sc-if>
+<sc-if value="{{p.whyOn}}" hint-placeholder-val="{{false}}"><section class="ntc bad stk" role="status"><div class="ntc-top"><h3>{{p.whyT}}</h3><button type="button" class="{{whTgCls}}" aria-expanded="{{whOpen}}" aria-label="{{whTgL}}" onClick="{{whTg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button></div><sc-if value="{{whOpen}}" hint-placeholder-val="{{true}}"><div class="ntc-b"><p style="margin-top: 0">{{p.whyD}}</p><p class="nx"><b>What to do:</b> {{p.whyN}}</p></div></sc-if></section></sc-if>
+<sc-if value="{{p.tkBad}}" hint-placeholder-val="{{false}}"><section class="ntc bad" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"></circle><path d="m11.2 11.8 8.3-8.3M16 7l3 3"></path></svg><div class="ntc-b"><h3>{{p.tkT}}</h3><p>{{p.tkD}}</p><a class="btn btn-default" style="margin-top: 10px" href="BrandsToken.dc.html">Replace token</a></div></section></sc-if>
+<sc-if value="{{p.hasTm}}" hint-placeholder-val="{{false}}"><section class="pn-c tmx"><h3><span class="tm-hl">Send time</span><span class="tm-v">{{p.tmPlan}}<sc-if value="{{p.yr}}" hint-placeholder-val="{{false}}"><span class="{{p.yrC}}">{{p.yr}}</span></sc-if></span></h3>
+<sc-if value="{{p.tmDl}}" hint-placeholder-val="{{true}}"><dl class="tm"><sc-if value="{{p.tmYOn}}" hint-placeholder-val="{{true}}"><div><dt>Your time</dt><dd>{{p.tmY}}</dd></div></sc-if><sc-if value="{{p.tmOn}}" hint-placeholder-val="{{false}}"><div class="{{p.tmCls}}"><dt>Starts</dt><dd>{{p.tmStart}}</dd></div><div><dt>Ends</dt><dd>{{p.tmEnd}}</dd></div></sc-if></dl></sc-if>
+<sc-if value="{{p.tmHasM}}" hint-placeholder-val="{{false}}"><ul class="tm-m"><li class="h">{{p.tmMT}}</li><sc-for list="{{p.tmM}}" as="m" hint-placeholder-count="1"><li><span class="n">{{m.name}}</span><span class="w">{{m.from}} → {{m.to}}</span></li></sc-for></ul></sc-if></section></sc-if>
+<section class="pn-c pn-rt dl"><h3>Delivery</h3>
+<div class="dl-t"><span class="dl-tot"><b>{{p.procN}}</b><span class="dl-sl" aria-label="of">/</span>{{p.procL}}</span></div>
+<div class="{{p.barCls}}" aria-hidden="true"><i class="ok" style="width: {{p.okW}}"></i><i class="bad" style="width: {{p.badW}}"></i></div>
+<sc-if value="{{p.idleOn}}" hint-placeholder-val="{{false}}"><div class="dl-b"><span>{{p.idle}}</span></div></sc-if>
+<sc-if value="{{p.has}}" hint-placeholder-val="{{true}}"><div class="dl-in">
+<div class="tp-r"><span><i class="dot ok"></i>Sent</span><span>{{p.sentS}}<span class="{{p.okCls}}">{{p.okPct}}</span></span></div>
+<div class="tp-r"><span><i class="dot bad"></i>Failed</span><span>{{p.failS}}<span class="{{p.badCls}}">{{p.badPct}}</span></span></div>
+<div class="tp-r"><span><i class="dot nil"></i>{{p.leftT}}</span><span>{{p.leftF}}</span></div>
+<sc-if value="{{p.hasFail}}" hint-placeholder-val="{{true}}"><a class="btn btn-default bi tp-dl" href="#">Download failed list<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg></span></a></sc-if>
+</div></sc-if>
+</section><sc-if value="{{p.hasFr}}" hint-placeholder-val="{{false}}"><section class="pn-c"><h3>Why it failed<small>{{p.failF}} people</small></h3><ul class="fr"><sc-for list="{{p.fr}}" as="f" hint-placeholder-count="4"><li><span class="k">{{f.k}}<sc-if value="{{f.can}}" hint-placeholder-val="{{false}}"><span class="y">Can retry</span></sc-if></span><span class="v">{{f.v}}</span><span class="d">{{f.d}}</span></li></sc-for></ul><sc-if value="{{p.rtNote}}" hint-placeholder-val="{{false}}"><p class="tm-w">{{p.rtNote}}</p></sc-if></section></sc-if><section class="pn-msg" aria-label="Message preview">
+<div class="msg"><div class="msg-b"><div class="msg-img">Image from Drive</div><div class="msg-t">{{p.text}}</div><div class="msg-k"><span>Claim bonus</span><span>Open website</span></div></div></div>
+</section>
+<section class="pn-c"><h3>History</h3>
+<ol class="tlx"><sc-for list="{{p.hist}}" as="h" hint-placeholder-count="3"><li><i class="{{h.c}}"></i><div><b>{{h.t}}</b><small>{{h.s}}</small></div><em>{{h.at}}</em></li></sc-for></ol>
+</section>
+</div>
+<div class="pn-f">
+<button type="button" class="btn btn-default pn-dup" aria-label="Duplicate as new broadcast" data-tip="Duplicate as new broadcast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"></rect><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"></path></svg></button>
+<sc-if value="{{p.canCancel}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-dg" onClick="{{p.cancelIt}}">{{p.cancelL}}</button><a class="btn btn-default" href="{{p.editHref}}" style="text-decoration: none">Edit</a></sc-if>
+<sc-if value="{{p.canRt}}" hint-placeholder-val="{{false}}"><span class="rt-t">Until {{p.rtTill}}</span></sc-if><sc-if value="{{p.fBtn}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-primary" onClick="{{p.act}}">{{p.btn}}</button></sc-if><sc-if value="{{p.fLink}}" hint-placeholder-val="{{false}}"><a class="btn btn-primary" href="{{p.btnHref}}" style="text-decoration: none">{{p.btn}}</a></sc-if>
+</div>
+</aside></sc-if>
+<sc-if value="{{rdOn}}" hint-placeholder-val="{{false}}"><div class="rp-m" aria-hidden="true"></div><div class="rp-w"><div class="modal rtm" role="dialog" aria-modal="true" aria-labelledby="rt-h">
+<h2 id="rt-h">Retry for {{rd.rtF}} of {{rd.failF}} people?</h2><p>Only messages that failed with an error are sent again. The other {{rd.noRt}} people won’t get a retry.</p>
+<ul class="fr"><sc-for list="{{rd.fr}}" as="f" hint-placeholder-count="4"><li><span class="k">{{f.k}}<sc-if value="{{f.can}}" hint-placeholder-val="{{false}}"><span class="y">Retry</span></sc-if></span><span class="v">{{f.v}}</span><span class="d">{{f.d}}</span></li></sc-for></ul>
+<p>You can retry until {{rd.rtTill}}, 30 days after it was sent.</p>
+<div class="rtm-f"><button type="button" class="btn btn-default" onClick="{{rdNo}}">Cancel</button><button type="button" class="btn btn-primary" onClick="{{rdYes}}">{{rdL}}</button></div>
+</div></div></sc-if>
+<sc-if value="{{bulkOn}}" hint-placeholder-val="{{false}}"><div class="bulk" role="toolbar" aria-label="Bulk actions"><span class="bk-n"><b>{{selN}}</b> selected</span><span class="bk-dv" aria-hidden="true"></span><sc-for list="{{bulkActs}}" as="a" hint-placeholder-count="3"><button type="button" class="{{a.cls}}" onClick="{{a.run}}" title="{{a.tip}}">{{a.label}}<span class="bk-c">{{a.n}}</span></button></sc-for><sc-if value="{{noActs}}" hint-placeholder-val="{{false}}"><span class="bk-none">No actions for this selection</span></sc-if><span class="bk-dv" aria-hidden="true"></span><button type="button" class="bk-x" aria-label="Clear selection" onClick="{{clearPick}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div></sc-if>
+<sc-if value="{{bkToast}}" hint-placeholder-val="{{false}}"><div class="bk-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>{{bkMsg}}</span><sc-if value="{{bkUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="bk-u" onClick="{{undoIt}}">Undo</button></sc-if></div></sc-if>
+<sc-if value="{{ntOn}}" hint-placeholder-val="{{false}}"><div class="rp-m" aria-hidden="true"></div><div class="rp-w"><div class="modal rtm ntm" role="dialog" aria-modal="true" aria-labelledby="nt-h">
+<h2 id="nt-h">Pick a new time</h2><p>{{nt.name}} · {{nt.br}}</p>
+<label id="nt-l">Send time</label><div class="nt-r"><input type="date" class="{{nt.cls}}" value="{{nt.date}}" onInput="{{nt.onD}}" aria-label="Date"><input type="time" class="{{nt.cls}}" value="{{nt.time}}" onInput="{{nt.onT}}" aria-label="Time"></div>
+<p class="{{nt.hC}}">{{nt.h}}</p>
+<sc-if value="{{nt.far}}" hint-placeholder-val="{{false}}"><div class="ntc" role="status"><div class="ntc-b"><span class="ntc-t">{{nt.farT}}</span><p>Is the year right?</p></div></div></sc-if>
+<p>It needs approval before this time. If nobody approves it, it won’t go out.</p>
+<div class="rtm-f"><button type="button" class="btn btn-default" onClick="{{nt.no}}">Cancel</button><button type="button" class="btn btn-primary" disabled="{{nt.off}}" onClick="{{nt.yes}}">Send for approval</button></div>
+</div></div></sc-if>
+<sc-if value="{{resOn}}" hint-placeholder-val="{{false}}"><div class="rp-m" aria-hidden="true"></div><div class="rp-w"><div class="modal rtm" role="dialog" aria-modal="true" aria-labelledby="rs-h">
+<h2 id="rs-h">{{resT}}</h2><p>{{resD}}</p>
+<ul class="rs-l"><sc-for list="{{resL}}" as="x" hint-placeholder-count="1"><li><span class="n"><b>{{x.name}}</b><small>{{x.d}}</small></span><span class="{{x.tag}}">{{x.st}}</span></li></sc-for></ul>
+<div class="rtm-f"><button type="button" class="btn btn-default" onClick="{{undoIt}}">{{resU}}</button><button type="button" class="btn btn-primary" onClick="{{resOk}}">Done</button></div>
+</div></div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"live": {"editor": "enum", "options": ["", "changed", "cancelled"], "default": ""}, "tfa": {"editor": "enum", "options": ["on", "off"], "default": "on"}, "same": {"editor": "enum", "options": ["", "true"], "default": ""}, "newtime": {"editor": "number", "default": 0}, "bulk": {"editor": "enum", "options": ["", "partial", "undo"], "default": ""}, "tab": {"editor": "enum", "options": ["all", "draft", "action"], "default": "all"}, "health": {"editor": "enum", "options": ["", "paused", "stopped", "token"], "default": ""}, "retry": {"editor": "number", "default": 0}, "viewer": {"editor": "enum", "options": ["Admin", "User"], "default": "Admin"}, "panel": {"editor": "number", "default": 0}, "upload": {"editor": "enum", "options": ["", "proc", "done", "fail"], "default": ""}, "filter": {"editor": "text", "default": ""}, "$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  const pf = props && props.filter;
+  const cxl = pf === 'cancelled', demo = !!pf && pf !== 'search' && !cxl;
+  this.state = { q: pf === 'search' ? 'free' : '', fo: pf && pf !== 'applied' && pf !== 'search' && !cxl ? pf : null, fs: demo ? { status: ['Failed', 'Sending'], country: ['PL'], brand: ['Test_G'] } : { status: cxl ? ['Cancelled'] : [], country: [], brand: [] }, fd: demo ? '7 days' : null, fr: demo ? [5, 11] : null, size: 20, tab: ['draft', 'action'].includes(props && props.tab) ? props.tab : 'all', open: null, split: null, panel: Number(props && props.panel) || null, rd: Number(props && props.retry) || null };
+  if (props && props.newtime) this.state = { ...this.state, nt: { id: Number(props.newtime), date: '2026-12-11', time: '18:00' } };
+  if (props && props.same) this.state = { ...this.state, q: 'weekend reload is' };
+  const bu = props && props.bulk, cn = (ids) => Object.fromEntries(ids.map((id) => [id, { status: 'Cancelled' }]));
+  if (bu === 'partial') this.state = { ...this.state, ov: cn([2, 3, 4, 11, 12, 9]), prev: {}, res: { all: 25, ok: 24, skip: [7] } };
+  if (bu === 'undo') this.state = { ...this.state, ov: cn([3]), prev: {}, bk: 'Broadcast “аіа” cancelled', bkU: true };
+}
+renderVals() {
+  const T = { Failed: 't t-err s-failed', Scheduled: 't t-blue s-scheduled', Sending: 't t-blue s-sending', 'Pending': 't t-warn s-waiting', Cancelled: 't t-def s-cancelled', Sent: 't t-green s-sent', Draft: 't t-def s-draft', Paused: 't t-warn s-paused', Stopped: 't t-err s-stopped' };
+  const HL = this.props.health || '';
+  const isU = this.props.viewer === 'User', ME = isU ? 'Andrii M' : 'Hlib H';
+  const FA = this.props.tfa !== 'off', LV = this.props.live || '', mayAp = (r) => !isU || r.by === ME, canAp = (r) => FA && mayAp(r);
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const pct = (a, b) => (b ? (Math.round((a / b) * 1000) / 10) : 0) + '%';
+  const all = [
+    { id: 1, name: 'Test message', by: 'Vladyslav M', created: 'Dec 8, 16:20', brand: 'Test Brand', country: 'Germany · UTC+1', when: 'Dec 9, 12:55', status: 'Failed', total: 8320, sent: 0, failed: 8320, split: [['Error', '8 320']], reason: 'Token not valid', btn: 'Resend' },
+    { id: 7, name: 'Deposit cashback 10%', by: 'Sofear', created: 'Dec 9, 18:02', brand: 'Test_G', more: ['Test Brand', 'Spin_TH'], country: 'Poland, Germany · UTC+1', when: 'Dec 10, 11:00', status: HL === 'paused' ? 'Paused' : HL === 'stopped' ? 'Stopped' : 'Sending', total: 93550, sent: 57980, failed: 412, split: [['Blocked the bot', '301'], ['Can’t be reached', '96'], ['Error', '15'], ['Not confirmed', '0']] },
+    { id: 2, name: 'Hello there Hello there Hello there Hello there', by: 'Peppe', created: 'Dec 9, 09:41', brand: 'Test Brand', country: 'Germany · UTC+1', when: 'Dec 10, 18:00', status: 'Scheduled', total: 17904, idle: 'Not started yet', edit: true, cancel: true },
+    { id: 3, name: 'аіа', by: 'Andrii M', created: 'Dec 10, 10:15', brand: 'Test Brand', country: 'Germany · UTC+1', when: 'Dec 10, 18:00', status: 'Pending', total: 17904, idle: 'Pending', btn: 'Approve', edit: true, cancel: true },
+    { id: 4, name: 'TestTest', by: isU ? 'Vladyslav M' : 'Andrii M', created: 'Dec 10, 10:32', brand: 'Test_G', country: 'Poland · UTC+1', when: 'Dec 11, 18:00', status: 'Pending', total: 48210, idle: 'Pending', btn: 'Approve', edit: true, cancel: true },
+    { id: 17, name: 'Boxing day cashback', by: 'Sofear', created: 'Dec 9, 17:20', brand: 'Spin_TH', country: 'Thailand · UTC+7', when: 'Dec 11, 20:00', status: 'Pending', total: 12480, idle: 'Pending', btn: 'Approve', edit: true, cancel: true, re: { by: 'Sofear', at: 'Dec 10, 11:52', ap: 'Peppe', ch: [['Send time', 'Dec 11, 18:00', 'Dec 11, 20:00'], ['Message', '', 'Edited']] } },
+    { id: 11, name: 'Weekend free spins', by: 'Peppe', created: 'Dec 10, 12:40', brand: 'Spin_VN', country: 'Vietnam · UTC+7', when: 'Dec 12, 18:00', status: 'Scheduled', total: 70000, idle: 'Not started yet', edit: true, cancel: true },
+    { id: 12, name: 'Last chance: double points', by: 'Sofear', created: 'Dec 10, 14:26', brand: 'Spin_VN', country: 'Vietnam · UTC+7', when: 'Dec 12, 18:30', status: 'Scheduled', total: 70000, idle: 'Not started yet', edit: true, cancel: true },
+    { id: 18, name: 'New Year countdown', by: 'Peppe', created: 'Dec 10, 11:08', brand: 'Test_G', country: 'Poland · UTC+1', when: 'Dec 31, 20:00', y: 2027, status: 'Scheduled', total: 48210, idle: 'Not started yet', edit: true, cancel: true },
+    { id: 6, name: 'VIP weekly reward', by: 'Sofear', created: 'Dec 8, 14:05', brand: 'Test Brand', more: ['Test_G'], country: 'Germany, Poland · UTC+1', when: 'Dec 9, 12:00', status: 'Sent', total: 22140, sent: 19005, failed: 3135, split: [['Blocked the bot', '2 410'], ['Can’t be reached', '602'], ['Error', '105'], ['Not confirmed', '18']] },
+    { id: 8, name: 'Free spins for you', by: 'Peppe', created: 'Dec 8, 11:47', brand: 'Test_G', country: 'Poland · UTC+1', when: 'Dec 9, 19:00', status: 'Sent', total: 47880, sent: 46912, failed: 968, split: [['Blocked the bot', '811'], ['Can’t be reached', '157'], ['Error', '0'], ['Not confirmed', '0']] },
+    { id: 9, name: 'Weekend reload 50%', by: 'Andrii M', created: 'Dec 11, 09:12', brand: 'Spin_TH', country: 'Thailand · UTC+7', when: 'Dec 13, 19:00', status: 'Draft', total: 12480, idle: 'Draft', btn: 'Edit', edit: true, cancel: true },
+    { id: 10, name: 'Monday free bet', by: 'Vladyslav M', created: 'Dec 7, 15:40', brand: 'Test_G', country: 'Poland · UTC+1', when: 'Dec 8, 10:00', status: 'Failed', reason: 'Not approved in time', total: 31020, btn: 'New time' },
+    { id: 13, name: 'Happy hour: double cashback', by: 'Andrii M', created: 'Dec 8, 10:12', brand: 'Spin_PH', country: 'Philippines · UTC+8', when: 'Dec 9, 20:00', status: 'Failed', reason: 'Image has no access', total: 26045, btn: 'Fix image', href: 'NewBroadcastImage.dc.html' },
+    { id: 14, name: 'Welcome back bonus', by: 'Peppe', created: 'Dec 8, 15:33', brand: 'Spin_ID', country: 'Indonesia · UTC+7', when: 'Dec 9, 19:00', status: 'Failed', reason: 'Nobody on the list', total: 0, btn: 'Upload list', href: 'UploadList.dc.html' },
+    { id: 5, name: 'Tonight only: double points', by: 'Vladyslav M', created: 'Dec 9, 13:30', brand: 'Test Brand', country: 'Germany · UTC+1', when: 'Dec 10, 20:00', status: 'Cancelled', was: 'Scheduled', cxBy: 'Vladyslav M', cxAt: 'Dec 10, 09:15', total: 17904, idle: 'Not sent' },
+    { id: 15, name: 'Weekend cashback 15%', by: 'Peppe', created: 'Dec 9, 15:12', brand: 'Spin_TH', country: 'Thailand · UTC+7', when: 'Dec 12, 19:00', status: 'Cancelled', was: 'Pending', cxBy: 'Peppe', cxAt: 'Dec 9, 16:40', total: 12480, idle: 'Not sent' },
+    { id: 16, name: 'Midweek free spins', by: 'Sofear', created: 'Dec 8, 10:05', brand: 'Test_G', country: 'Poland · UTC+1', when: 'Dec 9, 18:00', status: 'Cancelled', was: 'Scheduled', cxBy: 'Sofear', cxAt: 'Dec 9, 11:20', total: 48210, idle: 'Not sent' }
+  ];
+  // the same broadcast for every brand: only the brand and the send time tell the entries apart
+  if (this.props.same) all.push(...[['Test Brand', 17904, 'Dec 12, 18:00'], ['Test_G', 48210, 'Dec 12, 18:00'], ['Design_Test', 9310, 'Dec 12, 18:00'], ['Spin_TH', 12480, 'Dec 12, 18:00'], ['Spin_VN', 70000, 'Dec 12, 20:00'], ['Spin_PH', 26045, 'Dec 12, 18:00'], ['Spin_ID', 4120, 'Dec 13, 07:00'], ['Spin_MY', 8260, 'Dec 13, 07:00']].map(([b, n, w], i) => ({ id: 21 + i, name: 'Your weekend reload is ready', by: 'Sofear', created: 'Dec 10, 11:3' + i, brand: b, country: '', when: w, status: 'Pending', total: n, idle: 'Pending', btn: 'Approve', edit: true, cancel: true })));
+  const ov = this.state.ov || {}, gone = this.state.gone || {};
+  const lv = LV && !(this.state.lvX) ? { 4: LV === 'changed' ? { when: 'Dec 11, 20:00' } : { status: 'Cancelled', was: 'Pending', cxBy: 'Peppe', cxAt: 'Just now', keep: true } } : {};
+  const allX = all.filter((r) => !gone[r.id]).map((r) => ({ ...r, ...(lv[r.id] || {}), ...(ov[r.id] || {}) }));
+  // one bot sends one broadcast at a time, about 25 messages a second; times are minutes
+  const simQ = (items) => { let end = -1e9; const out = {}; [...items].sort((a, b) => a.at - b.at || a.k - b.k).forEach((x) => { const s = Math.max(x.at, end); end = s + x.n / 1500; out[x.id] = { s, e: end, plan: x.at }; }); return out; };
+  // minutes from Nov 30, 2026; the year is the current one unless the broadcast says otherwise
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], D0 = Date.UTC(2026, 10, 30);
+  const DAY = (w, y) => { const m = w.match(/(\w+) (\d+), (\d+):(\d+)/); return Math.round((Date.UTC(y || 2026, MN.indexOf(m[1]), Number(m[2])) - D0) / 864e5) * 1440 + Number(m[3]) * 60 + Number(m[4]); };
+  const at = (r) => DAY(r.when, r.y);
+  const dFmt = (t) => { const d = new Date(D0 + Math.floor(t / 1440) * 864e5), x = ((t % 1440) + 1440) % 1440; return MN[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const FAR = 60 * 1440, months = (t) => { const n = Math.round(t / 1440 / 30.4); return n === 1 ? '1 month' : n + ' months'; };
+  const hm = (t) => { const x = Math.ceil(t - 1e-6) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const qI = (r) => ({ id: r.id, k: r.id, at: at(r), n: r.total });
+  // expected start for a row that hasn't started; pending ones count only for themselves, as if approved
+  const timing = (r) => { if (r.status !== 'Scheduled' && r.status !== 'Pending') return null;
+    const others = allX.filter((x) => x.id !== r.id && x.brand === r.brand && x.status === 'Scheduled'), w = simQ([...others, r].map(qI)), wo = simQ(others.map(qI)), me = w[r.id];
+    const before = others.filter((x) => w[x.id].s < me.s).sort((a, b) => w[b.id].s - w[a.id].s)[0];
+    return { ...me, late: Math.ceil(me.s) > me.plan, by: before, moves: others.filter((x) => Math.ceil(w[x.id].s) > Math.ceil(wo[x.id].s)).map((x) => ({ name: x.name, from: hm(wo[x.id].s), to: '~' + hm(w[x.id].s) })) }; };
+  const FRD = { 'Blocked the bot': 'They blocked the bot, so Telegram won’t deliver to them.', 'Can’t be reached': 'Telegram can’t open a chat with them.', Error: 'Something went wrong while sending.', 'Not confirmed': 'Telegram didn’t confirm it. They may already have the message.' };
+  const num = (v) => Number(String(v).replace(/\D/g, '')) || 0;
+  const tkBrand = HL === 'token' ? 'Test Brand' : null;
+  // why the whole broadcast failed and what to do next
+  const WHY = { 'Token not valid': (r, b) => ['The bot’s token wasn’t valid', 'Telegram rejected the token of @' + b + ', so nobody got this broadcast.', 'the token has been replaced since then. Resend the broadcast.'],
+    'Not approved in time': (r) => ['Nobody approved it in time', 'It was planned for ' + r.when + ' and was still waiting for approval, so nobody got it.', 'pick a new time and approve the broadcast before it.'],
+    'Image has no access': () => ['The image couldn’t be opened', 'Google Drive didn’t give access to the image when sending started, so nobody got this broadcast.', 'open access to the image in Google Drive or use another one, then pick a new time.'],
+    'Nobody on the list': (r, b) => ['There was nobody to send to', 'The list of @' + b + ' was empty when sending started.', 'upload a list for this bot, then resend the broadcast.'] };
+  const groups = { draft: ['Draft'], action: ['Failed', 'Stopped', 'Pending'] };
+  const shown = allX.filter((r) => r.status !== 'Cancelled' || (r.keep && this.state.panel === r.id));
+  // cancelled broadcasts stay out of the list until the Cancelled status is picked; "now" in this prototype is Dec 10, 12:00
+  const NOW = DAY('Dec 10, 12:00'), wasOf = (r) => r.was || (all.find((x) => x.id === r.id) || {}).status, late0 = (r) => wasOf(r) !== 'Draft' && at(r) <= NOW;
+  const tab = this.state.tab;
+  const fs = this.state.fs;
+  const BRANDS = { 'Test Brand': ['DE', 'Germany', 'UTC+1'], Test_G: ['PL', 'Poland', 'UTC+1'], Design_Test: ['ZM', 'Zambia', 'UTC+2'], Spin_TH: ['TH', 'Thailand', 'UTC+7'], Spin_VN: ['VN', 'Vietnam', 'UTC+7'], Spin_PH: ['PH', 'Philippines', 'UTC+8'], Spin_ID: ['ID', 'Indonesia', 'UTC+7'], Spin_MY: ['MY', 'Malaysia', 'UTC+8'] };
+  const ccOf = Object.fromEntries(Object.entries(BRANDS).map(([n, v]) => [n, v[0]]));
+  const brOf = (r) => [r.brand, ...(r.more || [])];
+  const pass = (r, skip) => (skip === 'status' || !fs.status.length || fs.status.includes(r.status)) && (skip === 'country' || !fs.country.length || brOf(r).some((b) => fs.country.includes(ccOf[b]))) && (skip === 'brand' || !fs.brand.length || brOf(r).some((b) => fs.brand.includes(b)));
+  const q = this.state.q || '', qq = q.trim().toLowerCase();
+  const pool = fs.status.includes('Cancelled') ? allX : shown;
+  const list = pool.filter((r) => (tab === 'all' || r.status === 'Cancelled' || groups[tab].includes(r.status)) && pass(r) && (!qq || r.name.toLowerCase().includes(qq)));
+  const FO = {
+    status: { name: 'statuses', ph: 'All statuses', opts: ['Draft', 'Pending', 'Scheduled', 'Sending', 'Sent', 'Failed', 'Cancelled'].map((v) => ({ v, label: v, n: allX.filter((r) => r.status === v && pass(r, 'status')).length })) },
+    country: { name: 'countries', ph: 'All countries', opts: Object.values(BRANDS).map(([v, l]) => ({ v, label: l, cc: v, lead: true, n: pool.filter((r) => brOf(r).some((b) => ccOf[b] === v) && pass(r, 'country')).length })) },
+    brand: { name: 'brands', ph: 'All brands', opts: Object.keys(BRANDS).map((v) => ({ v, label: v, cc: BRANDS[v][0], cn: BRANDS[v][1], n: pool.filter((r) => brOf(r).includes(v) && pass(r, 'brand')).length })) }
+  };
+  const fo = this.state.fo;
+  const setF = (k, vals) => this.setState({ fs: { ...this.state.fs, [k]: vals } });
+  const fms = Object.keys(FO).map((k) => {
+    const sel = fs[k], d = FO[k], has = sel.length > 0, open = fo === k;
+    const first = has ? (d.opts.find((o) => o.v === sel[0]) || {}).label : '';
+    return { name: d.name, has, clrCls: has ? 'fl-lnk' : 'fl-lnk off', open, label: has ? first + (sel.length > 1 ? ' +' + (sel.length - 1) : '') : d.ph,
+      cls: 'inp dr' + (has ? ' on' : ' ph') + (open ? ' open' : ''),
+      toggle: () => this.setState({ fo: open ? null : k }), clear: () => setF(k, []),
+      opts: d.opts.map((o) => { const on = sel.includes(o.v); return { ...o, on, hasCc: false, showN: k === 'status', isBr: k === 'brand', isTag: k === 'status', noTag: k === 'country', tag: T[o.v] || '', cls: on ? 'fo-i on' : 'fo-i', pick: () => setF(k, on ? sel.filter((x) => x !== o.v) : [...sel, o.v]) }; }) };
+  });
+  const fd = this.state.fd, fr = this.state.fr, dOpen = fo === 'date';
+  const TODAY = 11;
+  const DP = [['Today', [11, 11]], ['Yesterday', [10, 10]], ['7 days', [5, 11]], ['30 days', [-18, 11]], ['This month', [1, 11]]];
+  const dName = (d) => d <= 0 ? 'Nov ' + (30 + d) : d > 31 ? 'Jan ' + (d - 31) : 'Dec ' + d;
+  const lead = (new Date(2026, 11, 1).getDay() + 6) % 7;
+  const cells = [];
+  for (let k = 0; k < 35; k++) cells.push(k - lead + 1);
+  const [ra, rb] = fr || [null, null];
+  const pickDay = (d) => {
+    if (d > TODAY) return;
+    if (ra === null || rb !== null) this.setState({ fr: [d, null], fd: 'custom' });
+    else this.setState({ fr: d < ra ? [d, ra] : [ra, d], fd: 'custom' });
+  };
+  const fLabel = !fd ? 'All' : fd !== 'custom' ? (fd.endsWith('days') ? 'Last ' + fd : fd) : rb === null ? dName(ra) + ' → …' : ra === rb ? dName(ra) : dName(ra) + ' → ' + dName(rb);
+  const fdt = { has: !!fd, clrCls: fd ? 'fl-lnk' : 'fl-lnk off', open: dOpen, label: fLabel, cls: 'inp dr' + (fd ? ' on' : ' ph') + (dOpen ? ' open' : ''),
+    from: ra !== null ? dName(ra) + ', 2026' : 'Start date', to: rb !== null ? dName(rb) + ', 2026' : 'End date',
+    fromCls: 'fd-v' + (ra === null ? ' ph act' : ''), toCls: 'fd-v' + (rb === null ? ' ph' + (ra !== null ? ' act' : '') : ''),
+    wd: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+    days: cells.map((d) => {
+      const hi = rb === null ? ra : rb;
+      const inR = ra !== null && d >= ra && d <= hi;
+      const c = 'cd' + (d < 1 || d > 31 ? ' out' : '') + (d > TODAY ? ' fut' : '') + (d === TODAY ? ' today' : '') + (inR ? ' in' : '') + (d === ra ? ' s' : '') + (d === hi ? ' e' : '');
+      return { n: d <= 0 ? 30 + d : d > 31 ? d - 31 : d, cls: c, aria: dName(d), pick: () => pickDay(d) };
+    }),
+    toggle: () => this.setState({ fo: dOpen ? null : 'date' }), clear: () => this.setState({ fd: null, fr: null }),
+    opts: DP.map(([l, r]) => ({ label: l, on: fd === l, cls: fd === l ? 'fd-t on' : 'fd-t', pick: () => this.setState({ fd: l, fr: r }) })) };
+  const closeF = () => this.setState({ fo: null });
+  const bots = { 'Test Brand': 'ozymandianbot', Test_G: 'kz_test_g_bot', Design_Test: 'design_test_bot', Spin_TH: 'spin_th_bot', Spin_VN: 'spin_vn_bot', Spin_PH: 'spin_ph_bot', Spin_ID: 'spin_id_bot', Spin_MY: 'spin_my_bot' };
+  const BR = BRANDS;
+  const brInfo = (n) => ({ name: n, cc: (BR[n] || ['–'])[0], country: (BR[n] || ['', '–'])[1], tz: (BR[n] || ['', '', ''])[2], bot: bots[n] || 'kz_bot' });
+  const goPanel = (id) => { const cur = this.state.panel; if (cur === id) { clearTimeout(this._pt); this.setState({ panel: null, pnOut: false }); return; } const rm = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (!cur || rm) { this.setState({ panel: id, pnOut: false }); return; } clearTimeout(this._pt); this.setState({ pnOut: true }); this._pt = setTimeout(() => this.setState({ panel: id, pnOut: false, pnK: !this.state.pnK }), 220); };
+  const rows = list.map((r) => {
+    const has = r.sent !== undefined, tried = has ? r.sent + r.failed : 0;
+    const wait = r.status === 'Pending', plan = wait || r.status === 'Scheduled', planned = r.when;
+    const tk = tkBrand === r.brand && (plan || r.status === 'Draft'), tm = timing(r), un = r.status === 'Paused' || r.status === 'Stopped';
+    const err = r.status === 'Sent' ? num((r.split || []).filter((x) => x[0] === 'Error').map((x) => x[1])[0]) : 0, rtd = !!(this.state.rtd || {})[r.id], canRt = err > 0 && !rtd;
+    const late = !!tm && tm.late, why = late ? '@' + (bots[r.brand] || 'kz_bot') + ' sends “' + tm.by.name + '” first. One bot sends one broadcast at a time.' : '';
+    const tkT = '@' + (bots[r.brand] || 'kz_bot') + ' can’t send', tkD = r.status === 'Failed' ? 'Its token is no longer valid. Replace the token first, then resend.' : 'Its token is no longer valid. This broadcast will fail unless the token is replaced before it starts.';
+    const till = at(r) / 1440 + 30;
+    // brand time and the viewer's own time (UTC+1)
+    const zone = brInfo(r.brand).tz, off = Number((zone.match(/[+-]\d+/) || [1])[0]), yF = dFmt(at(r) + (1 - off) * 60), yS = off === 1, mixed = (r.more || []).some((b) => brInfo(b).tz !== zone);
+    const far = at(r) - NOW > FAR, otherY = (r.y || 2026) !== 2026, hrs = Math.ceil((at(r) - NOW) / 60), soon = wait && !r.re && hrs > 0 && hrs <= 24, nA = wait && !canAp(r);
+    const lvP = lv[r.id] && !(ov[r.id]), src = lvP && LV === 'changed' ? [['Send time', 'Dec 11, 18:00', 'Dec 11, 20:00'], ['Buttons', '1', '2']] : r.re ? r.re.ch : [];
+    const tz2 = { stT: r.when, stC: 'st1', stY: mixed ? 'Brands’ local time' : yS ? 'Same as your time' : (yF.split(', ')[0] === r.when.split(', ')[0] ? yF.split(', ')[1] : yF) + ' your time', yr: otherY ? String(r.y) : '', yrC: 'yr' + (far ? ' far' : ''), yrT: far ? 'In ' + months(at(r) - NOW) + '. Check the year' : 'Not the current year', byL: 'by ' + r.by + ' · ' + r.created, byN: r.by + ' · ' + r.created, byI: r.by.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(''),
+      farOn: far && plan, farT: 'It’s planned for ' + (r.y || 2026) + ', in ' + months(at(r) - NOW),
+      ch: src.map(([k, a, b]) => ({ k, a: a ? a + ' → ' : '', b })), reOn: !!r.re && wait, reD: r.re ? r.re.by + ' edited it on ' + r.re.at + ', after ' + r.re.ap + ' had approved it. It needs approval again, or it won’t go out.' : '',
+      noAp: nA, noApT: FA ? 'You can’t approve this one' : 'Turn on 2FA to approve', noApD: FA ? 'Only ' + r.by + ' or an admin can. You see it because you work with the same brand.' : 'Broadcasts can only be approved with two-factor authentication turned on.', noApA: 'Approve isn’t available. ' + (FA ? 'Only ' + r.by + ' or an admin can approve' : 'Turn on two-factor authentication first'),
+      lvOn: !!lvP, lvC: 'ntc' + (LV === 'cancelled' ? ' gr' : ''), lvCh: LV === 'changed', lvT: LV === 'changed' ? 'Sofear just changed this broadcast' : 'Peppe just cancelled this broadcast', lvD: LV === 'changed' ? 'You were looking at the old version. This is the new one, so check it before you approve.' : 'There’s nothing to approve any more. If it’s a mistake, you can restore it.',
+      editHref: r.status === 'Scheduled' ? 'NewBroadcastEdit.dc.html' : 'NewBroadcast.dc.html' };
+    const extra = { ...tz2, lt: tk || late, ltKey: tk, ltClock: !tk, ltCls: 'lt' + (tk ? ' bad' : wait ? ' if' : ''), ltT: tk ? tkT : late ? (wait ? 'If approved, starts around ' + hm(tm.s) : 'Starts around ' + hm(tm.s) + ', not ' + hm(tm.plan)) : '', ltD: tk ? tkD : why,
+      barCls: 'bar' + (un ? ' wait' : ''), paused: r.status === 'Paused', stopped: r.status === 'Stopped', leftT: r.status === 'Stopped' ? 'Not reached' : 'Left to send', tkBad: tk || (tkBrand === r.brand && r.status === 'Failed'), tkT, tkD,
+      hasTm: true, tmOn: !!tm && !tk, tmYOn: !yS, tmDl: !yS || (!!tm && !tk), tmIf: wait, tmPlan: planned + ' · ' + zone, tmY: yS ? 'Same' : yF, ...(tm ? { tmStart: (late ? '~' : '') + hm(tm.s), tmEnd: '~' + hm(tm.e), tmCls: late ? 'am' : '', tmLate: late, tmWhy: why, tmHasM: tm.moves.length > 0, tmM: tm.moves, tmMT: (wait ? 'Approving it moves ' : 'It moves ') + tm.moves.length + (tm.moves.length === 1 ? ' other broadcast' : ' other broadcasts') } : {}),
+      canRt, rtF: fmt(err), noRt: fmt(Math.max(0, (r.failed || 0) - err)), rtTill: till > 31 ? 'Jan ' + Math.floor(till - 31) : 'Dec ' + Math.floor(till),
+      hasFr: r.status === 'Sent' && r.failed > 0, fr: (r.split || []).filter(([, v]) => num(v) > 0).map(([k, v]) => ({ k, v, d: k === 'Error' ? (rtd ? 'The retry has started.' : 'Something went wrong while sending. These can be sent again.') : FRD[k] || '', can: k === 'Error' && !rtd })), rtNote: r.status === 'Sent' && !err ? 'There’s nobody to retry: a retry only helps with errors.' : '' };
+    extra.ltAria = extra.ltT + '. ' + extra.ltD;
+    const wf = r.status === 'Failed' && WHY[r.reason] ? WHY[r.reason](r, bots[r.brand]) : null;
+    Object.assign(extra, { whyS: r.status === 'Failed' ? r.reason || '' : r.re && wait ? 'Edited after approval' : soon ? hrs + ' h left to approve' : '', whyOn: !!wf && !extra.tkBad, whyT: wf ? wf[0] : '', whyD: wf ? wf[1] : '', whyN: wf ? wf[2] : '', cancelIt: () => cancel([r.id], []) });
+    if (r.status === 'Cancelled') { const w0 = wasOf(r), lt = late0(r), by = r.cxBy || ME, dr = w0 === 'Draft';
+      r = { ...r, was: w0, btn: lt ? 'New time' : 'Restore', idle: 'Not sent' };
+      Object.assign(extra, { whyS: lt ? 'Its time has passed' : '', cxOn: true, cxT: (dr ? 'Deleted by ' : 'Cancelled by ') + by, cxD: 'Nobody got it. ' + (lt ? 'Its time was ' + planned + ', so it can’t be restored as it was. Pick a new time to send it.' : dr ? 'If you restore it, it’s a draft again.' : w0 === 'Pending' ? 'If you restore it, it waits for approval again, with the same time: ' + planned + '.' : 'If you restore it, it’s scheduled again for ' + planned + '. It doesn’t need a new approval.') }); }
+    extra.whyC = 'why' + (r.status === 'Cancelled' ? ' gr' : wait ? ' am' : '');
+   
+    if (lvP && LV === 'cancelled') extra.cxOn = false;
+    if (canRt) r = { ...r, btn: 'Retry ' + fmt(err) };
+    if (r.status === 'Stopped') r = { ...r, btn: 'Try again' };
+    if (extra.tkBad) r = { ...r, btn: null };
+    return { ...r, ...extra, rtd, tag: T[r.status], label: r.status, tip: plan && !wait ? 'Scheduled for ' + planned : (r.status === 'Paused' ? 'Telegram isn’t responding. Trying again until 11:48' : r.status === 'Stopped' ? 'Telegram didn’t respond for 10 minutes' : r.reason ? r.status + ': ' + r.reason : r.status), has, none: !has, totalF: fmt(r.total), idle: r.idle || '', idleOn: !has && !!r.idle,
+      sentF: has ? fmt(r.sent) : '', failF: has ? fmt(r.failed) : '', okPct: pct(r.sent || 0, tried), badPct: pct(r.failed || 0, tried), okCls: r.sent ? 'pc ok' : 'pc nil', badCls: r.failed ? 'pc bad' : 'pc nil',
+      okW: has ? (r.sent / r.total) * 100 + '%' : '0%', badW: has ? (r.failed / r.total) * 100 + '%' : '0%',
+      split: (r.split || []).map(([k, v]) => ({ k, v, nc: k === 'Not confirmed' })),
+      cc: brInfo(r.brand).cc, brList: [r.brand, ...(r.more || [])].map(brInfo), brTitle: r.more ? (r.more.length + 1) + ' brands' : 'Brand',
+      hasMore: !!(r.more && r.more.length), moreN: r.more ? '+' + r.more.length : '', brandsTip: [r.brand, ...(r.more || [])].join(', '), brandL: r.brand + ' · ' + brInfo(r.brand).cc + (r.more ? ' +' + r.more.length : ''), botL: r.more ? (r.more.length + 1) + ' bots' : '@' + (bots[r.brand] || 'kz_bot'),
+      hasFail: has && r.failed > 0, hasSplit: has && (r.split || []).length > 0, doneF: fmt(has ? r.sent + r.failed : 0), leftF: fmt(Math.max(0, r.total - (has ? r.sent + r.failed : 0))), sentS: has ? fmt(r.sent) : '0', failS: has ? fmt(r.failed) : '0',
+      procN: fmt(has ? r.sent : 0), procL: fmt(r.total),
+      progN: has ? (r.status === 'Sending' || un ? pct(r.sent + r.failed, r.total) : '100%') : '0%', progL: has ? 'done' : '', progCls: r.status === 'Sending' ? 'dl-p run' : 'dl-p', splitOpen: this.state.split === r.id,
+      toggleSplit: () => this.setState({ split: this.state.split === r.id ? null : r.id }),
+      isBtn: !!r.btn && (r.btn !== 'Approve' || canAp(r)), act: () => { if (r.btn === 'Approve') approve([r.id]); else if (canRt) this.setState({ rd: r.id }); else if (r.btn === 'Restore') restore([r.id]); else if (r.btn === 'New time') this.setState({ nt: { id: r.id, date: '2026-12-11', time: r.when.split(', ')[1] } }); else if (r.btn === 'Try again') done('“' + r.name + '” is sending again', { ov: { ...ov, [r.id]: { ...(ov[r.id] || {}), status: 'Sending', btn: null } } }); else if (r.btn === 'Resend') done('“' + r.name + '” is being sent again', { ov: { ...ov, [r.id]: { status: 'Sending', sent: 0, failed: 0, split: [], btn: null } } }); }, btnHref: r.href || (r.btn === 'Edit' ? 'NewBroadcast.dc.html' : '#'), isMenu: !!r.menu, open: this.state.open === r.id,
+      sel: this.state.panel === r.id, picked: !!(this.state.pick || {})[r.id], ckCls: (this.state.pick || {})[r.id] ? 'ck on' : 'ck', rowCls: 'lr li' + ((this.state.pick || {})[r.id] ? ' picked' : '') + (this.state.panel === r.id ? ' sel' : ''),
+      togglePick: () => { const p = { ...(this.state.pick || {}) }; if (p[r.id]) delete p[r.id]; else p[r.id] = true; this.setState({ pick: p }); }, goCls: this.state.panel === r.id ? 'btn-i go on' : 'btn-i go',
+      openPanel: () => goPanel(r.id),
+      rowOpen: (e) => { const el = e && e.target; if (el && el.closest && el.closest('button,a,input,label,select,textarea,[role="checkbox"],.dd,.fpop,.bc-tip,.br-tip')) return; goPanel(r.id); },
+      toggle: () => this.setState({ open: this.state.open === r.id ? null : r.id }) };
+  });
+  const S = list.reduce((a, r) => ({ sent: a.sent + (r.sent || 0), failed: a.failed + (r.failed || 0) }), { sent: 0, failed: 0 });
+  const tried = S.sent + S.failed;
+  const count = (k) => (k === 'all' ? shown.length : shown.filter((r) => groups[k].includes(r.status)).length);
+  const tabs = [['all', 'All'], ['draft', 'Draft'], ['action', 'Need Attention']].map(([k, label]) => ({
+    label, count: count(k), on: k === tab, bdgCls: 'bdg n', cls: k === tab ? 'tb on' : 'tb',
+    pick: () => this.setState({ tab: k, open: null, split: null }) }));
+  const P = rows.find((r) => r.id === this.state.panel);
+  const hist = (r) => {
+    const c = r.created, w = r.when;
+    const h = [{ t: 'Created', s: 'by ' + r.by, at: c, c: '' }, { t: 'Sent for approval', s: 'by ' + r.by, at: c, c: '' }];
+    if (r.status === 'Pending') return [...h, { t: 'Pending', s: canAp(r) ? 'Needs approval before ' + w : 'Waiting for ' + r.by + ' or an admin to approve', at: '', c: 'tl-pd' }];
+    if (r.status === 'Draft') return [{ t: 'Created', s: 'by ' + r.by, at: c, c: '' }, { t: 'Draft', s: 'Not sent for approval yet', at: '', c: 'tl-dr' }];
+    if (r.reason === 'Not approved in time') return [...h, { t: 'Failed', s: 'Not approved in time · pick a new time', at: w, c: 'bad' }];
+    if (r.status === 'Cancelled') return [...h, { t: 'Cancelled', s: 'by ' + (r.cxBy || ME) + ' · not sent', at: r.cxAt || '', c: 'tl-cx' }];
+    const a = [...h, { t: 'Approved', s: r.ap ? (r.by === ME ? 'Self-approved' : 'by ' + ME) : r.by === 'Sofear' || r.by === 'Peppe' ? 'Self-approved' : 'by Peppe', at: c, c: 'pr' }];
+    if (r.status === 'Scheduled') return [...a, { t: 'Scheduled', s: r.idle, at: w, c: 'tl-sc' }];
+    if (r.status === 'Sending') return [...a, { t: 'Sending', s: r.sentF + ' of ' + r.totalF + ' sent', at: w, c: 'tl-sd' }];
+    if (r.status === 'Paused' || r.status === 'Stopped') { const z = [...a, { t: 'Started', s: '', at: w, c: '' }, { t: 'Paused', s: 'Telegram stopped responding', at: 'Dec 10, 11:38', c: r.status === 'Paused' ? 'tl-pd' : '' }]; return r.status === 'Paused' ? z : [...z, { t: 'Stopped', s: 'No response for 10 minutes', at: 'Dec 10, 11:48', c: 'bad' }]; }
+    if (r.status === 'Failed') return [...a, { t: 'Started', s: '', at: w, c: '' }, { t: 'Failed', s: r.reason || '', at: w, c: 'bad' }];
+    return [...a, { t: 'Started', s: '', at: w, c: '' }, { t: r.status, s: r.sentF + ' sent · ' + r.failF + ' failed', at: w, c: 'ok' }, ...(r.rtd ? [{ t: 'Retry started', s: 'by ' + ME + ' · ' + r.rtF + ' people', at: '', c: 'tl-sd' }] : [])];
+  };
+  const notes = { 'Pending': 'You can edit or cancel it before it starts.', Scheduled: 'You can edit or cancel it before it starts.', Sending: 'Sending can’t be stopped.', Cancelled: 'This broadcast was not sent.', Sent: 'Results are kept for 31 days.', Failed: 'Resend after the bot is fixed.' };
+  const p = P ? { ...P, whenF: P.when, createdF: P.created, bot: bots[P.brand] || 'kz_bot',
+    sentS: P.has ? P.sentF : '–', failS: P.has ? P.failF : '–', okPctS: P.has ? P.okPct : '', badPctS: P.has ? P.badPct : '',
+    text: '🎁 ' + P.name + '\nYour weekly bonus is ready. Tap below to claim it before Sunday.',
+    hist: hist(P), note: notes[P.status] || '', canCancel: P.status !== 'Cancelled' && P.status === 'Scheduled' || P.status === 'Pending' || P.status === 'Draft', cancelL: P.status === 'Draft' ? 'Delete' : 'Cancel', btn: ({ Send: 'Send for approval', Approve: LV === 'changed' && P.lvOn ? 'Approve new version' : 'Approve', 'New time': 'Pick a new time', Restore: 'Restore broadcast' })[P.btn] || (P.canRt ? 'Retry for ' + P.rtF + ' people' : P.btn), fLink: P.isBtn && P.btnHref !== '#', fBtn: P.isBtn && P.btnHref === '#' } : {};
+  const sizes = [10, 20, 50, 100].map((n) => ({ n, on: (this.state.size || 20) === n, cls: (this.state.size || 20) === n ? 'tb on' : 'tb', pick: () => this.setState({ size: n }) }));
+  const pick = this.state.pick || {};
+  const selR = list.filter((r) => pick[r.id]), selN = selR.length, allOn = list.length > 0 && selN === list.length;
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const done = (msg, patch, undo) => { clearTimeout(this._bt); this.setState({ ...patch, pick: {}, bk: msg, bkU: !!undo, prev: undo ? ov : null }); this._bt = setTimeout(() => this.setState({ bk: null, bkU: false }), undo ? 10000 : 4000); };
+  const back = (id) => { const r = allX.find((x) => x.id === id), w = wasOf(r); return { ...(ov[id] || {}), status: w, was: null, btn: w === 'Pending' ? 'Approve' : w === 'Draft' ? 'Edit' : null, idle: w === 'Scheduled' ? 'Not started yet' : w, ap: w === 'Scheduled' }; };
+  const restore = (x) => done(x.length === 1 ? '“' + allX.find((r) => r.id === x[0]).name.slice(0, 40) + '” restored' : plural(x.length, 'broadcast') + ' restored', { ov: { ...ov, ...Object.fromEntries(x.map((id) => [id, back(id)])) }, panel: null });
+  // cancelling can be undone for 10 seconds, and later from the Cancelled status filter; anything that had already started is listed instead of being skipped silently
+  const cancel = (x, skip) => { const one = x.length === 1 && allX.find((r) => r.id === x[0]), dr = one && one.status === 'Draft', nx = { ...ov, ...Object.fromEntries(x.map((id) => [id, { ...(ov[id] || {}), status: 'Cancelled', was: allX.find((r) => r.id === id).status, cxBy: ME, cxAt: 'Just now' }])) };
+    if (skip.length) { clearTimeout(this._bt); this.setState({ ov: nx, prev: ov, pick: {}, panel: null, bk: null, res: { all: x.length + skip.length, ok: x.length, skip } }); }
+    else done(one ? (dr ? 'Draft' : 'Broadcast') + ' “' + (one.name.length > 28 ? one.name.slice(0, 27) + '…' : one.name) + '” ' + (dr ? 'deleted' : 'cancelled') : plural(x.length, 'broadcast') + ' cancelled', { ov: nx, panel: null }, true); };
+  const approve = (x) => done(plural(x.length, 'broadcast') + ' approved', { ov: { ...ov, ...Object.fromEntries(x.map((id) => [id, { status: 'Scheduled', btn: null, idle: 'Scheduled', ap: true }])) } });
+  const ids = (f) => selR.filter(f).map((r) => r.id);
+  const A = [
+    { key: 'approve', label: 'Approve', cls: 'bk-b pri', f: (r) => r.status === 'Pending' && canAp(r), tip: isU ? 'Approve your own broadcasts from the selection' : 'Approve the selected broadcasts that wait for approval',
+      run: (x) => approve(x) },
+    { key: 'send', label: 'Send for approval', cls: 'bk-b', f: (r) => r.status === 'Draft', tip: 'Send the selected drafts for approval',
+      run: (x) => done(plural(x.length, 'draft') + ' sent for approval', { ov: { ...ov, ...Object.fromEntries(x.map((id) => [id, { status: 'Pending', btn: 'Approve', idle: 'Pending' }])) } }) },
+    { key: 'dl', label: 'Download report', cls: 'bk-b', f: (r) => r.sent !== undefined, tip: 'One CSV with delivery results',
+      run: (x) => done('Report for ' + plural(x.length, 'broadcast') + ' is downloading', {}) },
+    { key: 'restore', label: 'Restore', cls: 'bk-b pri', f: (r) => r.status === 'Cancelled' && !late0(r), tip: 'Restore the selected broadcasts whose time hasn’t passed', run: (x) => restore(x) },
+    { key: 'cancel', label: 'Cancel', cls: 'bk-b dg', f: (r) => ['Pending', 'Scheduled', 'Draft'].includes(r.status), tip: 'Cancel the selected broadcasts that haven’t started',
+      run: (x) => cancel(x, selR.filter((r) => !x.includes(r.id) && r.status !== 'Cancelled').map((r) => r.id)) }
+  ];
+  const bulkActs = A.map((a) => { const x = ids(a.f); return { label: a.label, cls: a.cls, tip: a.tip, n: x.length, run: () => a.run(x) }; }).filter((a) => a.n > 0);
+  const bkV = { bulkOn: selN > 0, selN, bulkActs, noActs: bulkActs.length === 0, bkToast: !!this.state.bk && selN === 0, bkMsg: this.state.bk || '',
+    allCk: allOn ? 'ck on' : (selN ? 'ck mix' : 'ck'), allAria: allOn ? 'true' : (selN ? 'mixed' : 'false'),
+    toggleAll: () => this.setState({ pick: allOn ? {} : Object.fromEntries(list.map((r) => [r.id, true])) }), clearPick: () => this.setState({ pick: {} }) };
+  const NT = this.state.nt, nr = NT ? allX.find((r) => r.id === NT.id) : null;
+  const ntV = (() => { if (!nr) return { ntOn: false, nt: {} };
+    const ok = !!NT.date && !!NT.time, [yy, mm, dd] = (NT.date || '2026-12-11').split('-').map(Number), w = MN[mm - 1] + ' ' + dd + ', ' + (NT.time || '00:00'), t = DAY(w, yy), past = ok && t <= NOW, far = ok && t - NOW > FAR;
+    const i = brInfo(nr.brand), off = Number((i.tz.match(/[+-]\d+/) || [1])[0]), y = dFmt(t + (1 - off) * 60), set = (p) => this.setState({ nt: { ...NT, ...p } });
+    return { ntOn: true, nt: { name: nr.name, br: nr.brand, date: NT.date, time: NT.time, cls: past || !ok ? 'bad' : far ? 'am' : '', off: !ok || past, far, farT: 'This is in ' + yy + ', in ' + months(t - NOW),
+      hC: 'nt-h' + (past || !ok ? ' bad' : ''), h: !ok ? 'Pick a date and time.' : past ? 'This time has passed. Pick a later one.' : NT.time + ' in ' + i.country + ' (' + i.tz + ')' + (off === 1 ? ', same as your time.' : ' is ' + y + ' your time.'),
+      onD: (e) => set({ date: e.target.value }), onT: (e) => set({ time: e.target.value }), no: () => this.setState({ nt: null }),
+      yes: () => done('“' + nr.name + '” sent for approval', { nt: null, ov: { ...ov, [nr.id]: { ...(ov[nr.id] || {}), status: 'Pending', was: null, btn: 'Approve', reason: null, idle: 'Pending', when: w, y: yy } } }) } }; })();
+  const RD = rows.find((r) => r.id === this.state.rd && r.canRt), tkN = tkBrand ? allX.filter((r) => r.brand === tkBrand && ['Scheduled', 'Pending'].includes(r.status)).length : 0;
+  const tgV = { reOpen: !this.state.reMin, reTgCls: 'ntc-tg' + (this.state.reMin ? ' min' : ''), reTgL: this.state.reMin ? 'Show details' : 'Hide details', reTg: () => this.setState({ reMin: !this.state.reMin }), fyOpen: !this.state.fyMin, fyTgCls: 'ntc-tg' + (this.state.fyMin ? ' min' : ''), fyTgL: this.state.fyMin ? 'Show details' : 'Hide details', fyTg: () => this.setState({ fyMin: !this.state.fyMin }), whOpen: !this.state.whMin, whTgCls: 'ntc-tg' + (this.state.whMin ? ' min' : ''), whTgL: this.state.whMin ? 'Show details' : 'Hide details', whTg: () => this.setState({ whMin: !this.state.whMin }), stOpen: !this.state.stMin, stTgCls: 'ntc-tg' + (this.state.stMin ? ' min' : ''), stTgL: this.state.stMin ? 'Show details' : 'Hide details', stTg: () => this.setState({ stMin: !this.state.stMin }), pzOpen: !this.state.pzMin, pzTgCls: 'ntc-tg' + (this.state.pzMin ? ' min' : ''), pzTgL: this.state.pzMin ? 'Show details' : 'Hide details', pzTg: () => this.setState({ pzMin: !this.state.pzMin }), tkOn: !!tkBrand, tkT: '@' + (bots[tkBrand] || '') + ' can’t send: its token is no longer valid', tkNL: plural(tkN, 'broadcast'), tkBr: tkBrand || '',
+    rdOn: !!RD, rd: RD || {}, rdL: RD ? 'Retry for ' + RD.rtF + ' people' : '', rdNo: () => this.setState({ rd: null }), rdYes: () => { const x = RD; done('Retrying for ' + x.rtF + ' people', { rd: null, rtd: { ...(this.state.rtd || {}), [x.id]: true } }); } };
+  const res = this.state.res, sk = res ? res.skip.map((id) => allX.find((r) => r.id === id)).filter(Boolean) : [], run = sk.filter((r) => ['Sending', 'Paused'].includes(r.status)).length;
+  const opV = { resOn: !!res, resT: res ? res.ok + ' of ' + res.all + ' broadcasts cancelled' : '', resU: res ? 'Undo ' + plural(res.ok, 'cancellation') : '',
+    resD: !res ? '' : run === sk.length ? (run === 1 ? 'One had already started sending. Sending can’t be stopped, so people will get it.' : run + ' had already started sending. Sending can’t be stopped, so people will get them.') : sk.length + ' ' + (sk.length === 1 ? 'was' : 'were') + ' already sent or being sent, so there was nothing to cancel.',
+    resL: sk.map((r) => ({ name: r.name, tag: T[r.status], st: r.status, d: r.brand + (r.sent ? ' · ' + fmt(r.sent) + ' of ' + fmt(r.total) + ' sent' : '') })),
+    resOk: () => this.setState({ res: null }), bkUndo: !!this.state.bkU,
+    undoIt: () => { const pv = this.state.prev || {}, n = res ? res.ok : Object.keys(ov).filter((k) => ov[k].status === 'Cancelled' && !(pv[k] && pv[k].status === 'Cancelled')).length; done(n === 1 ? 'Broadcast restored' : n + ' broadcasts restored', { ov: pv, res: null }); } };
+  // report menus: one open at a time; picking a format, clicking away or Esc closes it
+  const rptShut = (box, keep) => box.querySelectorAll('details[open]').forEach((d) => { if (d !== keep) d.open = false; });
+  const rptV = { rptOne: (e) => { const lsr = e.currentTarget.closest('.ls'); if (lsr && !lsr.querySelector('.rpt[open]')) lsr.style.setProperty('--sg', (lsr.offsetWidth - lsr.clientWidth) + 'px'); const d = e.target.closest('details'); rptShut(e.currentTarget, e.target.closest('.rpt-m') ? null : d); if (e.target.closest('a')) e.preventDefault();
+    const box = e.currentTarget, doc = box.ownerDocument; if (d && !this._rpt) { this._rpt = (x) => { if (box.contains(x.target)) return; rptShut(box); doc.removeEventListener('pointerdown', this._rpt, true); this._rpt = null; }; doc.addEventListener('pointerdown', this._rpt, true); } }, rptKey: (e) => { if (e.key === 'Escape') rptShut(e.currentTarget); } };
+  return { ...rptV, ...tgV, ...opV, ...ntV, faOn: !FA, viewer: isU ? 'User' : 'Admin', ...bkV, ...(() => { const u = ['proc', 'done', 'fail'].includes(this.props.upload) ? this.props.upload : ''; const c = (k) => u === k ? 'sb-v' : 'sb-v sb-off'; return { sbA: c(''), sbB: c('proc'), sbC: c('done'), sbD: c('fail') }; })(), q, hasQ: !!q, noRows: list.length === 0, qCls: 'hs' + (q ? ' on' : ''), onQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), listN: list.length, fms, fdt, closeF, sizes, pOpen: !!P, pnCls: 'pn' + (this.state.pnOut ? ' out' : '') + (this.state.pnK ? ' k2' : ''), p, closePanel: () => this.setState({ panel: null }), rows, tabs, sum: { sent: fmt(S.sent), failed: fmt(S.failed), okPct: pct(S.sent, tried), badPct: pct(S.failed, tried) } };
+}
+}
+</script>
+</body>
+</html>

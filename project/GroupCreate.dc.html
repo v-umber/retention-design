@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create group · KZ Broadcast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/colors_and_type.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-tokens.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/fig-typography.css">
+<link rel="stylesheet" href="ds/antdesignsystem_4ffd13/ui_kits/console/antd-kit.css">
+<link rel="stylesheet" href="rp.css">
+<link rel="stylesheet" href="ds/retention/tokens.css">
+<link rel="stylesheet" href="ds/retention/theme.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.gc{position:relative;width:100%;height:100vh;min-height:640px;overflow:hidden;font-family:var(--font-family);font-size:14px;line-height:22px;color:var(--color-text)}
+.ge{width:860px;max-width:100%;padding:0;border-radius:16px;overflow:hidden}
+.ge-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 4px}
+.ge-h h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.ge-b{padding:16px 24px 20px;display:flex;flex-direction:column;gap:16px}
+.ge .fi{margin:0}
+.ge .inp{height:36px;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ge-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px 18px;border-top:1px solid var(--color-border-secondary)}
+.ge-f .btn{height:36px;border-radius:var(--radius)}
+.ge-f .btn[disabled]{background:var(--color-bg-layout);color:var(--color-text-quaternary);border-color:#dedeea}
+.ms-w{position:relative;margin:0 12px;z-index:45}
+.ms-w > .pn-s{position:relative;z-index:2}
+.ms-scrim{position:fixed;inset:0;z-index:1;border:0;padding:0;margin:0;background:transparent;cursor:default}
+.ms-w .fpop{z-index:3}
+.ms-w .pn-s{margin:0;cursor:text;transition:border-color .15s,box-shadow .2s}
+.ms-w .pn-s.on{border-color:#0000ff;box-shadow:0 0 0 3px #e5e5ff;color:#0000ff}
+.ms-w .pn-s input::-webkit-search-cancel-button{-webkit-appearance:none}
+@keyframes rp-pop-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.fpop{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;padding:6px;background:#fff;border:1px solid #e6e6f0;border-radius:12px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.16),0 2px 6px rgba(16,24,40,0.06);animation:rp-pop-in .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:top left}
+@keyframes sv-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.sv-toast{position:absolute;left:calc(50% + 100px);bottom:24px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#101828;color:rgba(255,255,255,0.92);font-size:14px;line-height:20px;box-shadow:0 16px 32px -8px rgba(16,24,40,0.3);white-space:nowrap;animation:sv-in .28s cubic-bezier(.2,.8,.2,1) both}
+.sv-toast svg{color:#6ce9a6}
+.sv-toast b{color:#fff;font-weight:600}
+.gn-err{margin:2px 0 0;font-size:13px;line-height:20px;color:#d92d20}
+.ge .inp.err{border-color:#d92d20}
+.ge .inp.err:focus{box-shadow:0 0 0 3px #fee4e2}
+@media (prefers-reduced-motion:reduce){.sv-toast{animation:none}}
+</style>
+</helmet>
+<div class="gc">
+<dc-import name="Groups" created="{{created}}" hint-size="1440px,924px"></dc-import>
+<sc-if value="{{geOpen}}" hint-placeholder-val="{{true}}">
+<div class="mask" aria-hidden="true"></div>
+<div class="mwrap" style="padding-top: 40px">
+<div class="modal ge" role="dialog" aria-modal="true" aria-labelledby="ge-t">
+<div class="ge-h"><div style="flex: 1; min-width: 0"><h2 id="ge-t">Create group</h2><p class="small" style="margin: 2px 0 0">You'll be the owner. Everything here can be changed later.</p></div><a class="iconx" href="Groups.dc.html" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+<div class="ge-b">
+<div class="cols" style="gap: 16px">
+<div class="fi"><label class="lbl req" for="gn">Group name</label><input class="{{gnCls}}" id="gn" value="{{gName}}" onChange="{{onGName}}" placeholder="e.g. Germany team" aria-invalid="{{gnBad}}" aria-describedby="gn-e"><sc-if value="{{gnBad}}" hint-placeholder-val="{{false}}"><p class="gn-err" id="gn-e">{{gnMsg}}</p></sc-if></div>
+<div class="fi"><label class="lbl" for="gd">Description <span class="opt">(optional)</span></label><input class="inp" id="gd" value="{{gDesc}}" onChange="{{onGDesc}}" placeholder="What this group is for"></div>
+</div>
+<div class="cols">
+<section class="pn" aria-label="Brands">
+<div class="pn-h"><span>Brands</span><span class="cnt-b">{{brandSel}} of {{brandTotal}}</span></div><sc-if value="{{brErr}}" hint-placeholder-val="{{false}}"><p class="gn-err" style="margin: -4px 14px 8px">Pick at least one brand</p></sc-if>
+<label class="pn-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Search brand or country" value="{{bq}}" onChange="{{onBq}}" aria-label="Search brands by name or country"></label>
+<div class="pn-l">
+<sc-for list="{{brandsV}}" as="b" hint-placeholder-count="3"><label class="bi-r"><input type="checkbox" checked="{{b.on}}" onChange="{{b.toggle}}"><span class="bi-n"><span>{{b.name}}</span><span class="bi-sl" aria-hidden="true">\</span><span class="br-cc">{{b.cc}}</span></span><span class="bi-c">{{b.country}}</span></label></sc-for><sc-if value="{{noBrands}}" hint-placeholder-val="{{false}}"><div class="ms-empty">No brands match “{{bq}}”</div></sc-if>
+</div>
+<div class="pn-f"><button type="button" class="btn btn-default" onClick="{{selectAll}}" disabled="{{noBrands}}">{{selAllL}}</button></div>
+</section>
+<section class="pn" aria-label="Members">
+<div class="pn-h"><span>Members</span><span class="cnt-b">{{memberN}}</span></div>
+<div class="ms-w"><label class="{{msCls}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" placeholder="Search people to add" value="{{mq}}" onChange="{{onMq}}" onClick="{{openMq}}" aria-label="Search people to add" aria-expanded="{{mqOpen}}" aria-controls="ms-pop"></label><sc-if value="{{mqOpen}}" hint-placeholder-val="{{false}}"><button type="button" class="ms-scrim" tabindex="-1" aria-label="Close the list" onClick="{{closeMq}}"></button><div class="fpop ms-pop" id="ms-pop" role="listbox" aria-label="People you can add"><div class="ms-hd"><span>{{candTitle}}</span><button type="button" class="lnk" onClick="{{closeMq}}">Done</button></div><sc-for list="{{cands}}" as="c" hint-placeholder-count="2"><button type="button" role="option" class="fo-i ms-i" onClick="{{c.add}}" aria-label="Add {{c.name}}"><span class="av" data-p="{{c.ini}}" aria-hidden="true">{{c.ini}}</span><span class="ms-t"><b>{{c.name}}</b><span>{{c.email}}</span></span><span class="ms-add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</span></button></sc-for><sc-if value="{{noCands}}" hint-placeholder-val="{{false}}"><div class="ms-empty">{{noCandMsg}}</div></sc-if></div></sc-if></div>
+<div class="pn-l">
+<sc-for list="{{members}}" as="m" hint-placeholder-count="3"><div class="{{m.mbCls}}"><span class="av" data-p="{{m.ini}}" aria-hidden="true">{{m.ini}}</span><span class="mb-t"><span class="mb-n">{{m.name}}</span><span class="mb-e">{{m.email}}</span></span><span class="{{m.accCls}}">{{m.acc}}</span><button type="button" class="del" disabled="{{m.owner}}" title="{{m.delTitle}}" aria-label="{{m.delLabel}}" onClick="{{m.remove}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div></sc-for>
+</div>
+<p class="small" style="margin: 0; padding: 10px 14px 12px">Any admin can edit this group.</p>
+</section>
+</div>
+<div class="sum" role="status">{{summary}}</div>
+</div>
+<div class="ge-f"><span aria-hidden="true"></span><div class="row" style="flex-wrap: nowrap"><a class="btn btn-default" href="Groups.dc.html" style="text-decoration: none">Cancel</a><button type="button" class="btn btn-primary" onClick="{{create}}">Create group</button></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{savedOn}}" hint-placeholder-val="{{false}}"><div class="sv-toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>Group <b>{{createdName}}</b> created</span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"many": {"editor": "enum", "options": ["", "true"], "default": ""}, "$preview": {"width": 1440, "height": 924}}'>
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = { open: null, q: '', geClosed: false, saved: false, rw: false, sel: {}, gone: {}, added: [], mq: '', mqOpen: false, gName: '', gDesc: '', tried: false, created: null };
+  if (props && props.many === 'true') { const s = { 'Test Brand': true, Test_G: true, Design_Test: true }; ('TH VN PH ID MY KZ JP KR IN BD NP LK KH LA SG AU NZ AT CH CZ SK HU RO BG GR IT ES PT IE NO FI EE LV LT CA MX BR AR CL PE CO EC ZA KE NG GH TZ').split(' ').forEach((k) => { s['Spin_' + k] = true; }); this.state = { ...this.state, gName: 'All markets', gDesc: 'Every brand in one group', added: ['AM', 'BM'], sel: s }; }
+}
+renderVals() {
+  const BR = { 'Test Brand': ['DE', 'Germany', 'Europe/Berlin (UTC+1)'], Test_G: ['PL', 'Poland', 'Europe/Warsaw (UTC+1)'], Design_Test: ['ZM', 'Zambia', 'Africa/Lusaka (UTC+2)'], Spin_TH: ['TH', 'Thailand', 'Asia/Bangkok (UTC+7)'], Spin_VN: ['VN', 'Vietnam', 'Asia/Ho_Chi_Minh (UTC+7)'], Spin_PH: ['PH', 'Philippines', 'Asia/Manila (UTC+8)'], Spin_ID: ['ID', 'Indonesia', 'Asia/Jakarta (UTC+7)'], Spin_MY: ['MY', 'Malaysia', 'Asia/Kuala_Lumpur (UTC+8)'] };
+  const MANY = this.props.many === 'true';
+  if (MANY) 'KZ Kazakhstan,JP Japan,KR South Korea,IN India,BD Bangladesh,NP Nepal,LK Sri Lanka,KH Cambodia,LA Laos,SG Singapore,AU Australia,NZ New Zealand,AT Austria,CH Switzerland,CZ Czechia,SK Slovakia,HU Hungary,RO Romania,BG Bulgaria,GR Greece,IT Italy,ES Spain,PT Portugal,IE Ireland,NO Norway,FI Finland,EE Estonia,LV Latvia,LT Lithuania,CA Canada,MX Mexico,BR Brazil,AR Argentina,CL Chile,PE Peru,CO Colombia,EC Ecuador,ZA South Africa,KE Kenya,NG Nigeria,GH Ghana,TZ Tanzania'.split(',').forEach((x) => { BR['Spin_' + x.slice(0, 2)] = [x.slice(0, 2), x.slice(3), '']; });
+  const NAMES = ['Germany team', 'Design QA', 'Poland team', 'Asia media buying', 'Support', 'Template editors', 'Thailand & Vietnam', 'Philippines desk', 'Indonesia & Malaysia', 'Night shift', 'Copywriters', 'Finance review', 'Germany QA', 'Poland weekend', 'Design review', 'Vietnam team', 'Thailand team', 'Onboarding', 'Statistics viewers', 'Malaysia launch', 'Archive'];
+  const allBrands = Object.keys(BR).map((name) => ({ name, cc: BR[name][0], country: BR[name][1] }));
+  const sel = this.state.sel;
+  const brands = allBrands.map((b) => ({ ...b, on: !!sel[b.name], toggle: () => this.setState({ sel: { ...this.state.sel, [b.name]: !this.state.sel[b.name] } }) }));
+  const brandSel = brands.filter((b) => b.on).length;
+  const bq = this.state.bq || '', bql = bq.trim().toLowerCase();
+  const brandsV = brands.filter((b) => !bql || (b.name + ' ' + b.country).toLowerCase().includes(bql)), allOn = brandsV.length > 0 && brandsV.every((b) => b.on);
+  const brV = { bq, onBq: (e) => this.setState({ bq: e.target.value }), brandsV, noBrands: brandsV.length === 0, selAllL: (allOn ? 'Clear ' : 'Select ') + (bql && brandsV.length ? brandsV.length + ' found' : 'all'),
+    selectAll: () => { const s = { ...this.state.sel }; brandsV.forEach((b) => { s[b.name] = !allOn; }); this.setState({ sel: s }); } };
+  const UROLE = { A: 'Admin', HH: 'Admin', VK: 'Admin', MP: 'Admin', AT: 'Admin' };
+  const people = [
+    { ini: 'HH', name: 'Hlib Herashchenko', email: 'h.herashchenko@umber.tech', role: 'Owner' }
+  ];
+  const POOL = [
+    { ini: 'VK', name: 'Victor Kaminskiy', email: 'victor@umber.tech' },
+    { ini: 'AM', name: 'Andrii Mykiievych', email: 'a.mykiievych@umber.tech' },
+    { ini: 'BM', name: 'Bohdan Maiorchak', email: 'b.maiorchak@umber.tech' },
+    { ini: 'HH', name: 'Hlib Herashchenko', email: 'h.herashchenko@umber.tech' },
+    { ini: 'VM', name: 'Vladyslav Mikhalov', email: 'v.mikhalov@umber.tech' }
+  ];
+  const added = this.state.added;
+  const all = [...people, ...POOL.filter((p) => added.includes(p.ini)).map((p) => ({ ...p, role: 'Member', isNew: true }))];
+  const inGroup = (ini) => all.some((p) => p.ini === ini && !this.state.gone[p.ini]);
+  const mq = this.state.mq || '', mql = mq.trim().toLowerCase();
+  const cands = POOL.filter((p) => !inGroup(p.ini) && (!mql || (p.name + ' ' + p.email).toLowerCase().includes(mql))).map((p) => ({ ...p,
+    add: () => this.setState({ added: this.state.added.includes(p.ini) ? this.state.added : [...this.state.added, p.ini], gone: { ...this.state.gone, [p.ini]: false }, mq: '' }) }));
+  const msV = { mq, mqOpen: this.state.mqOpen, msCls: 'pn-s' + (this.state.mqOpen ? ' on' : ''), cands, noCands: cands.length === 0,
+    candTitle: mql ? 'Matching people' : 'People not in this group',
+    noCandMsg: mql ? 'No one matches “' + mq + '”' : 'Everyone is already in this group',
+    onMq: (e) => this.setState({ mq: e.target.value, mqOpen: true }), openMq: () => this.setState({ mqOpen: true }), closeMq: () => this.setState({ mqOpen: false, mq: '' }) };
+  const members = all.filter((p) => !this.state.gone[p.ini]).map((p) => {
+    const owner = p.role === 'Owner';
+    return { ...p, mbCls: p.isNew ? 'mb new' : 'mb', owner, roleCls: owner ? 't t-blue rl' : 't t-def rl', acc: UROLE[p.ini] || 'User', accCls: { Admin: 't ma ma-adm' }[UROLE[p.ini]] || 't ma ma-usr', delTitle: owner ? 'The owner can\'t be removed' : 'Remove from group', delLabel: 'Remove ' + p.name,
+      remove: () => this.setState({ gone: { ...this.state.gone, [p.ini]: true } }) };
+  });
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  const gName = this.state.gName || '', nameOk = !!gName.trim();
+  const tried = this.state.tried;
+  const dup = nameOk && NAMES.some((n) => n.toLowerCase() === gName.trim().toLowerCase());
+  const crV = { gName, gDesc: this.state.gDesc || '', gnBad: tried && (!nameOk || dup), gnMsg: !nameOk ? 'Give the group a name' : 'A group with this name already exists',
+    gnCls: 'inp' + (tried && (!nameOk || dup) ? ' err' : ''),
+    onGName: (e) => this.setState({ gName: e.target.value }), onGDesc: (e) => this.setState({ gDesc: e.target.value }),
+    createHint: tried && !brandSel ? 'Pick at least one brand' : (brandSel ? '' : 'Pick brands and add people, then create'),
+    createdName: this.state.created ? this.state.created.name : '', brErr: tried && !brandSel,
+    create: () => {
+      if (!nameOk || dup || !brandSel) return this.setState({ tried: true });
+      const ms = members.map((m) => m.ini);
+      const created = { id: 99, name: gName.trim(), desc: (this.state.gDesc || '').trim() || 'No description', access: 'Read and edit',
+        brands: brands.filter((b) => b.on).map((b) => b.name), ids: ms, br: Object.fromEntries(brands.filter((b) => b.on).map((b) => [b.name, BR[b.name]])), count: ms.length + (ms.length === 1 ? ' person' : ' people'),
+        owner: 'Hlib Herashchenko', date: '14/12/2026', time: '15:40:12' };
+      clearTimeout(this._st); this.setState({ created, geClosed: true, saved: true, mqOpen: false });
+      this._st = setTimeout(() => this.setState({ saved: false }), 4000);
+    } };
+  return {
+    ...crV,
+    geOpen: !this.state.geClosed, savedOn: !!this.state.saved,
+    ...msV,
+    created: this.state.created || '', brands, members, brandSel, brandTotal: allBrands.length,
+    memberN: members.length, brandCount: plural(brandSel, 'brand'), memberCount: plural(members.length, 'member'),
+    ...brV,
+    summary: plural(members.length, 'person').replace('persons', 'people') + ' × ' + plural(brandSel, 'brand') + '.'
+  };
+}
+}
+</script>
+</body>
+</html>

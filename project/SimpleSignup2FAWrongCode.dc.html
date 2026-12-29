@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple · Sign up · Wrong 2FA code · KZ Broadcast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.au{min-height:900px;box-sizing:border-box;padding:48px;background:#eef0fa;display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif;color:#101828;-webkit-font-smoothing:antialiased}
+.au a{color:#0000ff;text-decoration:none;font-weight:500}
+.au a:hover{text-decoration:underline}
+.au-c{width:100%;max-width:1200px;min-height:780px;box-sizing:border-box;background:#fff;border-radius:32px;padding:10px;display:grid;grid-template-columns:1.05fr 1fr;box-shadow:0 40px 80px -40px rgba(30,30,120,0.28),0 2px 6px rgba(16,24,40,0.04)}
+.vis{position:relative;overflow:hidden;border-radius:24px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:32px;color:#fff;background:radial-gradient(55% 50% at 22% 28%,#1414ff 0%,rgba(20,20,255,0) 72%),radial-gradient(45% 45% at 88% 12%,#c3b4ff 0%,rgba(195,180,255,0) 72%),radial-gradient(65% 55% at 85% 95%,#9fdcff 0%,rgba(159,220,255,0) 72%),linear-gradient(160deg,#0a0ad6 0%,#3550ff 48%,#86c2ff 100%)}
+.lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-0.01em}
+.lg-m{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);display:inline-flex;align-items:center;justify-content:center}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);font-size:13px;font-weight:500}
+.pill i{width:7px;height:7px;border-radius:50%;background:#7cf0b4;box-shadow:0 0 0 3px rgba(124,240,180,0.25)}
+.v-h{margin:16px 0 10px;font-size:40px;line-height:46px;font-weight:600;letter-spacing:-0.025em;max-width:460px}
+.v-s{margin:0;font-size:15px;line-height:22px;color:rgba(255,255,255,0.82);max-width:420px}
+.gl{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wc{background:#fff;color:#101828;border-radius:18px;box-shadow:0 24px 48px -20px rgba(10,10,80,0.45)}
+.fm{display:flex;align-items:center;justify-content:center;padding:48px 40px}
+.fm-in{width:100%;max-width:384px;display:flex;flex-direction:column}
+.mk{width:44px;height:44px;border-radius:14px;background:#0000ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -8px rgba(0,0,255,0.55)}
+.mk.lt{background:#e5e5ff;color:#0000ff;box-shadow:none}
+.mk.wr{background:#fef0c7;color:#b54708;box-shadow:none}
+h1.t{margin:22px 0 8px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-0.025em;color:#101828}
+.lead{margin:0 0 28px;font-size:15px;line-height:22px;color:#667085}
+.lead b{color:#101828;font-weight:600}
+.fi{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.fi label,.fi .lb{font-size:14px;line-height:20px;font-weight:500;color:#344054}
+.in{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:1px solid #e4e7ec;background:#f7f8fb;padding:0 16px;font:inherit;font-size:15px;color:#101828;transition:border-color .15s,box-shadow .2s,background-color .15s}
+.in::placeholder{color:#98a2b3}
+.in:hover{border-color:#d0d5dd}
+.in:focus{outline:none;border-color:#0000ff;background:#fff;box-shadow:0 0 0 4px #e5e5ff}
+.in.err{border-color:#f04438;background:#fff}
+.in.err:focus{box-shadow:0 0 0 4px #fee4e2}
+.in[readonly]{color:#475467;background:#f2f4f7;cursor:default}
+.err-t{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;line-height:18px;color:#d92d20}
+.pw{position:relative}
+.pw .in{padding-right:52px}
+.eye{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;border-radius:10px;color:#98a2b3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.eye:hover{background:#eef0f6;color:#344054}
+.btn{width:100%;height:50px;border:0;border-radius:12px;background:#0000ff;color:#fff !important;font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none !important;box-shadow:0 10px 24px -10px rgba(0,0,255,0.7);transition:background-color .15s,transform .12s}
+.btn:hover{background:#0000d6}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:#fff;color:#101828 !important;border:1px solid #e4e7ec;box-shadow:none}
+.btn.sec:hover{background:#f7f8fb}
+.note{margin:22px 0 0;text-align:center;font-size:13px;line-height:20px;color:#667085}
+.dv{display:flex;align-items:center;gap:12px;margin:22px 0;font-size:12px;color:#98a2b3}
+.dv::before,.dv::after{content:"";flex:1;height:1px;background:#eaecf0}
+.otp{display:flex;gap:10px;margin:4px 0 22px}
+.otp input{width:100%;min-width:0;height:58px;box-sizing:border-box;border-radius:12px;border:1px solid #e4e7ec;background:#f7f8fb;text-align:center;font:inherit;font-size:22px;font-weight:600;color:#101828;transition:border-color .15s,box-shadow .2s,background-color .15s}
+.otp input:focus{outline:none;border-color:#0000ff;background:#fff;box-shadow:0 0 0 4px #e5e5ff}
+.otp .sp{flex:0 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.req{list-style:none;margin:-4px 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.req li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#667085}
+.req .ck{width:18px;height:18px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#f2f4f7;color:#98a2b3}
+.req li.ok{color:#067647}
+.req li.ok .ck{background:#dcfae6;color:#067647}
+.req li.no{color:#d92d20}
+.req li.no .ck{background:#fee4e2;color:#d92d20}
+.otp.err input{border-color:#f04438;background:#fff;color:#d92d20}
+.otp input:disabled{background:#f2f4f7;color:#98a2b3;cursor:not-allowed}
+.btn.off,.btn.off:hover{background:#c7c7ff;box-shadow:none;cursor:not-allowed;pointer-events:none}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#fef3f2;border:1px solid #fecdca;color:#b42318;font-size:14px;line-height:20px;margin:0 0 20px}
+.alert b{font-variant-numeric:tabular-nums}
+.qr.bad{border-style:solid;border-color:#fecdca;background:#fff;flex-direction:column;gap:8px;color:#b42318;font-weight:500}
+.qr-r{border:0;background:#fff;border:1px solid #e4e7ec;border-radius:8px;height:28px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;color:#101828;cursor:pointer}
+.qr-r:hover{background:#f7f8fb}
+.key-v.na{color:#98a2b3;font-family:inherit}
+.stps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.sc{min-height:118px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-radius:16px;font-size:14px;line-height:19px;font-weight:500}
+.sc .n{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.6)}
+.sc.on{background:#fff;color:#101828;box-shadow:0 20px 40px -20px rgba(10,10,80,0.45)}
+.sc.on .n{background:#0000ff;color:#fff;border-color:#0000ff}
+.sc.dn .n{background:rgba(255,255,255,0.9);color:#0000ff;border-color:transparent}
+.sc.of{color:rgba(255,255,255,0.85)}
+.qrrow{display:flex;gap:16px;align-items:center;padding:12px;border-radius:16px;background:#f7f8fb;border:1px solid #eaecf0;margin-bottom:22px}
+.qr{width:112px;height:112px;flex:none;border-radius:12px;background:#fff;border:1px dashed #d0d5dd;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;font-size:11px;line-height:15px;color:#667085}
+.key{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.key .s{font-size:13px;line-height:18px;color:#667085}
+.key-v{display:flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 12px;border:1px solid #e4e7ec;border-radius:10px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#101828;white-space:nowrap}
+.key-v span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.cpy{width:28px;height:28px;border:0;background:none;border-radius:8px;color:#98a2b3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cpy:hover{background:#eef0f6;color:#344054}
+
+/* simple variant: fields only, no visual panel */
+.au{flex-direction:column;gap:28px;background:#f5f6fa}
+.au-c{max-width:480px;min-height:0;grid-template-columns:1fr;padding:0;border-radius:24px;border:1px solid #eaecf0;box-shadow:0 24px 48px -28px rgba(30,30,120,0.22),0 1px 3px rgba(16,24,40,0.04)}
+.fm{padding:44px 48px 40px}
+.fm-in{max-width:none}
+.fm-in > h1.t:first-child{margin-top:0}
+.au h1.t{display:block;height:auto;padding:0;border-radius:0;white-space:normal;font-size:32px;line-height:40px}
+.au .req::before{content:none}
+.sl-lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-0.01em;color:#101828}
+.sl-m{width:32px;height:32px;border-radius:10px;background:#0000ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -8px rgba(0,0,255,0.6)}
+</style>
+</helmet>
+<div class="au"><div class="sl-lg"><span class="sl-m" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></span>KZ Broadcast</div><div class="au-c">
+<div class="fm"><div class="fm-in"><h1 class="t">Set up 2FA</h1><p class="lead" style="margin-bottom: 20px">Scan the QR code with Google Authenticator, Authy, 1Password or any TOTP app.</p><div class="qrrow"><div class="qr" role="img" aria-label="QR code from the server">QR code from the server</div><div class="key"><span class="s">Can't scan? Enter this key in the app:</span><div class="key-v"><span>[SETUP KEY]</span><button type="button" class="cpy" aria-label="Copy setup key"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button></div></div></div><form onSubmit="{{submit}}"><fieldset style="border: 0; padding: 0; margin: 0"><legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #344054">Enter the 6-digit code from the app</legend><div class="otp err" role="group" aria-label="6-digit code" aria-describedby="otp-e"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" value="4" aria-invalid="true" autocomplete="one-time-code" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" value="8" aria-invalid="true" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" value="1" aria-invalid="true" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"><span class="sp" aria-hidden="true"></span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" value="9" aria-invalid="true" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5" value="2" aria-invalid="true" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6" value="7" aria-invalid="true" onInput="{{otpIn}}" onKeyDown="{{otpKey}}" onPaste="{{otpPaste}}" onFocus="{{otpFocus}}"></div><p class="err-t" id="otp-e" style="margin: -10px 0 22px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5M12 16v.01"></path></svg>Wrong code. Check the time on your phone and try the newest code.</p></fieldset><a class="btn" href="SimpleSignupBackup.dc.html">Verify and continue<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></form><p class="note"><a href="SimpleSignupPassword.dc.html">← Back</a></p></div></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { show: false, show2: false, pw: '' }; }
+renderVals() {
+  const boxes = (t) => { const w = t && t.closest ? t.closest('.otp') : null; return w ? Array.prototype.slice.call(w.querySelectorAll('input')) : []; };
+  const pw = this.state.pw || '';
+  const r1 = pw.length >= 12, r2 = /[a-z]/.test(pw) && /[A-Z]/.test(pw), r3 = /[0-9]/.test(pw), r4 = /[^A-Za-z0-9]/.test(pw);
+  return {
+    show: this.state.show, hide: !this.state.show, pwType: this.state.show ? 'text' : 'password', eyeLabel: this.state.show ? 'Hide password' : 'Show password',
+    togglePw: () => this.setState({ show: !this.state.show }),
+    show2: this.state.show2, hide2: !this.state.show2, pwType2: this.state.show2 ? 'text' : 'password', eyeLabel2: this.state.show2 ? 'Hide password' : 'Show password',
+    togglePw2: () => this.setState({ show2: !this.state.show2 }),
+    onPw: (e) => this.setState({ pw: e.target.value }),
+    r1Cls: r1 ? 'ok' : '', r2Cls: r2 ? 'ok' : '', r3Cls: r3 ? 'ok' : '', r4Cls: r4 ? 'ok' : '',
+    otpIn: (e) => { const t = e.target; const d = String(t.value || '').replace(/\D/g, ''); t.value = d.slice(-1); if (t.value) { const b = boxes(t), i = b.indexOf(t); if (b[i + 1]) b[i + 1].focus(); } },
+    otpKey: (e) => { const t = e.target, b = boxes(t), i = b.indexOf(t);
+      if (e.key === 'Backspace' && !t.value && b[i - 1]) { e.preventDefault(); b[i - 1].value = ''; b[i - 1].focus(); }
+      else if (e.key === 'ArrowLeft' && b[i - 1]) { e.preventDefault(); b[i - 1].focus(); }
+      else if (e.key === 'ArrowRight' && b[i + 1]) { e.preventDefault(); b[i + 1].focus(); } },
+    otpPaste: (e) => { const cd = e.clipboardData || window.clipboardData; const txt = String(cd ? cd.getData('text') : '').replace(/\D/g, ''); if (!txt) return; e.preventDefault();
+      const b = boxes(e.target); let i = b.indexOf(e.target); for (const ch of txt) { if (!b[i]) break; b[i].value = ch; i++; } const last = b[Math.min(i, b.length - 1)]; if (last) last.focus(); },
+    otpFocus: (e) => { if (e.target.select) e.target.select(); },
+    submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+  };
+}
+}
+</script>
+</body>
+</html>
