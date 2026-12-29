@@ -404,6 +404,25 @@ body{margin:0}
 .uv .ue-f .btn{height:40px;border-radius:12px;padding:0 16px;font-weight:500}
 .uv .ue-f .btn-dg{background:#fff;border:1px solid #ffa39e;color:#b42318;box-shadow:none}
 .uv .ue-f .btn-dg:hover{background:#ffe1df;border-color:#ffa39e;color:#b42318}
+
+/* edit user: one field per row, email note behind an info icon */
+.ue-2c.ue-1c{grid-template-columns:minmax(0,1fr)}
+.inp-w{position:relative}
+.inp-w .inp{width:100%;padding-right:38px}
+.inp-i{position:absolute;top:50%;right:10px;transform:translateY(-50%);display:inline-flex;color:rgba(0,0,0,0.45);cursor:help;border-radius:50%;outline:0}
+.inp-i:hover,.inp-i:focus-visible{color:rgba(0,0,0,0.75)}
+.inp-i:focus-visible{box-shadow:0 0 0 2px #0000ff}
+.inp-tip{display:none;position:absolute;right:-6px;top:calc(100% + 10px);width:240px;z-index:30;padding:8px 12px;background:rgba(0,0,0,0.85);color:#fff;font-size:13px;line-height:18px;font-weight:400;border-radius:8px;box-shadow:0 8px 20px -6px rgba(16,24,40,0.25)}
+.inp-tip::after{content:"";position:absolute;right:12px;bottom:100%;border:6px solid transparent;border-bottom-color:rgba(0,0,0,0.85)}
+.inp-i:hover .inp-tip,.inp-i:focus-visible .inp-tip{display:block}
+/* role as tabs */
+.ue-seg{display:flex;gap:2px;padding:3px;background:#f0f0f6;border:1px solid #e6e6f0;border-radius:12px}
+.ue-seg .tb{flex:1 1 0;border:0;background:transparent;color:rgba(0,0,0,0.65);height:32px;padding:0 12px;border-radius:9px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.ue-seg .tb:hover{color:rgba(0,0,0,0.88)}
+.ue-seg .tb.on,.ue-seg .tb.on:hover{background:#fff;color:rgba(0,0,0,0.88);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,0.08),0 1px 3px rgba(16,24,40,0.06)}
+.ue-seg + .help{margin-top:6px}
+/* groups and brands: no magnifier once something is picked */
+.ib-f.has > svg:first-child{display:none}
 </style>
 </helmet>
 <div class="rp">
@@ -462,10 +481,9 @@ body{margin:0}
 <div class="drawer ue ue-ed iv ue-dr" role="dialog" aria-modal="false" aria-labelledby="ue-t">
 <div class="ue-h"><div class="ue-hd"><span class="av" data-p="{{ed.ini}}" aria-hidden="true">{{ed.ini}}</span><div class="c2"><h2 id="ue-t">Edit user</h2><span class="t2">{{ed.name}}</span></div></div><button type="button" class="iconx" aria-label="Close" onClick="{{closeEd}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
 <div class="ue-b">
-<div class="ue-2c"><div class="fi"><label class="lbl req" for="ue-em">Email</label><input class="inp" id="ue-em" type="email" value="{{ed.email}}" disabled=""></div><div class="fi"><label class="lbl req" for="ue-nm">Name</label><input class="inp" id="ue-nm" value="{{ed.name}}"></div><p class="help">Email can't be changed. Invite the person again to use another address.</p></div>
+<div class="ue-2c ue-1c"><div class="fi"><label class="lbl req" for="ue-em">Email</label><div class="inp-w"><input class="inp" id="ue-em" type="email" value="{{ed.email}}" disabled="" aria-describedby="ue-em-i"><span class="inp-i" tabindex="0" role="img" aria-label="Why email can't be changed"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg><span class="inp-tip" id="ue-em-i" role="tooltip">Email can't be changed. Invite the person again to use another address.</span></span></div></div><div class="fi"><label class="lbl req" for="ue-nm">Name</label><input class="inp" id="ue-nm" value="{{ed.name}}"></div></div>
 <div class="fi"><label class="lbl req" id="ue-rl">Role</label>
-<div class="ue-dd"><button type="button" class="{{roleCls}}" aria-haspopup="listbox" aria-expanded="{{roleOpen}}" aria-labelledby="ue-rl" onClick="{{toggleRole}}"><span>{{role}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"></path></svg></button>
-<sc-if value="{{roleOpen}}" hint-placeholder-val="{{false}}"><div class="fpop ue-pop" role="listbox" aria-labelledby="ue-rl"><sc-for list="{{roles}}" as="r" hint-placeholder-count="2"><button type="button" role="option" class="{{r.cls}}" aria-selected="{{r.on}}" onClick="{{r.pick}}"><span class="rd" aria-hidden="true"></span><span class="ue-ro"><b>{{r.label}}</b><span>{{r.hint}}</span></span></button></sc-for></div></sc-if></div>
+<div class="ue-seg" role="radiogroup" aria-labelledby="ue-rl"><sc-for list="{{roles}}" as="r" hint-placeholder-count="2"><button type="button" role="radio" class="{{r.tcls}}" aria-checked="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
 <p class="help">{{roleHint}}</p></div>
 <sc-if value="{{egAdmin}}" hint-placeholder-val="{{false}}"><div class="fi"><span class="iv-lb">Access</span><p class="help">Admins see every brand, so they don’t need groups or brands.</p></div></sc-if>
 <sc-if value="{{egShow}}" hint-placeholder-val="{{true}}"><div class="ue-g"><div class="ig"><div class="ib-t"><label class="iv-lb" for="eig-q">Groups</label><sc-if value="{{ea.igAny}}" hint-placeholder-val="{{false}}"><button type="button" class="lnk" style="font-size: 13px" onClick="{{ea.igClear}}">Clear all</button></sc-if></div>
@@ -606,9 +624,9 @@ renderVals() {
   const egF = GR.filter((g) => EA.g.includes(g.id)), egFit = fit2(egF.map((g) => g.name.length * 7.2 + 38), 346), ebFit = fit2(eDir.map((b) => b[0].length * 7.2 + 66), 346);
   const ea = { igAny: egF.length > 0, igClear: () => setA({ g: [] }), igMore: egF.length > egFit, igMoreN: '+' + (egF.length - egFit), igMoreL: 'Show ' + (egF.length - egFit) + ' more groups', igMoreOpen: moreOpen(() => setA({ go: true })),
     ibAny: eDir.length > 0, ibClear: () => setA({ b: [] }), ibMore: eDir.length > ebFit, ibMoreN: '+' + (eDir.length - ebFit), ibMoreL: 'Show ' + (eDir.length - ebFit) + ' more brands', ibMoreOpen: moreOpen(() => setA({ bo: true })),
-    gq: EA.q, gOpen: EA.go, igCls: 'ib-f' + (EA.go ? ' open' : ''), igPh: EA.g.length ? '' : 'Search groups or brands', onGq: (e) => setA({ q: e.target.value, go: true }), gShow: () => { if (!EA.go) setA({ go: true }); }, gHide: () => setA({ go: false, q: '' }), gHold: hold, gKey: esc({ go: false, q: '' }),
+    gq: EA.q, gOpen: EA.go, igCls: 'ib-f' + (EA.go ? ' open' : '') + (egF.length ? ' has' : ''), igPh: EA.g.length ? '' : 'Search groups or brands', onGq: (e) => setA({ q: e.target.value, go: true }), gShow: () => { if (!EA.go) setA({ go: true }); }, gHide: () => setA({ go: false, q: '' }), gHold: hold, gKey: esc({ go: false, q: '' }),
     igSel: egF.slice(0, egFit).map((g) => ({ name: g.name, rmL: 'Remove ' + g.name, rm: (e) => { e.preventDefault(); setA({ g: EA.g.filter((x) => x !== g.id) }); } })), ivGroups: eGr, noG: eGr.length === 0,
-    ibQ: EA.bq, ibOpen: EA.bo, ibCls: 'ib-f' + (EA.bo ? ' open' : ''), ibPh: eDir.length ? '' : 'Search brands or countries', onIbQ: (e) => setA({ bq: e.target.value, bo: true }), ibShow: () => { if (!EA.bo) setA({ bo: true }); }, ibHide: () => setA({ bo: false, bq: '' }), ibHold: hold, ibKey: esc({ bo: false, bq: '' }), ibNone: eHit.length === 0,
+    ibQ: EA.bq, ibOpen: EA.bo, ibCls: 'ib-f' + (EA.bo ? ' open' : '') + (eDir.length ? ' has' : ''), ibPh: eDir.length ? '' : 'Search brands or countries', onIbQ: (e) => setA({ bq: e.target.value, bo: true }), ibShow: () => { if (!EA.bo) setA({ bo: true }); }, ibHide: () => setA({ bo: false, bq: '' }), ibHold: hold, ibKey: esc({ bo: false, bq: '' }), ibNone: eHit.length === 0,
     ibSel: eDir.slice(0, ebFit).map(([name, cc]) => ({ name, cc, rmL: 'Remove ' + name, rm: (e) => { e.preventDefault(); eSetB([name], false); } })),
     ibGroups: [...new Set(eHit.map((b) => b[2]))].sort().map((country) => { const it = eHit.filter((b) => b[2] === country), full = it.every((b) => EA.b.includes(b[0])), allL = (full ? 'Remove all ' : 'Add all ') + it.length;
       return { country, allL, allA: allL + ', ' + country, all: () => eSetB(it.map((b) => b[0]), !full), items: it.map(([name, cc]) => { const on = EA.b.includes(name); return { name, cc, on, cls: on ? 'fo-i on' : 'fo-i', via: eVia.has(name) ? 'Already in a group' : '', toggle: () => eSetB([name], !on) }; }) }; }) };
@@ -618,7 +636,7 @@ renderVals() {
     edSavedOn: !!this.state.edSaved, edSavedN: this.state.edSaved || '' };
   const edV = { ...egV,  edAdmin: !!ed && ed.role === 'Admin', edOpen: !!ed && this.state.ed !== 'closed', ed: ed || { ini: '', name: '', email: '', date: '' }, closeEd: () => this.setState({ ed: 'closed', roleOpen: false, ea: null }),
     role, roleOpen, roleHint: HINT[role], roleCls: 'inp' + (roleOpen ? ' open' : ''), toggleRole: () => this.setState({ roleOpen: !this.state.roleOpen }),
-    roles: ['Admin', 'User'].map((label) => ({ label, hint: HINT[label], on: role === label, cls: role === label ? 'fo-i on' : 'fo-i', pick: () => this.setState({ role: label, roleOpen: false }) })) };
+    roles: ['Admin', 'User'].map((label) => ({ label, hint: HINT[label], on: role === label, cls: role === label ? 'fo-i on' : 'fo-i', tcls: role === label ? 'tb on' : 'tb', pick: () => this.setState({ role: label, roleOpen: false }) })) };
   const IV_HINT = { Admin: 'Manages users and groups, sees every brand and approves any broadcast. No groups needed.', User: 'Creates broadcasts and templates for the brands you give them access to, and approves their own broadcasts.' };
   const CC = { 'Test Brand': 'DE', Test_G: 'PL', Design_Test: 'ZM', Spin_TH: 'TH', Spin_VN: 'VN', Spin_PH: 'PH', Spin_ID: 'ID', Spin_MY: 'MY' };
   const CN = { DE: 'Germany', PL: 'Poland', ZM: 'Zambia', TH: 'Thailand', VN: 'Vietnam', PH: 'Philippines', ID: 'Indonesia', MY: 'Malaysia' };
@@ -638,7 +656,7 @@ renderVals() {
   const bql = (st.bq || '').trim().toLowerCase(), setB = (names, on) => this.setState({ bsel: { ...(this.state.bsel || {}), ...Object.fromEntries(names.map((n) => [n, on])) } });
   const ibHit = UBR.filter((b) => !bql || b.join(' ').toLowerCase().includes(bql));
   const igFit = fit2(picked.map((g) => g.name.length * 7.2 + 38)), ibFit = fit2(direct.map((b) => b[0].length * 7.2 + 66));
-  const ibV = { ibOpen: !!st.bOpen, ibCls: 'ib-f' + (st.bOpen ? ' open' : ''), ibQ: st.bq || '', ibPh: direct.length ? '' : 'Search brands or countries', ibNone: ibHit.length === 0,
+  const ibV = { ibOpen: !!st.bOpen, ibCls: 'ib-f' + (st.bOpen ? ' open' : '') + (direct.length ? ' has' : ''), ibQ: st.bq || '', ibPh: direct.length ? '' : 'Search brands or countries', ibNone: ibHit.length === 0,
     onIbQ: (e) => this.setState({ bq: e.target.value, bOpen: true }), ibShow: () => { if (!this.state.bOpen) this.setState({ bOpen: true }); }, ibHide: () => this.setState({ bOpen: false, bq: '' }), ibHold: (e) => e.preventDefault(),
     ibKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ bOpen: false, bq: '' }); } },
     ibAny: direct.length > 0, ibClear: () => this.setState({ bsel: {} }), ibMore: direct.length > ibFit, ibMoreN: '+' + (direct.length - ibFit), ibMoreL: 'Show ' + (direct.length - ibFit) + ' more brands', ibMoreOpen: moreOpen(() => this.setState({ bOpen: true })),
@@ -656,7 +674,7 @@ renderVals() {
     toggleIvRole: () => this.setState({ ivRoleOpen: !this.state.ivRoleOpen }),
     ivRoles: ['User', 'Admin'].map((label) => ({ label, hint: IV_HINT[label], on: st.ivRole === label, cls: st.ivRole === label ? 'fo-i on' : 'fo-i', pick: () => this.setState({ ivRole: label, ivRoleOpen: false }) })),
     gq: st.gq, onGq: (e) => this.setState({ gq: e.target.value, gOpen: true }), ivGroups,
-    gOpen: !!st.gOpen, igCls: 'ib-f' + (st.gOpen ? ' open' : ''), igPh: picked.length ? '' : 'Search groups or brands',
+    gOpen: !!st.gOpen, igCls: 'ib-f' + (st.gOpen ? ' open' : '') + (picked.length ? ' has' : ''), igPh: picked.length ? '' : 'Search groups or brands',
     gShow: () => { if (!this.state.gOpen) this.setState({ gOpen: true }); }, gHide: () => this.setState({ gOpen: false, gq: '' }), gHold: (e) => e.preventDefault(),
     gKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ gOpen: false, gq: '' }); } },
     igAny: picked.length > 0, igClear: () => this.setState({ gsel: {} }), igMore: picked.length > igFit, igMoreN: '+' + (picked.length - igFit), igMoreL: 'Show ' + (picked.length - igFit) + ' more groups', igMoreOpen: moreOpen(() => this.setState({ gOpen: true })),
